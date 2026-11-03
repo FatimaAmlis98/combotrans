@@ -1,0 +1,70 @@
+{
+  "protocol": "docs/validation_protocol.md",
+  "software_version": "0.1.0",
+  "python": "3.12.3",
+  "run_at": "2026-11-03T15:06:57.809854+00:00",
+  "input_file": "ComboDrugGrowth_Nov2017.csv",
+  "input_sha256": "085747b9ebfcd9b4e7eceb8feb5f2a4975108585c039960bdd07cec3b83a8ff1",
+  "panel": "Breast Cancer",
+  "n_raw_rows": 373161,
+  "n_rejected_rows": 0,
+  "V1_well_level": {
+    "n": 143768,
+    "mean_abs_diff": 0.0001103123413418221,
+    "p99_abs_diff": 0.0004980000000074369,
+    "max_abs_diff": 0.001400529999997957,
+    "fraction_within_0.01": 1.0,
+    "pearson_r": 0.9999999999662825,
+    "acceptance_met": true,
+    "n_combination_wells": 290889,
+    "n_with_matched_monotherapy": 152217
+  },
+  "V2_plate_level": {
+    "n": 801,
+    "mean_abs_diff": 0.0001077740948816793,
+    "p99_abs_diff": 0.0005000000000023874,
+    "max_abs_diff": 0.0008073600000031433,
+    "fraction_within_0.01": 1.0,
+    "pearson_r": 0.9999999999656243,
+    "acceptance_met": true,
+    "n_plates_sampled": 200,
+    "n_plates_failed": 0
+  },
+  "V3_coverage": {
+    "n_records": 373161,
+    "n_cell_lines": 6,
+    "n_drugs": 105,
+    "n_pairs": 5234,
+    "n_blocks_pair_cell_line": 30876,
+    "qc_sample_size": 300,
+    "design_distribution": {
+      "full_matrix": 281,
+      "sparse": 17,
+      "anchored": 2
+    },
+    "zip_loewe_suitability": {
+      "limited": 298,
+      "not_supported": 2
+    },
+    "combination_grid_distribution": {
+      "3x3": 281,
+      "5x5": 17,
+      "6x3": 2
+    },
+    "median_min_monotherapy_points": 3.0,
+    "normal_models_available": 0,
+    "drugs_with_curated_pk": 0,
+    "independent_units_per_pair_cell_line": {
+      "n": 1179,
+      "median": 1.0,
+      "fraction_with_ge2_units": 0.0
+    },
+    "note_units": "All ALMANAC records share one publication; the independence rules therefore link them (same_publication) \u2014 within ALMANAC replicate runs are not independent studies."
+  },
+  "V4_hypotheses": {
+    "H1_exposure": "Not testable with ALMANAC alone: no curated human PK records are shipped; every combination is INSUFFICIENT_PK_EVIDENCE.",
+    "H2_selectivity": "Not testable: NCI-60 contains no non-malignant models.",
+    "H3_reproducibility": "Within-ALMANAC repeats share one publication and are not independent studies; H3 requires a second independent dataset (e.g. DrugComb non-ALMANAC studies).",
+    "H4_prioritisation": "Not testable until exposure and selectivity evidence exist."
+  }
+}
