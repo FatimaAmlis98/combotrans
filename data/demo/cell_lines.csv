@@ -1,0 +1,5 @@
+canonical_name,synonyms,depmap_id,cellosaurus_accession,tissue,cancer_type,model_type,is_synthetic
+DEMO-BRCA-1,,,,breast,breast carcinoma (synthetic),cancer,true
+DEMO-BRCA-2,,,,breast,breast carcinoma (synthetic),cancer,true
+DEMO-CRC-1,,,,colon,colorectal carcinoma (synthetic),cancer,true
+DEMO-NORM-MAMMARY,,,,breast,,normal,true

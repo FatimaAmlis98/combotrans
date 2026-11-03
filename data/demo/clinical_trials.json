@@ -1,0 +1,22 @@
+{
+  "DEMO-01|DEMO-02": [
+    {
+      "nct_id": "NCT-DEMO-0001",
+      "title": "Synthetic trial registration (fictitious)",
+      "phases": [
+        "PHASE1"
+      ],
+      "overall_status": "RECRUITING",
+      "conditions": [
+        "synthetic"
+      ],
+      "interventions": [
+        "DEMO-01",
+        "DEMO-02"
+      ],
+      "has_results": false,
+      "source_url": "https://example.invalid/synthetic",
+      "accessed": "2026-11-03"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+evidence_id,drug_a,drug_b,level,description,finding,citation,is_synthetic
+EXT-1,DEMO-01,DEMO-02,animal_model,Synthetic xenograft study (fictitious),supports,SYNTHETIC — fictitious source for demonstration (no real publication),true
+EXT-2,DEMO-03,DEMO-04,computational_prediction,Synthetic ML prediction,supports,SYNTHETIC — fictitious source for demonstration (no real publication),true

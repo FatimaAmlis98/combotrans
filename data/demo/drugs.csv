@@ -1,0 +1,13 @@
+canonical_name,synonyms,chembl_id,pubchem_cid,drugbank_id,nsc_id,salt_form,parent_canonical_name,inchikey,molecular_weight,molecular_weight_source,is_synthetic
+DEMO-01,demo01|DEMO01,,,,,,,,325,SYNTHETIC,true
+DEMO-02,demo02|DEMO02,,,,,,,,350,SYNTHETIC,true
+DEMO-03,demo03|DEMO03,,,,,,,,375,SYNTHETIC,true
+DEMO-04,demo04|DEMO04,,,,,,,,400,SYNTHETIC,true
+DEMO-05,demo05|DEMO05,,,,,,,,425,SYNTHETIC,true
+DEMO-06,demo06|DEMO06,,,,,,,,450,SYNTHETIC,true
+DEMO-07,demo07|DEMO07,,,,,,,,475,SYNTHETIC,true
+DEMO-08,demo08|DEMO08,,,,,,,,500,SYNTHETIC,true
+DEMO-09,demo09|DEMO09,,,,,,,,525,SYNTHETIC,true
+DEMO-10,demo10|DEMO10,,,,,,,,550,SYNTHETIC,true
+DEMO-11,demo11|DEMO11,,,,,,,,575,SYNTHETIC,true
+DEMO-12,demo12|DEMO12,,,,,,,,600,SYNTHETIC,true
