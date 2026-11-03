@@ -72,6 +72,9 @@ extend-exclude = ["notebooks"]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
 ignore = ["N802", "N803", "N806", "B008"]
 
+[tool.ruff.lint.per-file-ignores]
+"app/**" = ["N999", "E402"]
+
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true

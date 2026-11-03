@@ -111,13 +111,14 @@ def harmonize_almanac(raw: pd.DataFrame, duration_h: float | None = None
         "cancer_type": r["PANEL"].astype(str),
         "drug_a": "NSC" + r["NSC1"].astype(str),
         "drug_a_original": r["NSC1"].astype(str),
-        "drug_b": np.where(mono, "", "NSC" + r["NSC2"].fillna("").astype(str)),
-        "drug_b_original": r["NSC2"].fillna("").astype(str),
+        "drug_b": np.where(mono, "", "NSC" + r["NSC2"].astype(object).where(r["NSC2"].notna(), "")
+                           .astype(str)),
+        "drug_b_original": r["NSC2"].astype(object).where(r["NSC2"].notna(), "").astype(str),
         "conc_a_um": _conc_um(r["CONC1"], r["CONCUNIT1"]),
         "conc_b_um": np.where(mono, 0.0, _conc_um(r["CONC2"], r["CONCUNIT2"])),
         "conc_a_original": r["CONC1"].astype(str) + " " + r["CONCUNIT1"].astype(str),
-        "conc_b_original": r["CONC2"].fillna("").astype(str) + " " +
-        r["CONCUNIT2"].fillna("").astype(str),
+        "conc_b_original": r["CONC2"].astype(object).where(r["CONC2"].notna(), "").astype(str)
+        + " " + r["CONCUNIT2"].astype(object).where(r["CONCUNIT2"].notna(), "").astype(str),
         "schedule": "simultaneous",
         "duration_h": duration_h if duration_h is not None else np.nan,
         "response_type": "nci_percent_growth",
