@@ -1,0 +1,149 @@
+{
+  "DEMO-01+DEMO-02": {
+    "category": "strong_preclinical_translational_evidence",
+    "cell_line": "DEMO-BRCA-1",
+    "dimensions": {
+      "efficacy": "supported",
+      "exposure": "supports_compatibility",
+      "reproducibility": "reproduced",
+      "selectivity": "selective"
+    },
+    "ec50": {
+      "a": 0.3024121607325322,
+      "b": 0.5783754464128892
+    },
+    "gaps": [],
+    "max_combination_inhibition": 1.0142021301853505,
+    "synergy_mean": {
+      "bliss": 16.339663161056464,
+      "hsa": 21.031427738091352,
+      "loewe": 17.94531213882085,
+      "zip": 16.42062145649999
+    }
+  },
+  "DEMO-03+DEMO-04": {
+    "category": "limited_or_conflicting_evidence",
+    "cell_line": "DEMO-BRCA-1",
+    "dimensions": {
+      "efficacy": "supported",
+      "exposure": "suggests_incompatibility",
+      "reproducibility": "reproduced",
+      "selectivity": "selective"
+    },
+    "ec50": {
+      "a": 21.759812178096514,
+      "b": 25.88039529503455
+    },
+    "gaps": [
+      "exposure_incompatibility"
+    ],
+    "max_combination_inhibition": 1.0107925000167322,
+    "synergy_mean": {
+      "bliss": 15.52478257281285,
+      "hsa": 18.62184276892167,
+      "loewe": 15.669405006062602,
+      "zip": 15.447387128870332
+    }
+  },
+  "DEMO-05+DEMO-06": {
+    "category": "promising_but_incomplete_evidence",
+    "cell_line": "DEMO-BRCA-2",
+    "dimensions": {
+      "efficacy": "supported",
+      "exposure": "supports_compatibility",
+      "reproducibility": "reproduced",
+      "selectivity": "insufficient_evidence"
+    },
+    "ec50": {
+      "a": 0.19049825055960926,
+      "b": 0.4191747567654883
+    },
+    "gaps": [
+      "missing_normal_cell"
+    ],
+    "max_combination_inhibition": 1.0094602362379927,
+    "synergy_mean": {
+      "bliss": 15.20625734042421,
+      "hsa": 20.07451123140429,
+      "loewe": 17.124808696779205,
+      "zip": 14.994802138900221
+    }
+  },
+  "DEMO-07+DEMO-08": {
+    "category": "limited_or_conflicting_evidence",
+    "cell_line": "DEMO-BRCA-1",
+    "dimensions": {
+      "efficacy": "active_not_synergistic",
+      "exposure": "supports_compatibility",
+      "reproducibility": "contradictory",
+      "selectivity": "selective"
+    },
+    "ec50": {
+      "a": 0.28940437209112463,
+      "b": 0.32621147188360694
+    },
+    "gaps": [
+      "conflicting_evidence"
+    ],
+    "max_combination_inhibition": 0.9302710258628396,
+    "synergy_mean": {
+      "bliss": 2.9244559368295353,
+      "hsa": 8.450809969209928,
+      "loewe": 5.333456882795422,
+      "zip": 3.627161348099369
+    }
+  },
+  "DEMO-09+DEMO-10": {
+    "category": "unclassified",
+    "cell_line": "DEMO-CRC-1",
+    "dimensions": {
+      "efficacy": "insufficient_evidence",
+      "exposure": "context_dependent",
+      "reproducibility": "single_study",
+      "selectivity": "insufficient_evidence"
+    },
+    "ec50": {
+      "a": null,
+      "b": null
+    },
+    "gaps": [
+      "insufficient_dose_coverage",
+      "missing_normal_cell",
+      "insufficient_replication",
+      "missing_unbound_exposure",
+      "missing_unbound_exposure",
+      "missing_schedule"
+    ],
+    "max_combination_inhibition": 1.007749837777714,
+    "synergy_mean": {
+      "bliss": 12.666455581641634,
+      "hsa": 34.68448526086741,
+      "loewe": null,
+      "zip": null
+    }
+  },
+  "DEMO-11+DEMO-12": {
+    "category": "promising_but_incomplete_evidence",
+    "cell_line": "DEMO-BRCA-2",
+    "dimensions": {
+      "efficacy": "supported",
+      "exposure": "insufficient_pk_evidence",
+      "reproducibility": "reproduced",
+      "selectivity": "selective"
+    },
+    "ec50": {
+      "a": 0.20411686543116705,
+      "b": 0.3505128632324467
+    },
+    "gaps": [
+      "missing_pk"
+    ],
+    "max_combination_inhibition": 1.0124945126633427,
+    "synergy_mean": {
+      "bliss": 15.546336667931042,
+      "hsa": 20.685217089406205,
+      "loewe": 17.64828205684886,
+      "zip": 15.551439920601979
+    }
+  }
+}
