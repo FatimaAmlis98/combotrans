@@ -1,0 +1,104 @@
+# Registry of supported data sources. "access" describes how data enter ComboTrans:
+#   automatic  - downloadable by `combotrans datasets download <id>`
+#   manual     - user downloads per instructions and imports with `combotrans data import`
+#   api        - queried on demand through a public REST API
+schema_version: "1.0"
+datasets:
+  nci_almanac:
+    name: NCI-ALMANAC combination screen
+    provider: NCI Developmental Therapeutics Program
+    official_url: https://dtp.cancer.gov/ncialmanac/
+    download_url: https://wiki.nci.nih.gov/download/attachments/338237347/ComboDrugGrowth_Nov2017.zip
+    version: Nov2017
+    publication: "Holbeck SL et al. Cancer Res 2017;77(13):3564-3576. doi:10.1158/0008-5472.CAN-17-0489"
+    license: "Public data released by NCI DTP; cite Holbeck et al. 2017."
+    access: automatic
+    expected_sha256: 69367a8b654908ebf70a752548c8d240fda2b751336eff0241a5986628696100
+    adapter: combotrans.ingestion.nci_almanac
+  drugcomb:
+    name: DrugComb
+    provider: FIMM, University of Helsinki
+    official_url: https://drugcomb.fimm.fi/
+    version: "v1.5 (verify at download)"
+    publication: "Zheng S et al. Nucleic Acids Res 2021;49(W1):W174-W184. doi:10.1093/nar/gkab438"
+    license: "See DrugComb terms of use; source studies retain their own licences."
+    access: manual
+    manual_instructions: >
+      Download the response-level file from the DrugComb download page in a browser and
+      import with `combotrans data import --source drugcomb --file <file>`. Automatic access
+      was not reachable from the development environment (connection reset, 2026-11-03).
+    adapter: combotrans.ingestion.drugcomb
+  drugcombdb:
+    name: DrugCombDB
+    provider: Liu et al.
+    official_url: https://drugcombdb.idrblab.cn/
+    publication: "Liu H et al. Nucleic Acids Res 2020;48(D1):D871-D881. doi:10.1093/nar/gkz1007"
+    license: "See DrugCombDB terms; aggregates other datasets (including NCI-ALMANAC)."
+    access: manual
+    manual_instructions: >
+      Download the dose-response table from DrugCombDB and import with
+      `combotrans data import --source drugcombdb --file <file>`. Records derived from
+      NCI-ALMANAC are tagged parent_dataset=nci_almanac so they are NOT counted as
+      independent replication. The site was not reachable from the development environment.
+    adapter: combotrans.ingestion.drugcombdb
+  sanger_pancancer_2024:
+    name: Sanger pan-cancer anchored combination screen (757 cell lines, 51 combinations)
+    provider: Wellcome Sanger Institute
+    official_url: https://gdsc-combinations.depmap.sanger.ac.uk/
+    publication: "Bashi AC et al. Cancer Discov 2024. Large-scale pan-cancer cell line screening identifies actionable and effective drug combinations. (verify DOI on download)"
+    license: "See GDSC combinations portal terms."
+    access: manual
+    manual_instructions: >
+      Anchored design (anchor drug at 2 concentrations x 7-point library drug). Download the
+      per-well or curve-level release files from the portal and provide a column mapping
+      (see docs/data_sources.md). Anchored designs support Bliss/HSA at tested points but
+      NOT full-matrix Loewe/ZIP; the QC engine reports this explicitly.
+    adapter: combotrans.ingestion.generic_upload
+  chembl:
+    name: ChEMBL
+    provider: EMBL-EBI
+    official_url: https://www.ebi.ac.uk/chembl/
+    access: api
+    license: CC BY-SA 3.0
+    adapter: combotrans.biology.chembl
+  reactome:
+    name: Reactome
+    provider: Reactome consortium
+    official_url: https://reactome.org/
+    access: api
+    license: CC BY 4.0
+    adapter: combotrans.biology.pathways
+  depmap:
+    name: DepMap CRISPR gene effect
+    provider: Broad Institute
+    official_url: https://depmap.org/portal/
+    access: manual
+    license: CC BY 4.0
+    manual_instructions: >
+      Download CRISPRGeneEffect.csv and Model.csv from the DepMap portal (choose and record
+      the release) and pass the paths to `combotrans biology depmap-import`.
+    adapter: combotrans.biology.depmap
+  clinicaltrials:
+    name: ClinicalTrials.gov
+    provider: U.S. National Library of Medicine
+    official_url: https://clinicaltrials.gov/
+    access: api
+    license: Public domain (U.S. Government work)
+    adapter: combotrans.biology.clinical_trials
+  pubchem:
+    name: PubChem (molecular weights, InChIKeys)
+    provider: NCBI
+    official_url: https://pubchem.ncbi.nlm.nih.gov/
+    access: api
+    license: Public domain
+    adapter: combotrans.harmonization.drug_normalization
+  pk_curated:
+    name: Curated human pharmacokinetics
+    provider: ComboTrans curators (user-supplied)
+    official_url: https://drugs.ncats.io/
+    access: manual
+    manual_instructions: >
+      PK values must be curated from drug labels, regulatory reviews or peer-reviewed PK
+      studies into data/reference/pk_curated.csv, with citation, population and regimen for
+      each row. ComboTrans ships NO real PK values: none were verified during development.
+    adapter: combotrans.ingestion.pharmacokinetics

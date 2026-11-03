@@ -1,0 +1,26 @@
+schema_version: "1.0"
+dose_response:
+  min_r2_acceptable: 0.80
+  hill_bounds: [0.1, 10.0]
+  max_iterations: 10000
+efficacy:
+  # Absolute efficacy: the combination must reach this maximal observed inhibition.
+  active_max_inhibition: 0.50
+  # Mean synergy (percentage points of inhibition) considered meaningful. SynergyFinder
+  # documentation suggests scores > 10 likely synergistic, < -10 likely antagonistic.
+  synergy_threshold: 10.0
+  antagonism_threshold: -10.0
+  # Cells where metrics disagree in sign by more than this (percentage points) are flagged.
+  disagreement_margin: 5.0
+bootstrap:
+  n_resamples: 1000
+  # Loewe/ZIP refit monotherapy and directional curves per resample (costly)
+  max_resamples_fitted_models: 200
+  confidence: 0.95
+  random_seed: 20261103
+exposure:
+  target_inhibition: 0.50
+meta_analysis:
+  method: DL          # DerSimonian-Laird tau^2
+  ci_method: HKSJ     # Hartung-Knapp-Sidik-Jonkman CI (recommended for small k)
+  min_studies: 2

@@ -1,0 +1,28 @@
+# Explicit, versioned decision rules for the translational evidence engine.
+# Changing any value here changes classifications; the rule-set version is recorded in
+# every assessment for reproducibility.
+rule_set_version: "1.0.0"
+exposure:
+  # ratio = experimental effective concentration / human concentration (same units, uM)
+  compatible_max_ratio_unbound: 1.0      # effective conc <= unbound Cmax
+  incompatible_min_ratio: 10.0           # effective conc > 10x Cmax (total or unbound)
+  # Because unbound <= total, exceeding 10x TOTAL Cmax implies exceeding 10x unbound Cmax,
+  # so incompatibility can be concluded from total Cmax; compatibility cannot.
+  in_vitro_duration_vs_half_life_warning: 3.0  # in-vitro duration > 3 x t1/2 => duration caveat
+selectivity:
+  min_selectivity_index: 3.0             # SI >= 3 considered selective (common heuristic)
+  max_nonselective_index: 1.5            # SI <= 1.5 considered non-selective
+  # combination: mean (cancer - normal) inhibition over cancer-effective cells of the shared grid
+  min_mean_inhibition_difference: 0.20   # >= -> selective
+  max_nonselective_difference: 0.10      # <  -> not selective; in between -> context dependent
+  max_duration_difference_h: 24
+reproducibility:
+  min_independent_units: 2
+  consistent_fraction: 0.75              # fraction of units with same-sign effect
+  i2_high: 0.75                          # flagged as substantial heterogeneity in magnitude
+efficacy:
+  require_qc_suitable: true
+categories:
+  # Precedence (first matching rule wins) is implemented in evidence/integration.py and
+  # documented in docs/scientific_methodology.md#decision-rules.
+  max_insufficient_dimensions_for_classification: 2
