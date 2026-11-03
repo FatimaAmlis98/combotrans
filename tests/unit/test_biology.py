@@ -108,3 +108,20 @@ def test_depmap_and_context(tmp_path):
     assert types == {"direct", "inferred"}
     assert "No target annotation available for Y." in ctx.notes
     json.dumps(ctx.to_dict())
+
+
+def test_chembl_mechanism_via_parent_salt_form():
+    routes = dict(CHEMBL)
+    routes = {"molecule.json": CHEMBL["molecule.json"],
+              "parent_molecule_chembl_id": CHEMBL["mechanism.json"],
+              "mechanism.json": {"mechanisms": []},
+              "target/CHEMBL203.json": CHEMBL["target/CHEMBL203.json"]}
+    c = ChEMBLClient(transport=transport(routes), cache=False)
+    t, notes = targets_from_chembl("drugx", c)
+    assert t.iloc[0]["gene_symbol"] == "EGFR" and not notes
+
+
+@pytest.mark.live
+def test_live_chembl_lapatinib_targets_erbb2():
+    t, _ = targets_from_chembl("lapatinib", ChEMBLClient(cache=False))
+    assert "ERBB2" in "|".join(t["gene_symbol"])

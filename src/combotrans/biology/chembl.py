@@ -65,8 +65,19 @@ class ChEMBLClient:
 
     def mechanisms(self, chembl_id: str) -> list[TargetAnnotation]:
         p = self._get("mechanism.json", {"molecule_chembl_id": chembl_id, "limit": 100})
+        mechs = (p or {}).get("mechanisms", [])
+        if not mechs:
+            # mechanisms are often recorded on a salt form whose parent is this molecule
+            p = self._get("mechanism.json", {"parent_molecule_chembl_id": chembl_id,
+                                             "limit": 100})
+            mechs = (p or {}).get("mechanisms", [])
         out = []
-        for mech in (p or {}).get("mechanisms", []):
+        seen: set[tuple] = set()
+        for mech in mechs:
+            key = (mech.get("target_chembl_id"), mech.get("action_type"))
+            if key in seen:
+                continue
+            seen.add(key)
             tid = mech.get("target_chembl_id")
             if not tid:
                 continue
