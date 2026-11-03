@@ -17,7 +17,7 @@ reference or real data, not just unit-tested.
 | 9 Evidence integration & gaps | ✅ | ✅ | ❌ vs clinical outcomes | ✅ | Rules versioned (1.0.0) |
 | 10 Dashboard & API | ✅ | ✅ (AppTest, TestClient) | — | ✅ | Screenshots checked manually |
 | 11 Independent validation | ⚠️ | ✅ | V1/V2 met | ✅ | H1–H4 not testable with ALMANAC alone |
-| 12 Release | ⚠️ | ✅ | — | ✅ | Docker image build verified locally if noted in release notes |
+| 12 Release | ✅ | ✅ | — | ✅ | Docker image built and API smoke-tested in GitHub Actions (no Docker daemon in the dev container); clean non-editable install verified |
 
 ## Acceptance checklist
 Repository: code, docs and CI committed; no secrets. **New repository not created**
