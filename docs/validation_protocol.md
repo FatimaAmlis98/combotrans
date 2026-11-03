@@ -59,3 +59,47 @@ not as findings.
   deviation is reported as a deviation.
 * All outputs are written to `validation/results/` with the script version and checksums.
 * Script: `scripts/validate_almanac.py`.
+
+---
+
+# Addendum A (pre-specified 2026-11-03, before any effect values were examined)
+
+## V5 — Cross-screen reproducibility of Bliss synergy: NCI-ALMANAC vs Sanger anchored screen
+
+**Second dataset.** Sanger breast anchored combination screen (Jaaks P et al., *Nature*
+2022;603:166–173; GDSC combinations portal file `breast_anchor_combo.csv.gz`, SHA-256
+`aee131238bb21f8cac72886fc300d84918cdd0283e6a95b711a58fc3de5ccc2b`). It is independent of
+NCI-ALMANAC (different institution, assay, design and time). Drug names are matched to
+ALMANAC NSC numbers using NCI's `ComboCompoundNames_small.txt` (SHA-256
+`a8716065613a37ca8b71d2b9c8a0be2f2cecab0217309f63d9ca086a47b0fb07`) by exact
+case/punctuation-insensitive name keys only. Cell lines are matched by the same key
+(e.g. `HS 578T` ↔ `Hs-578-T`, `MDA-MB-231/ATCC` ↔ `MDA-MB-231` via an explicit map).
+
+Only the overlap was inspected before writing this addendum: 9 shared drugs, all 6
+ALMANAC breast lines, ≈ 33 unordered pairs.
+
+**Unit of analysis.** Unordered drug pair × cell line tested in both screens.
+
+**Effects (both in percentage points, positive = more inhibition than Bliss).**
+* ALMANAC (ComboTrans): Bliss excess at the combination cell with the highest concentration
+  of both drugs, from `build_dose_matrix` + `bliss_matrix` on all ALMANAC records of the
+  block (ALMANAC repeats are one evidence unit). Secondary: mean Bliss over all
+  combination cells.
+* Sanger: `Delta Emax` × 100 (Bliss-expected minus observed viability at the library drug's
+  maximum concentration), averaged over anchor concentrations and over both anchor/library
+  orientations when both exist.
+
+**Endpoints (descriptive; no acceptance threshold).**
+1. Spearman correlation between screens (95 % CI by bootstrap over units, 2000 resamples,
+   seed 20261103).
+2. Direction agreement with the ComboTrans threshold (synergy > +10 pp, antagonism < −10 pp,
+   else additive): 3×3 table, percent agreement and Cohen's κ.
+3. Replication rate: among units synergistic in ALMANAC, the proportion also synergistic in
+   Sanger (Wilson 95 % CI); and the reverse.
+
+**Pre-stated caveats.** Different designs (3×3 matrix vs 2-anchor × 7-dose), concentration
+ranges, readouts (NCI-60 growth vs CellTiter-Glo viability) and durations; ALMANAC growth
+values > 100 % inhibition are clipped for Bliss. Low agreement therefore cannot be attributed
+to irreproducibility alone. Results inform hypothesis H3 only descriptively.
+
+Script: `scripts/validate_cross_screen.py`; outputs: `validation/results/cross_screen_*.{json,csv}`.
