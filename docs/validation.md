@@ -68,8 +68,40 @@ classifications.
   are therefore not independent studies (0 % of pair × cell-line blocks with ≥ 2 units).
 
 ### V4 hypotheses
-H1–H4 cannot be tested with NCI-ALMANAC alone (no PK, no normal models, no independent
-second study). This is a finding about evidence availability, reported as a limitation.
+H1, H2 and H4 cannot be tested with NCI-ALMANAC alone (no PK, no normal models). H3 was
+examined descriptively with a second screen (V5 below).
+
+## 2b. Cross-screen reproducibility (V5, pre-specified in Addendum A)
+
+NCI-ALMANAC vs the independent Sanger breast anchored screen (Jaaks et al., Nature 2022).
+Script `scripts/validate_cross_screen.py`; results `validation/results/cross_screen_*`.
+Units: 203 drug pair × cell-line combinations (35 pairs, 6 cell lines; all ALMANAC blocks 3×3;
+no ambiguous name matches).
+
+| Endpoint | Result |
+|---|---|
+| Spearman ρ, ALMANAC top-dose Bliss vs Sanger ΔEmax | **0.21** (bootstrap 95 % CI 0.08–0.34) |
+| Spearman ρ, ALMANAC mean Bliss (secondary) | 0.03 |
+| Direction agreement (±10 pp) | 37 %; Cohen's κ = **0.02** |
+| ALMANAC-synergistic units also synergistic in Sanger | **2 / 82 (2.4 %; Wilson 95 % CI 0.7–8.5 %)** |
+| Sanger-synergistic units also synergistic in ALMANAC | 2 / 3 |
+
+Direction table (rows ALMANAC, columns Sanger): additive 62/18/0, antagonism 28/12/1,
+synergy 74/6/2 (additive/antagonism/synergy).
+
+**Exploratory (not pre-specified) sensitivity.** In 50 / 203 units ALMANAC's top-dose cell
+shows net cell kill (inhibition > 1), which is clipped in the Bliss expectation but not in
+the observation, inflating apparent synergy. Clipping the observation too reduces
+ALMANAC synergy calls from 82 to 41, but replication in Sanger remains 1 / 41 and ρ is
+unchanged (0.21) (`cross_screen_units_exploratory.csv`).
+
+**Interpretation.** Across two independent public screens, Bliss synergy calls for the same
+drug pair in the same cell line agreed no better than chance, and apparent synergy in one
+screen almost never replicated in the other. This is consistent with hypothesis H3's premise
+(single-study synergy is weak evidence) but cannot be attributed to irreproducibility alone:
+the screens differ in design (3×3 vs anchored 2 × 7), concentrations, readout (NCI-60 growth vs
+viability), duration and metric definition (top-cell Bliss excess vs curve-level ΔEmax).
+It supports ComboTrans' rule that a single evidence unit never counts as reproduced.
 
 ## 3. Workflow validation on synthetic scenarios
 

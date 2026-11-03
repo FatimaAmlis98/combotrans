@@ -15,6 +15,25 @@ datasets:
     access: automatic
     expected_sha256: 69367a8b654908ebf70a752548c8d240fda2b751336eff0241a5986628696100
     adapter: combotrans.ingestion.nci_almanac
+  nci_almanac_names:
+    name: NCI-ALMANAC compound names
+    provider: NCI Developmental Therapeutics Program
+    official_url: https://dtp.cancer.gov/ncialmanac/
+    download_url: https://wiki.nci.nih.gov/download/attachments/338237347/ComboCompoundNames_small.txt
+    access: automatic
+    expected_sha256: a8716065613a37ca8b71d2b9c8a0be2f2cecab0217309f63d9ca086a47b0fb07
+    license: "Public data released by NCI DTP."
+    adapter: scripts/validate_cross_screen.py
+  sanger_anchor_breast:
+    name: Sanger breast anchored combination screen (curve-level summaries)
+    provider: Wellcome Sanger Institute
+    official_url: https://gdsc-combinations.depmap.sanger.ac.uk/
+    download_url: https://gdsc-combinations.depmap.sanger.ac.uk/downloads/breast/anchor_combo
+    access: automatic
+    expected_sha256: aee131238bb21f8cac72886fc300d84918cdd0283e6a95b711a58fc3de5ccc2b
+    publication: "Jaaks P et al. Nature 2022;603:166-173. doi:10.1038/s41586-022-04437-2"
+    license: "See GDSC combinations portal terms."
+    adapter: combotrans.ingestion.sanger_anchor
   drugcomb:
     name: DrugComb
     provider: FIMM, University of Helsinki

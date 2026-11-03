@@ -1,0 +1,65 @@
+{
+  "protocol": "docs/validation_protocol.md#addendum-a",
+  "software_version": "0.1.0",
+  "python": "3.12.3",
+  "run_at": "2026-11-03T17:07:28.157840+00:00",
+  "inputs": {
+    "ComboDrugGrowth_Nov2017.csv": "085747b9ebfcd9b4e7eceb8feb5f2a4975108585c039960bdd07cec3b83a8ff1",
+    "ComboCompoundNames_small.txt": "a8716065613a37ca8b71d2b9c8a0be2f2cecab0217309f63d9ca086a47b0fb07",
+    "breast_anchor_combo.csv.gz": "aee131238bb21f8cac72886fc300d84918cdd0283e6a95b711a58fc3de5ccc2b"
+  },
+  "n_units": 203,
+  "n_pairs": 35,
+  "ambiguous_name_keys": {},
+  "almanac_grids": {
+    "3x3": 203
+  },
+  "spearman_top": {
+    "rho": 0.21297536550440385,
+    "ci95": [
+      0.07698798083220694,
+      0.34347427853043405
+    ],
+    "p_value_normal_approx": 0.00247035900463871
+  },
+  "spearman_secondary_mean_bliss": 0.03037719013860239,
+  "direction_table": {
+    "additive": {
+      "additive": 62,
+      "antagonism": 18,
+      "synergy": 0
+    },
+    "antagonism": {
+      "additive": 28,
+      "antagonism": 12,
+      "synergy": 1
+    },
+    "synergy": {
+      "additive": 74,
+      "antagonism": 6,
+      "synergy": 2
+    }
+  },
+  "percent_agreement": 0.37438423645320196,
+  "cohen_kappa": 0.02222475063526376,
+  "replication_almanac_synergy_in_sanger": {
+    "k": 2,
+    "n": 82,
+    "ci95": [
+      0.006714370270737513,
+      0.0846337846125502
+    ]
+  },
+  "replication_sanger_synergy_in_almanac": {
+    "k": 2,
+    "n": 3,
+    "ci95": [
+      0.2076595988078242,
+      0.9385080559790691
+    ]
+  },
+  "summary_effects": {
+    "almanac_top_median": 1.6439999999999955,
+    "sanger_median": -1.7100292749999997
+  }
+}

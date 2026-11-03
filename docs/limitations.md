@@ -11,6 +11,9 @@
 * Public combination screens rarely include non-malignant models, so selectivity is often
   *insufficient* — this reflects the evidence base, not a software default.
 
+* The cross-screen comparison (V5) relies on curve-level Sanger summaries; Sanger raw
+  well-level data (figshare) have not been imported.
+
 ## Methods
 * The 4PL model assumes monotone sigmoidal responses.
 * Loewe is undefined above the lower monotherapy Emax; such cells are reported, not imputed.
