@@ -1,0 +1,42 @@
+# Data sources
+
+Status as of 2026-11-03 (development environment). Raw data are never committed.
+
+| Source | Access | Adapter | Status |
+|---|---|---|---|
+| NCI-ALMANAC (`ComboDrugGrowth_Nov2017.zip`) | automatic, SHA-256 verified | `ingestion/nci_almanac.py` | **Working**: downloaded, imported and used for validation |
+| DrugComb | manual import | `ingestion/drugcomb.py` | Site unreachable from environment (connection reset); default mapping unverified |
+| DrugCombDB | manual import | `ingestion/drugcombdb.py` | Site unreachable (proxy refused); default mapping unverified |
+| Sanger pan-cancer anchored screen (Bashi et al., Cancer Discov 2024; 757 lines, 51 combinations) | manual + YAML mapping | `generic_upload` | Not downloaded; anchored design ⇒ Bliss/HSA only |
+| ChEMBL REST | API (cached) | `biology/chembl.py` | Reachable; tested with mocks; live test optional |
+| Reactome ContentService | API (cached) | `biology/pathways.py` | Reachable; tested with mocks |
+| ClinicalTrials.gov API v2 | API (cached) | `biology/clinical_trials.py` | Reachable; tested with mocks |
+| DepMap CRISPRGeneEffect / Model | manual download | `biology/depmap.py` | File-based import; release must be recorded |
+| PubChem | API | (molecular weights) | Reachable; MW must be recorded with source in drugs.csv |
+| Human PK (labels, regulatory reviews, PK papers, NCATS Inxight) | manual curation | `ingestion/pharmacokinetics.py` | **No real records shipped** |
+
+## NCI-ALMANAC
+* URL: https://wiki.nci.nih.gov/download/attachments/338237347/ComboDrugGrowth_Nov2017.zip
+* SHA-256: `69367a8b654908ebf70a752548c8d240fda2b751336eff0241a5986628696100` (85,966,226 bytes)
+* Citation: Holbeck SL et al. *Cancer Res* 2017;77(13):3564–3576. doi:10.1158/0008-5472.CAN-17-0489
+* `combotrans datasets download nci_almanac` then
+  `combotrans data import --source nci_almanac --file data/raw/nci_almanac/ComboDrugGrowth_Nov2017.csv`
+  (the full file is 3.7 M rows; use `import_almanac(path, panels=[...])` in Python to subset).
+
+## Manual import workflow (DrugComb / DrugCombDB / Sanger / any lab file)
+1. Download in a browser following the provider's terms; note the release/date.
+2. Check the column names; write a mapping YAML if they differ from the defaults.
+3. `combotrans data import --source drugcomb --file response.csv [--mapping m.yaml]`.
+4. Inspect `data/interim/<dataset_id>/rejected_rows.csv` and the mapping reports.
+5. Re-distributed records receive `parent_dataset` so they are not counted as independent.
+
+## PK curation
+Add one row per reported value to `data/reference/pk_curated.csv` with the citation,
+population, regimen, dose and route. Prefer unbound Cmax or a plasma-protein-binding value
+from the same population. Add the molecular weight (with source) to `drugs.csv` if values
+are in mass units. Rows without citations are rejected.
+
+## Licensing
+Respect each provider's terms; aggregated databases inherit the licences of their source
+studies. ComboTrans does not scrape websites and respects API rate limits (≤ 3 req/s/host,
+cached responses).

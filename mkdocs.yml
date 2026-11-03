@@ -1,0 +1,28 @@
+site_name: ComboTrans
+site_description: Translational evidence assessment for preclinical cancer drug combinations
+docs_dir: docs
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Science:
+      - Methodology: scientific_methodology.md
+      - Statistical methods: statistical_methods.md
+      - Research protocol: research_protocol.md
+      - Validation protocol: validation_protocol.md
+      - Validation: validation.md
+      - Limitations: limitations.md
+  - Data:
+      - Data sources: data_sources.md
+      - Data dictionary: data_dictionary.md
+  - Software:
+      - Architecture: architecture.md
+      - User guide: user_guide.md
+      - API reference: api_reference.md
+      - Developer guide: developer_guide.md
+      - Implementation walkthrough: IMPLEMENTATION_WALKTHROUGH.md
+      - Development progress: DEVELOPMENT_PROGRESS.md
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true

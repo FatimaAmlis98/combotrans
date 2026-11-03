@@ -1,0 +1,34 @@
+# Limitations
+
+## Data
+* **No real human PK values are shipped.** Exposure assessments on real data return
+  *insufficient PK evidence* until users curate `data/reference/pk_curated.csv` with
+  citations. This is deliberate (no unverified values).
+* DrugComb, DrugCombDB and the Sanger 2024 screen were not reachable from the development
+  environment; their adapters use documented default column mappings that must be checked
+  against the actual download.
+* NCI-ALMANAC exposure duration is not stored per row; it is left missing unless supplied.
+* Public combination screens rarely include non-malignant models, so selectivity is often
+  *insufficient* — this reflects the evidence base, not a software default.
+
+## Methods
+* The 4PL model assumes monotone sigmoidal responses.
+* Loewe is undefined above the lower monotherapy Emax; such cells are reported, not imputed.
+* ZIP numbers are close to but not identical with SynergyFinder.
+* Bootstrap intervals with 2–4 biological replicates are coarse.
+* Random-effects estimates with k = 2–3 units are imprecise; HKSJ intervals are wide by design.
+* Exposure: plasma ≠ tumour exposure; in-vitro media protein binding is not corrected;
+  active metabolites are listed, not modelled; one-compartment duration estimates ignore
+  absorption and distribution phases; inter-individual variability is reported, not
+  propagated.
+* Selectivity in 2D normal-cell cultures does not capture organ, immune or cumulative
+  toxicity.
+* Thresholds (activity 0.5, synergy 10 pp, exposure ratios 1/10, Δ 0.10/0.20, I² 0.75) are
+  documented heuristics, not validated cut-points; they are configurable and versioned.
+* Independence detection relies on metadata (study, publication, parent dataset,
+  measurement fingerprints); unrecorded re-use of data cannot be detected.
+
+## Scope
+* Evaluates preclinical evidence only; no clinical recommendations or dosing.
+* Translational categories have not been validated against clinical outcomes.
+* Comparison with SIR and Combocat (named in the brief) has not been documented.

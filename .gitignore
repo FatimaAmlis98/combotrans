@@ -31,3 +31,4 @@ data/reports/*
 
 # Notebooks
 .ipynb_checkpoints/
+!data/reference/*.template.csv

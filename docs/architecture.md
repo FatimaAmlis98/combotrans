@@ -1,0 +1,59 @@
+# Architecture
+
+**Principle:** the scientific engine (`src/combotrans`) is independent of every interface.
+The CLI, API, dashboard and reports call the same functions; no calculation lives in a
+Streamlit page or route.
+
+```
+            ┌─────────── interfaces ───────────┐
+ CLI (Typer)   REST API (FastAPI)   Dashboard (Streamlit)   Reports (PDF/CSV/JSON)
+      └──────────────┬──────────────────┴──────────────┬──────────┘
+                     ▼                                 ▼
+             workflow.py  (Workspace, assess_combination)
+                     │
+  ┌──────────┬───────┴──────┬─────────────┬────────────────┬──────────────┐
+  quality   efficacy   pharmacokinetics   selectivity   reproducibility   biology
+  └──────────┴──────────────┴──────┬──────┴────────────────┴──────────────┘
+                                   ▼
+                     evidence (dimensions → rules → gaps → graph)
+                                   ▲
+   ingestion (adapters, manifests) → harmonization (ids, units, schedules) → core models
+                                   │
+                 data/{raw,interim,processed,reference,manifests}  ·  database (SQLAlchemy)
+```
+
+| Package | Responsibility |
+|---|---|
+| `core` | enums (controlled vocabularies), Pydantic models, canonical schema, exceptions, provenance |
+| `ingestion` | source adapters (NCI-ALMANAC, DrugComb, DrugCombDB, generic), downloads, manifests, PK tables |
+| `harmonization` | drug/cell-line registries (exact, ambiguity-aware), unit conversion, schedules, pair orientation, duplicates, pipeline |
+| `quality` | QC engine and per-analysis suitability |
+| `efficacy` | dose-matrix extraction, 4PL, Bliss/HSA/Loewe/ZIP, bootstrap, metric comparison, engine |
+| `pharmacokinetics` | PK normalisation, unbound derivation, exposure ratios, duration models, compatibility rules |
+| `selectivity` | normal-model discovery, SI, combination comparison, missing-evidence statements |
+| `reproducibility` | study matching, independence graph, meta-analysis, heterogeneity, sensitivity |
+| `biology` | cached HTTP, ChEMBL, Reactome, ClinicalTrials.gov, DepMap, molecular context |
+| `evidence` | dimension assessments, decision rules, grading, gaps, recommendations, provenance graph |
+| `reporting` | JSON/CSV/PDF writers and report registry |
+| `database` | schema, engine/session, repositories (SQLite default, PostgreSQL via URL) |
+| `api` | FastAPI app, routes, workspace cache |
+
+## Data layers
+`raw` (unchanged files, SHA-256 in manifest, never overwritten) → `interim` (rejected rows,
+mapping reports, side tables) → `processed` (canonical CSV per dataset) → analyses.
+`reference` holds curated registries and PK. `demo` holds synthetic data only.
+
+## Configuration
+Scientific thresholds live in versioned YAML (`configs/`); deployment settings in
+environment variables (`.env.example`). The evidence rule-set version is recorded in every
+assessment.
+
+## Concurrency
+API endpoints are synchronous and executed in FastAPI's thread pool. One translational
+assessment takes seconds (bootstrap size is a parameter), so no job queue was added;
+batch processing uses `combotrans translational assess --all`.
+
+## Database
+Tables: `datasets`, `measurements`, `analyses` (JSON results), `reports`, `schema_info`.
+Schema created idempotently by `init_db()` (no Alembic migrations yet; schema version 1.0
+is recorded for future migrations).

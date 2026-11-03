@@ -43,6 +43,7 @@ dev = [
   "pre-commit>=3.7",
 ]
 docs = ["mkdocs>=1.6", "mkdocs-material>=9.5"]
+notebooks = ["nbformat>=5.9", "nbclient>=0.10", "ipykernel>=6.29"]
 all = ["combotrans[api,dashboard,dev,docs]"]
 
 [project.scripts]

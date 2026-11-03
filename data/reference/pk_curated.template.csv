@@ -1,0 +1,1 @@
+record_id,drug,parameter,value,unit,dose,route,regimen,dosing_interval_h,steady_state,population,n_subjects,variability_cv_percent,matrix,active_metabolite,source_type,source_citation,source_url,accessed,is_synthetic,notes

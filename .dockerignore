@@ -1,0 +1,10 @@
+.venv
+**/__pycache__
+data/raw
+data/interim
+data/processed
+data/external
+data/reports
+*.db
+validation
+notebooks
