@@ -41,6 +41,8 @@ dev = [
   "mypy>=1.10",
   "types-PyYAML",
   "pre-commit>=3.7",
+  # independent reference implementation used only in validation tests (GPL-3.0)
+  "synergy==1.0.0",
 ]
 docs = ["mkdocs>=1.6", "mkdocs-material>=9.5"]
 notebooks = ["nbformat>=5.9", "nbclient>=0.10", "ipykernel>=6.29"]

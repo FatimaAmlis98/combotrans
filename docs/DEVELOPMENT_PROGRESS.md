@@ -9,7 +9,7 @@ reference or real data, not just unit-tested.
 | 1 Core models, harmonisation, provenance, database | ✅ | ✅ | ✅ (via ALMANAC V1/V2) | ✅ | SQLite tested; PostgreSQL supported via URL, not tested |
 | 2 Public dataset integration | ⚠️ | ✅ | ✅ NCI-ALMANAC | ✅ | DrugComb/DrugCombDB/Sanger: manual-import adapters with unverified default mappings (sources unreachable) |
 | 3 QC engine | ✅ | ✅ | ⚠️ | ✅ | Thresholds are heuristics |
-| 4 Efficacy engine | ✅ | ✅ | ✅ analytic references; Bliss vs NCI | ✅ | No SynergyFinder cross-run (R unavailable) |
+| 4 Efficacy engine | ✅ | ✅ | ✅ analytic references; Bliss vs NCI; cross-checked vs `synergy` package | ✅ | SynergyFinder (R) itself not run; Loewe 1e-6 criterion missed due to reference-solver tolerance (documented) |
 | 5 PK compatibility | ✅ | ✅ | ⚠️ analytic only | ✅ | 0 real drugs with curated PK |
 | 6 Selectivity | ✅ | ✅ | ⚠️ synthetic only | ✅ | No real normal-model data integrated |
 | 7 Reproducibility | ✅ | ✅ | ✅ meta-analysis vs statsmodels | ✅ | |

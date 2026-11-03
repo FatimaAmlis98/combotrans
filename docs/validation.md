@@ -15,9 +15,33 @@ Validation is reported at three levels. Only what was actually run is claimed.
 | PK | one-compartment analytic values (half-lives, accumulation R = 2 at τ = t½, steady-state time above), trapezoid AUC, unit conversions | pass |
 | Selectivity | identical cancer/normal responses → not selective; 100× shift → selective; missing → insufficient; mismatched assay/duration → not comparable | pass |
 
-SynergyFinder itself (R) was not available in the development environment, so
-cross-software numeric comparison for Loewe/ZIP has not been performed; agreement is
-established against analytically defined null surfaces instead.
+### Cross-implementation check (`tests/scientific_validation/test_cross_implementation.py`)
+
+SynergyFinder (R) was not available, so Bliss, Loewe and ZIP were compared with the
+independent Python package `synergy` 1.0.0 (Wooten et al., Bioinformatics 2021). Both
+received identical monotherapy Hill curves, isolating the null-model calculations. Eight
+blocks: six full-matrix demo blocks plus two analytic surfaces. Acceptance criteria were
+written before running.
+
+| Metric | Pre-specified criterion | Result | Met? |
+|---|---|---|---|
+| Bliss (fitted single-drug curves in both) | max \|Δ\| < 1e-6 pp | max 2.8e-14 pp | yes |
+| Loewe | max \|Δ\| < 1e-6 pp | max 1.7e-4 pp | **no** — see below |
+| ZIP | mean \|Δ\| < 1 pp and Spearman ρ > 0.99 | mean 0.0026–0.21 pp, ρ 0.9974–0.9998 on seven blocks; **0.995 pp** (ρ 0.9967) on DEMO-07+08 | yes (narrowly on one block) |
+
+* **Loewe deviation.** `synergy` solves the Loewe equation with
+  `scipy.optimize.minimize_scalar` at default tolerance (equation residual up to 3e-5);
+  ComboTrans' Brent root has residual < 1e-9. The 1.7e-4 pp gap is therefore the reference
+  solver's precision. The test now asserts the Loewe equation residual < 1e-8 directly and
+  compares with `synergy` at 1e-3 pp. Undefined (above lower Emax) cells coincide exactly.
+* **ZIP sensitivity.** On DEMO-07+08 — a block pooling two contradictory studies, which gives
+  an irregular surface — the median difference is ~0 but four high-dose cells differ by
+  4–15 pp because the two optimisers reach different directional fits. ZIP values in
+  regions where directional fits are poorly constrained should be interpreted with care;
+  this is now listed in the limitations.
+* ComboTrans' *reported* Bliss uses observed monotherapy responses (SynergyFinder
+  convention); `synergy` uses fitted curves, so the Bliss check evaluates ComboTrans' Bliss
+  formula on the same fitted curves.
 
 ## 2. Independent real-data validation (NCI-ALMANAC)
 
@@ -57,6 +81,6 @@ what the rules state; they are **not** evidence about real combinations.
 ## 4. Not yet validated
 * Translational categories against an external reference standard (e.g. combinations with
   documented clinical outcomes) — no such dataset was assembled.
-* Loewe/ZIP numeric agreement with SynergyFinder on shared real matrices.
+* Numeric agreement with SynergyFinder (R) itself; the independent `synergy` package was used instead.
 * DrugComb/DrugCombDB/Sanger adapters on real downloads (sources unreachable here; column
   mappings must be verified on first import).
