@@ -10,7 +10,7 @@ reference or real data, not just unit-tested.
 | 2 Public dataset integration | ⚠️ | ✅ | ✅ NCI-ALMANAC; Sanger anchored summaries | ✅ | DrugComb/DrugCombDB: manual-import adapters with unverified default mappings (sources unreachable) |
 | 3 QC engine | ✅ | ✅ | ⚠️ | ✅ | Thresholds are heuristics |
 | 4 Efficacy engine | ✅ | ✅ | ✅ analytic references; Bliss vs NCI; cross-checked vs `synergy` package | ✅ | SynergyFinder (R) itself not run; Loewe 1e-6 criterion missed due to reference-solver tolerance (documented) |
-| 5 PK compatibility | ✅ | ✅ | ⚠️ analytic only | ✅ | 0 real drugs with curated PK |
+| 5 PK compatibility | ✅ | ✅ | ⚠️ analytic only | ✅ | 0 real drugs with curated PK; openFDA label curation aid added (candidates for review only) |
 | 6 Selectivity | ✅ | ✅ | ⚠️ synthetic only | ✅ | No real normal-model data integrated |
 | 7 Reproducibility | ✅ | ✅ | ✅ meta-analysis vs statsmodels | ✅ | |
 | 8 Biological context | ✅ | ✅ (mocked) | ⚠️ | ✅ | Live API tests optional (`COMBOTRANS_LIVE_TESTS=1`) |

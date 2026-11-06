@@ -111,6 +111,13 @@ datasets:
     access: api
     license: Public domain
     adapter: combotrans.harmonization.drug_normalization
+  openfda_labels:
+    name: openFDA drug labels (curation aid)
+    provider: U.S. Food and Drug Administration
+    official_url: https://open.fda.gov/apis/drug/label/
+    access: api
+    license: "Public domain (U.S. Government work); see openFDA terms."
+    adapter: combotrans.pharmacokinetics.label_curation
   pk_curated:
     name: Curated human pharmacokinetics
     provider: ComboTrans curators (user-supplied)

@@ -57,6 +57,7 @@ Add reference information in `data/reference/`: `drugs.csv` (identifiers, MW),
 | `combotrans translational assess -c ID \| --all` | full assessment with gaps |
 | `combotrans report generate -c ID [--formats pdf,csv,json]` | reports |
 | `combotrans demo generate` | regenerate synthetic dataset |
+| `combotrans pk label-candidates --drug NAME` | candidate PK values from FDA labels for curator review (never written to pk_curated.csv) |
 
 `-c` accepts a combination id (`COMB-xxxxxxxx`) or `DRUG_A+DRUG_B`; `--cell-line` selects
 the cancer model.

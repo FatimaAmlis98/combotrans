@@ -14,6 +14,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | ClinicalTrials.gov API v2 | API (cached) | `biology/clinical_trials.py` | Reachable; tested with mocks |
 | DepMap CRISPRGeneEffect / Model | manual download | `biology/depmap.py` | File-based import; release must be recorded |
 | PubChem | API | (molecular weights) | Reachable; MW must be recorded with source in drugs.csv |
+| openFDA drug labels | API (cached) | `pharmacokinetics/label_curation.py` | **Curation aid only**: lists candidate PK values with label provenance for review; never writes PK values |
 | Human PK (labels, regulatory reviews, PK papers, NCATS Inxight) | manual curation | `ingestion/pharmacokinetics.py` | **No real records shipped** |
 
 ## NCI-ALMANAC
@@ -32,6 +33,15 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 5. Re-distributed records receive `parent_dataset` so they are not counted as independent.
 
 ## PK curation
+Start with `combotrans pk label-candidates --drug <generic name>`: it retrieves FDA label
+pharmacokinetics sections from openFDA and writes every number-with-unit in sentences that
+mention Cmax, AUC, half-life, Tmax or protein binding to
+`data/reference/pk_label_candidates/<drug>.csv`, with the full sentence, a dose hint, a
+steady-state hint, a flag for values inside parentheses (often CI or range bounds), and the
+label's set ID, effective date, manufacturer and DailyMed link. Candidates include
+look-alikes (e.g. "steady state within 7 days" read as a half-life), so each must be read in
+context before being copied into `pk_curated.csv`.
+
 Add one row per reported value to `data/reference/pk_curated.csv` with the citation,
 population, regimen, dose and route. Prefer unbound Cmax or a plasma-protein-binding value
 from the same population. Add the molecular weight (with source) to `drugs.csv` if values
