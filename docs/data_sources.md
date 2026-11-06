@@ -6,7 +6,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 |---|---|---|---|
 | NCI-ALMANAC (`ComboDrugGrowth_Nov2017.zip`) | automatic, SHA-256 verified | `ingestion/nci_almanac.py` | **Working**: downloaded, imported and used for validation |
 | DrugComb | manual import | `ingestion/drugcomb.py` | Site unreachable from environment (connection reset); default mapping unverified |
-| DrugCombDB | manual import | `ingestion/drugcombdb.py` | Site unreachable (proxy refused); default mapping unverified |
+| DrugCombDB | automatic (http://drugcombdb.denglab.org/download/) | `ingestion/drugcombdb.py` | **Working**: real format verified (cell lines joined from the scored file; Response = % of control); used in V6/V7. The idrblab.cn mirror is unreachable |
 | Sanger anchored screens (GDSC combinations portal; breast/colon/pancreas: Jaaks et al., Nature 2022) | automatic (curve-level summaries) | `ingestion/sanger_anchor.py` | **Working** for summary files; used in V5. Well-level data (figshare) and the 2024 pan-cancer screen not imported |
 | NCI-ALMANAC compound names (`ComboCompoundNames_small.txt`) | automatic | used by V5 | NSC → name map (exact keys only) |
 | ChEMBL REST | API (cached) | `biology/chembl.py` | Reachable; tested with mocks; live test optional |

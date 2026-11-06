@@ -1,0 +1,595 @@
+pair,cell_line,source_1,source_2,effect_1,effect_2,status,n_sources
+5 fu | bortezomib,hct116,ALMANAC,ONEIL,-2.483261456203925,0.6471124907573388,reproduced,2
+5 fu | bortezomib,ht29,ALMANAC,ONEIL,-4.807525313591905,3.38307563595497,reproduced,2
+5 fu | bortezomib,ncih23,ALMANAC,ONEIL,-9.534150523766758,-2.30474481109067,reproduced,2
+5 fu | bortezomib,ncih460,ALMANAC,ONEIL,-16.62687532419749,-0.9476765503303249,partially_reproduced,2
+5 fu | bortezomib,ovcar3,ALMANAC,ONEIL,-3.176801210902503,-1.6620267378997255,reproduced,2
+5 fu | bortezomib,skov3,ALMANAC,ONEIL,8.489650510436709,-0.9533316298654553,reproduced,2
+5 fu | bortezomib,sw620,ALMANAC,ONEIL,1.7079760242638642,3.138991739422986,reproduced,2
+5 fu | bortezomib,t47d,ALMANAC,ONEIL,-4.205515674740488,0.1562609989148554,reproduced,2
+5 fu | bortezomib,uacc62,ALMANAC,ONEIL,-7.52755570811385,-4.969074910810765,reproduced,2
+5 fu | dasatinib,hct116,ALMANAC,ONEIL,-4.450978475457792,-3.9897120180583796,reproduced,2
+5 fu | dasatinib,ht29,ALMANAC,ONEIL,-3.4571702754466846,2.030544811335994,reproduced,2
+5 fu | dasatinib,ncih23,ALMANAC,ONEIL,-1.5427068933555705,-4.831330061527725,reproduced,2
+5 fu | dasatinib,ncih460,ALMANAC,ONEIL,0.131563018330013,3.4946114107341764,reproduced,2
+5 fu | dasatinib,ovcar3,ALMANAC,ONEIL,-1.1188033979083722,-6.8523962897397785,reproduced,2
+5 fu | dasatinib,skov3,ALMANAC,ONEIL,-2.359058321322669,-2.327186013362415,reproduced,2
+5 fu | dasatinib,sw620,ALMANAC,ONEIL,2.062749484406445,10.616820111197448,partially_reproduced,2
+5 fu | dasatinib,t47d,ALMANAC,ONEIL,2.0387953715716254,-4.566829545088984,reproduced,2
+5 fu | dasatinib,uacc62,ALMANAC,ONEIL,0.3036542915568648,0.3428541095884976,reproduced,2
+5 fu | lapatinib,hct116,ALMANAC,ONEIL,-5.867790763143052,-1.8120644782323285,reproduced,2
+5 fu | lapatinib,ht29,ALMANAC,ONEIL,-4.957107007525407,7.701809512572526,reproduced,2
+5 fu | lapatinib,ncih23,ALMANAC,ONEIL,-5.001440340858744,-4.662153343289344,reproduced,2
+5 fu | lapatinib,ncih460,ALMANAC,ONEIL,-6.05624338421588,-5.708350150772046,reproduced,2
+5 fu | lapatinib,ovcar3,ALMANAC,ONEIL,-8.18501678913,-3.743707190078221,reproduced,2
+5 fu | lapatinib,skov3,ALMANAC,ONEIL,3.1486183780333827,-0.30128818077164154,reproduced,2
+5 fu | lapatinib,sw620,ALMANAC,ONEIL,-0.6972181186365296,1.9581933130921296,reproduced,2
+5 fu | lapatinib,t47d,ALMANAC,ONEIL,-10.142384564559007,-7.054641984945264,partially_reproduced,2
+5 fu | lapatinib,uacc62,ALMANAC,ONEIL,-5.504068638044173,1.560342139029526,reproduced,2
+5 fu | sorafenib,hct116,ALMANAC,ONEIL,-2.9590117704318675,0.7696615413830223,reproduced,2
+5 fu | sorafenib,ht29,ALMANAC,ONEIL,-4.164999042069223,-1.0227043138298053,reproduced,2
+5 fu | sorafenib,ncih23,ALMANAC,ONEIL,-9.04139032812656,-4.999046148996992,reproduced,2
+5 fu | sorafenib,ncih460,ALMANAC,ONEIL,-11.383091535783784,-0.540155521731879,partially_reproduced,2
+5 fu | sorafenib,ovcar3,ALMANAC,ONEIL,-8.018059378187768,-9.08494188458122,reproduced,2
+5 fu | sorafenib,skov3,ALMANAC,ONEIL,3.896397892499161,11.665677564138711,partially_reproduced,2
+5 fu | sorafenib,sw620,ALMANAC,ONEIL,-4.4819909326206835,5.109862883609675,reproduced,2
+5 fu | sorafenib,t47d,ALMANAC,ONEIL,-10.49086320449839,-0.8915746756662517,partially_reproduced,2
+5 fu | sorafenib,uacc62,ALMANAC,ONEIL,-6.607297962571293,-0.1523577791933649,reproduced,2
+5 fu | sunitinib,hct116,ALMANAC,ONEIL,-1.6054699309575158,8.06701012343125,reproduced,2
+5 fu | sunitinib,ht29,ALMANAC,ONEIL,-4.74849549293515,9.946846599383285,reproduced,2
+5 fu | sunitinib,ncih23,ALMANAC,ONEIL,-11.586329229747623,3.0198821821464987,partially_reproduced,2
+5 fu | sunitinib,ncih460,ALMANAC,ONEIL,-12.088134398480934,3.8580802297201675,partially_reproduced,2
+5 fu | sunitinib,ovcar3,ALMANAC,ONEIL,-6.491773674192081,1.6140353182057843,reproduced,2
+5 fu | sunitinib,skov3,ALMANAC,ONEIL,7.264185898837828,11.347769418931293,partially_reproduced,2
+5 fu | sunitinib,sw620,ALMANAC,ONEIL,3.0655409296614393,6.9155175616761175,reproduced,2
+5 fu | sunitinib,t47d,ALMANAC,ONEIL,-9.443107007525414,6.989484606941616,reproduced,2
+5 fu | sunitinib,uacc62,ALMANAC,ONEIL,-5.971898679482091,5.117952558960279,reproduced,2
+bortezomib | carboplatin,hct116,ALMANAC,ONEIL,-0.6702409544019038,6.0119617298302295,reproduced,2
+bortezomib | carboplatin,ht29,ALMANAC,ONEIL,-2.512924689953964,0.8187271931871998,reproduced,2
+bortezomib | carboplatin,ncih23,ALMANAC,ONEIL,-6.852076266996643,1.2021260718553552,reproduced,2
+bortezomib | carboplatin,ncih460,ALMANAC,ONEIL,0.9118249261431112,4.191383300526956,reproduced,2
+bortezomib | carboplatin,ovcar3,ALMANAC,ONEIL,-4.733456001540091,-1.7013109818070768,reproduced,2
+bortezomib | carboplatin,skov3,ALMANAC,ONEIL,2.7052116071277337,-1.3249359769349678,reproduced,2
+bortezomib | carboplatin,sw620,ALMANAC,ONEIL,1.1229212874641175,3.686085219352628,reproduced,2
+bortezomib | carboplatin,t47d,ALMANAC,ONEIL,-0.40691086700986023,-4.425987769802087,reproduced,2
+bortezomib | carboplatin,uacc62,ALMANAC,ONEIL,-2.873489763230845,2.824329383741624,reproduced,2
+bortezomib | cyclophosphamide,hct116,ALMANAC,ONEIL,-15.998879855362937,3.220022982917132,partially_reproduced,2
+bortezomib | cyclophosphamide,ht29,ALMANAC,ONEIL,-7.300547225955536,-2.360688898469709,reproduced,2
+bortezomib | cyclophosphamide,ncih23,ALMANAC,ONEIL,-0.6344428140906595,-0.11304003137367469,reproduced,2
+bortezomib | cyclophosphamide,ncih460,ALMANAC,ONEIL,0.28587327418659153,4.22700414803012,reproduced,2
+bortezomib | cyclophosphamide,skov3,ALMANAC,ONEIL,-13.954333111111117,-1.4678493313736813,partially_reproduced,2
+bortezomib | cyclophosphamide,sw620,ALMANAC,ONEIL,-3.008565563641932,2.209864343832053,reproduced,2
+bortezomib | cyclophosphamide,t47d,ALMANAC,ONEIL,-10.982841351683286,-2.8967567734697144,partially_reproduced,2
+bortezomib | cyclophosphamide,uacc62,ALMANAC,ONEIL,-7.294198231569873,-2.10352739846972,reproduced,2
+bortezomib | dasatinib,hct116,ALMANAC,ONEIL,-2.2750360620050483,-4.618130143058378,reproduced,2
+bortezomib | dasatinib,ht29,ALMANAC,ONEIL,2.7855429966203165,1.6373390364018765,reproduced,2
+bortezomib | dasatinib,ncih23,ALMANAC,ONEIL,-6.7623636177169795,-58.83527353445526,partially_reproduced,2
+bortezomib | dasatinib,ncih460,ALMANAC,ONEIL,-5.4979381348156,5.408963109492332,reproduced,2
+bortezomib | dasatinib,ovcar3,ALMANAC,ONEIL,2.3877376211230636,-1.3680251897988027,reproduced,2
+bortezomib | dasatinib,skov3,ALMANAC,ONEIL,-2.2946415803658113,-5.93510234380907,reproduced,2
+bortezomib | dasatinib,sw620,ALMANAC,ONEIL,3.181590650472392,4.11777836098871,reproduced,2
+bortezomib | dasatinib,t47d,ALMANAC,ONEIL,-3.7027318941349017,2.289371977111628,reproduced,2
+bortezomib | dasatinib,uacc62,ALMANAC,ONEIL,0.22695656829935856,0.7638286536949849,reproduced,2
+bortezomib | lapatinib,hct116,ALMANAC,ONEIL,-6.733072259664754,-1.6049508282710794,reproduced,2
+bortezomib | lapatinib,ht29,ALMANAC,ONEIL,0.653935446797355,3.990919601047133,reproduced,2
+bortezomib | lapatinib,ncih23,ALMANAC,ONEIL,-14.500834037235089,1.396659426847744,partially_reproduced,2
+bortezomib | lapatinib,ncih460,ALMANAC,ONEIL,-8.08765373734055,5.318623846055121,reproduced,2
+bortezomib | lapatinib,ovcar3,ALMANAC,ONEIL,-4.020181532983427,-2.0367955822391353,reproduced,2
+bortezomib | lapatinib,skov3,ALMANAC,ONEIL,-7.899092331444361,3.280579802489302,reproduced,2
+bortezomib | lapatinib,sw620,ALMANAC,ONEIL,-3.0054150122374796,2.723648963866384,reproduced,2
+bortezomib | lapatinib,t47d,ALMANAC,ONEIL,-0.22833162594869838,-4.217565812713728,reproduced,2
+bortezomib | lapatinib,uacc62,ALMANAC,ONEIL,-0.8552507801286183,0.657101597786174,reproduced,2
+bortezomib | methotrexate,hct116,ALMANAC,ONEIL,-7.930134456311524,-5.486712424696781,reproduced,2
+bortezomib | methotrexate,ht29,ALMANAC,ONEIL,-3.767937668949681,-1.400210943232897,reproduced,2
+bortezomib | methotrexate,ncih23,ALMANAC,ONEIL,-1.4247746450292686,1.0987784652610348,reproduced,2
+bortezomib | methotrexate,ncih460,ALMANAC,ONEIL,-4.7705821296702124,1.3359258319799916,reproduced,2
+bortezomib | methotrexate,ovcar3,ALMANAC,ONEIL,-23.224031511596152,-2.7025125062063013,partially_reproduced,2
+bortezomib | methotrexate,skov3,ALMANAC,ONEIL,-13.141321912701983,0.34761197499227925,partially_reproduced,2
+bortezomib | methotrexate,sw620,ALMANAC,ONEIL,-6.323571069816421,-2.132361742487187,reproduced,2
+bortezomib | methotrexate,t47d,ALMANAC,ONEIL,-25.894874200928847,-4.8954671070946265,partially_reproduced,2
+bortezomib | methotrexate,uacc62,ALMANAC,ONEIL,-10.136724912594014,-2.759941604048367,partially_reproduced,2
+bortezomib | mitomycine,hct116,ALMANAC,ONEIL,-6.069462138811257,0.6870224484994132,reproduced,2
+bortezomib | mitomycine,ht29,ALMANAC,ONEIL,-7.124082518163015,3.7724051395021805,reproduced,2
+bortezomib | mitomycine,ncih23,ALMANAC,ONEIL,-1.5360711485417082,0.757813474635974,reproduced,2
+bortezomib | mitomycine,ncih460,ALMANAC,ONEIL,-1.6860441438265903,-1.9973426803491647,reproduced,2
+bortezomib | mitomycine,ovcar3,ALMANAC,ONEIL,-17.13432171903624,-1.881098151088815,partially_reproduced,2
+bortezomib | mitomycine,skov3,ALMANAC,ONEIL,-4.859426958350593,-4.410797356536634,reproduced,2
+bortezomib | mitomycine,sw620,ALMANAC,ONEIL,-3.7184109729270594,5.745828808231568,reproduced,2
+bortezomib | mitomycine,t47d,ALMANAC,ONEIL,-8.44966421285596,-4.575271910404619,reproduced,2
+bortezomib | mitomycine,uacc62,ALMANAC,ONEIL,-5.917535053563011,-3.23401860219284,reproduced,2
+bortezomib | paclitaxel,hct116,ALMANAC,ONEIL,1.758587077616193,-1.8172006765258069,reproduced,2
+bortezomib | paclitaxel,ht29,ALMANAC,ONEIL,-2.965618334546502,-2.720902855571491,reproduced,2
+bortezomib | paclitaxel,ncih23,ALMANAC,ONEIL,-3.516277115491364,-2.2687973555375764,reproduced,2
+bortezomib | paclitaxel,ncih460,ALMANAC,ONEIL,0.8676028641930701,0.5030483220701247,reproduced,2
+bortezomib | paclitaxel,ovcar3,ALMANAC,ONEIL,2.100229430348622,-1.4078080759381169,reproduced,2
+bortezomib | paclitaxel,skov3,ALMANAC,ONEIL,-7.693547676254244,-1.6565770436648064,reproduced,2
+bortezomib | paclitaxel,sw620,ALMANAC,ONEIL,-2.120068210511069,1.2033969037230512,reproduced,2
+bortezomib | paclitaxel,t47d,ALMANAC,ONEIL,1.631540284107491,-1.5570481236866498,reproduced,2
+bortezomib | paclitaxel,uacc62,ALMANAC,ONEIL,2.132760208410664,-4.012244655841366,reproduced,2
+bortezomib | sn 38,hct116,ALMANAC,ONEIL,2.5136275644913746,-0.42191162443901364,reproduced,2
+bortezomib | sn 38,ht29,ALMANAC,ONEIL,-3.115775686779775,1.005479530553032,reproduced,2
+bortezomib | sn 38,ncih23,ALMANAC,ONEIL,0.7167045950356611,-2.560633827179946,reproduced,2
+bortezomib | sn 38,ncih460,ALMANAC,ONEIL,-2.1512823846958233,4.679765393610204,reproduced,2
+bortezomib | sn 38,ovcar3,ALMANAC,ONEIL,2.7308706526758795,1.13101809530872,reproduced,2
+bortezomib | sn 38,skov3,ALMANAC,ONEIL,-1.6219793334672437,0.24056154982250288,reproduced,2
+bortezomib | sn 38,sw620,ALMANAC,ONEIL,-3.0638156720030882,7.93056054689999,reproduced,2
+bortezomib | sn 38,t47d,ALMANAC,ONEIL,1.31280072839306,2.8823754909967776,reproduced,2
+bortezomib | sn 38,uacc62,ALMANAC,ONEIL,3.326847727958046,0.6163367471369797,reproduced,2
+bortezomib | sorafenib,ht29,ALMANAC,ONEIL,-0.9917109889191562,-0.802040080316885,reproduced,2
+bortezomib | sorafenib,ncih23,ALMANAC,ONEIL,-9.20559718317196,0.9907151533626475,reproduced,2
+bortezomib | sorafenib,skov3,ALMANAC,ONEIL,-6.039149719883995,10.147249052124302,partially_reproduced,2
+bortezomib | sorafenib,uacc62,ALMANAC,ONEIL,-3.664998663542682,1.457929241652165,reproduced,2
+bortezomib | sunitinib,hct116,ALMANAC,ONEIL,-5.8170403670411766,3.200999818469734,reproduced,2
+bortezomib | sunitinib,ht29,ALMANAC,ONEIL,-3.2061729414461038,6.780230510987789,reproduced,2
+bortezomib | sunitinib,ncih23,ALMANAC,ONEIL,-2.538551377963084,1.616689448881108,reproduced,2
+bortezomib | sunitinib,ncih460,ALMANAC,ONEIL,-4.684329971273649,4.849641053683699,reproduced,2
+bortezomib | sunitinib,ovcar3,ALMANAC,ONEIL,-5.630807355555548,0.30631896567602324,reproduced,2
+bortezomib | sunitinib,skov3,ALMANAC,ONEIL,-4.0095103770926075,0.6385616132116694,reproduced,2
+bortezomib | sunitinib,sw620,ALMANAC,ONEIL,1.8511967226209787,2.6148512891504847,reproduced,2
+bortezomib | sunitinib,t47d,ALMANAC,ONEIL,-3.8948139733032483,8.995540101530281,reproduced,2
+bortezomib | sunitinib,uacc62,ALMANAC,ONEIL,-4.097474384382824,2.6216252399450477,reproduced,2
+bortezomib | temozolomide,ht29,ALMANAC,ONEIL,-5.797526526366414,-1.35461077346971,reproduced,2
+bortezomib | temozolomide,ncih23,ALMANAC,ONEIL,-1.4174447481843744,-9.06641443407742,reproduced,2
+bortezomib | temozolomide,ncih460,ALMANAC,ONEIL,-4.686934614593429,-1.986009854815356,reproduced,2
+bortezomib | temozolomide,skov3,ALMANAC,ONEIL,0.041222703222222594,-3.670411831373681,reproduced,2
+bortezomib | temozolomide,sw620,ALMANAC,ONEIL,-12.261349969779063,0.09956972287289767,partially_reproduced,2
+bortezomib | temozolomide,uacc62,ALMANAC,ONEIL,-6.945840819819689,-3.022361990825592,reproduced,2
+bortezomib | zolinza,hct116,ALMANAC,ONEIL,5.058818174842253,2.3395809756052897,reproduced,2
+bortezomib | zolinza,ht29,ALMANAC,ONEIL,-0.22354985745600253,3.3230922881617753,reproduced,2
+bortezomib | zolinza,ncih23,ALMANAC,ONEIL,-8.874334416160972,-0.8815515746367604,reproduced,2
+bortezomib | zolinza,ncih460,ALMANAC,ONEIL,1.2016798785389762,7.704204289218478,reproduced,2
+bortezomib | zolinza,ovcar3,ALMANAC,ONEIL,-2.4006340364355494,1.320451363993276,reproduced,2
+bortezomib | zolinza,skov3,ALMANAC,ONEIL,1.3806932732843118,9.340311763770373,reproduced,2
+bortezomib | zolinza,sw620,ALMANAC,ONEIL,1.5233612281647446,6.928835410688258,reproduced,2
+bortezomib | zolinza,t47d,ALMANAC,ONEIL,-1.1233868388543167,8.385805965286547,reproduced,2
+bortezomib | zolinza,uacc62,ALMANAC,ONEIL,-0.05720122193565934,3.977473176604007,reproduced,2
+carboplatin | dasatinib,hct116,ALMANAC,ONEIL,-4.539875407893972,-9.29152429305839,reproduced,2
+carboplatin | dasatinib,ht29,ALMANAC,ONEIL,-9.45331683642029,1.8612258061194942,reproduced,2
+carboplatin | dasatinib,ncih23,ALMANAC,ONEIL,-5.181105071745388,1.5586389351514978,reproduced,2
+carboplatin | dasatinib,ncih460,ALMANAC,ONEIL,0.07119252735645246,-0.24473483967719856,reproduced,2
+carboplatin | dasatinib,ovcar3,ALMANAC,ONEIL,-7.977087140024499,-0.07162871229590095,reproduced,2
+carboplatin | dasatinib,skov3,ALMANAC,ONEIL,0.37023526878350754,-2.9101670719780337,reproduced,2
+carboplatin | dasatinib,sw620,ALMANAC,ONEIL,-1.641045837308634,0.4710729031448988,reproduced,2
+carboplatin | dasatinib,t47d,ALMANAC,ONEIL,-0.6852518444444381,-4.721002256859375,reproduced,2
+carboplatin | dasatinib,uacc62,ALMANAC,ONEIL,1.074904006778273,3.770173049968381,reproduced,2
+carboplatin | lapatinib,hct116,ALMANAC,ONEIL,-3.3562916289341294,-3.0071998049386206,reproduced,2
+carboplatin | lapatinib,ht29,ALMANAC,ONEIL,-1.8209991888888841,3.6141564852592247,reproduced,2
+carboplatin | lapatinib,ncih23,ALMANAC,ONEIL,3.941919744532634,0.5596769927493351,reproduced,2
+carboplatin | lapatinib,ncih460,ALMANAC,ONEIL,-2.2968858222222264,-7.89565871796707,reproduced,2
+carboplatin | lapatinib,ovcar3,ALMANAC,ONEIL,-8.78592860637279,-0.9246736692369959,reproduced,2
+carboplatin | lapatinib,skov3,ALMANAC,ONEIL,-0.36937238061764877,-1.6081883569052058,reproduced,2
+carboplatin | lapatinib,sw620,ALMANAC,ONEIL,-2.8982391456725694,-4.818560200635709,reproduced,2
+carboplatin | lapatinib,t47d,ALMANAC,ONEIL,-7.188032912147526,-4.299767138745919,reproduced,2
+carboplatin | lapatinib,uacc62,ALMANAC,ONEIL,-3.2786597719958475,6.915679843853141,reproduced,2
+carboplatin | sorafenib,hct116,ALMANAC,ONEIL,-11.002970911825969,-8.001303759599253,partially_reproduced,2
+carboplatin | sorafenib,ht29,ALMANAC,ONEIL,-7.031805243802463,-9.073598915022771,reproduced,2
+carboplatin | sorafenib,ncih23,ALMANAC,ONEIL,-5.338418193586341,-11.40233174818474,partially_reproduced,2
+carboplatin | sorafenib,ncih460,ALMANAC,ONEIL,-2.1613781134431624,-8.444098360808486,reproduced,2
+carboplatin | sorafenib,ovcar3,ALMANAC,ONEIL,-6.449387657777783,-15.21716175253091,partially_reproduced,2
+carboplatin | sorafenib,skov3,ALMANAC,ONEIL,-4.777546316789686,0.3898525670880597,reproduced,2
+carboplatin | sorafenib,sw620,ALMANAC,ONEIL,-17.92366523232564,-4.634633569662078,partially_reproduced,2
+carboplatin | sorafenib,t47d,ALMANAC,ONEIL,-5.967103677777773,1.6197381478920045,reproduced,2
+carboplatin | sorafenib,uacc62,ALMANAC,ONEIL,-3.6162488539110424,-2.559775435027497,reproduced,2
+carboplatin | sunitinib,hct116,ALMANAC,ONEIL,-7.4065202085140935,3.828310354051122,reproduced,2
+carboplatin | sunitinib,ht29,ALMANAC,ONEIL,-7.316569777777776,9.842406284285808,reproduced,2
+carboplatin | sunitinib,ncih23,ALMANAC,ONEIL,-1.6642299692143976,-0.49948812718486935,reproduced,2
+carboplatin | sunitinib,ncih460,ALMANAC,ONEIL,-1.0106958139580082,5.012349804471095,reproduced,2
+carboplatin | sunitinib,ovcar3,ALMANAC,ONEIL,-6.756715391531359,4.040900350529336,reproduced,2
+carboplatin | sunitinib,skov3,ALMANAC,ONEIL,0.9379074266417429,3.7365763909146525,reproduced,2
+carboplatin | sunitinib,sw620,ALMANAC,ONEIL,-0.24554291692778416,3.8444259266907124,reproduced,2
+carboplatin | sunitinib,t47d,ALMANAC,ONEIL,-3.6076819188888893,7.92554048194161,reproduced,2
+carboplatin | sunitinib,uacc62,ALMANAC,ONEIL,-1.6936108879731016,9.975859804266012,reproduced,2
+carboplatin | temozolomide,hct116,ALMANAC,ONEIL,-4.80021811863654,-3.908883668058384,reproduced,2
+carboplatin | temozolomide,ht29,ALMANAC,ONEIL,2.7406750333333374,-7.353993514380432,reproduced,2
+carboplatin | temozolomide,ncih23,ALMANAC,ONEIL,-0.24943945225613007,-8.618258482028528,reproduced,2
+carboplatin | temozolomide,ncih460,ALMANAC,ONEIL,-0.779325066666661,-8.301321474367832,reproduced,2
+carboplatin | temozolomide,ovcar3,ALMANAC,ONEIL,-6.892626100716493,-6.095354482227324,reproduced,2
+carboplatin | temozolomide,skov3,ALMANAC,ONEIL,-0.6351672604316012,-6.640922014380436,reproduced,2
+carboplatin | temozolomide,sw620,ALMANAC,ONEIL,-0.8784160183039228,-3.0385758579194118,reproduced,2
+carboplatin | temozolomide,t47d,ALMANAC,ONEIL,-6.085632794991473,-21.103850143058374,partially_reproduced,2
+carboplatin | temozolomide,uacc62,ALMANAC,ONEIL,0.3928366718260123,-1.9879733839828253,reproduced,2
+carboplatin | zolinza,hct116,ALMANAC,ONEIL,-10.464775004546725,3.819735453934651,partially_reproduced,2
+carboplatin | zolinza,ht29,ALMANAC,ONEIL,-0.2730299399383923,2.1626093097570154,reproduced,2
+carboplatin | zolinza,ncih23,ALMANAC,ONEIL,2.0095179663587035,1.1731300668904754,reproduced,2
+carboplatin | zolinza,ncih460,ALMANAC,ONEIL,1.5802536873156905,1.2245466200592354,reproduced,2
+carboplatin | zolinza,ovcar3,ALMANAC,ONEIL,-7.130617357312875,-3.0040585990856856,reproduced,2
+carboplatin | zolinza,skov3,ALMANAC,ONEIL,0.9551267001546151,6.006884398469376,reproduced,2
+carboplatin | zolinza,sw620,ALMANAC,ONEIL,-3.7529920149555824,1.4294609451040539,reproduced,2
+carboplatin | zolinza,t47d,ALMANAC,ONEIL,-11.445938730890177,-1.5773343725203854,partially_reproduced,2
+carboplatin | zolinza,uacc62,ALMANAC,ONEIL,0.15813678486597244,6.119783074502329,reproduced,2
+cyclophosphamide | dasatinib,hct116,ALMANAC,ONEIL,0.3806140131372175,-11.264087441115436,partially_reproduced,2
+cyclophosphamide | dasatinib,ht29,ALMANAC,ONEIL,-1.4923791264173378,7.238677718626303,reproduced,2
+cyclophosphamide | dasatinib,ncih23,ALMANAC,ONEIL,0.35057674425385354,0.9858245936263008,reproduced,2
+cyclophosphamide | dasatinib,ncih460,ALMANAC,ONEIL,-6.879964901239962,-5.555517208033777,reproduced,2
+cyclophosphamide | dasatinib,ovcar3,ALMANAC,ONEIL,5.9798435888888894,0.27359209362630155,reproduced,2
+cyclophosphamide | dasatinib,skov3,ALMANAC,ONEIL,0.13367216506686846,-0.21968228137370266,reproduced,2
+cyclophosphamide | dasatinib,sw620,ALMANAC,ONEIL,-5.002657669288138,-0.6119466147368438,reproduced,2
+cyclophosphamide | dasatinib,t47d,ALMANAC,ONEIL,-3.6571633281740117,3.4236378436263326,reproduced,2
+cyclophosphamide | dasatinib,uacc62,ALMANAC,ONEIL,-0.10049218655934805,-0.271728523469707,reproduced,2
+cyclophosphamide | lapatinib,hct116,ALMANAC,ONEIL,-6.763873618977505,-7.54614782751289,reproduced,2
+cyclophosphamide | lapatinib,ht29,ALMANAC,ONEIL,-4.50265766928815,3.4983543436263207,reproduced,2
+cyclophosphamide | lapatinib,ncih23,ALMANAC,ONEIL,-3.7081898377849,-3.073019906373675,reproduced,2
+cyclophosphamide | lapatinib,ncih460,ALMANAC,ONEIL,-1.1810759888888887,-6.132851863616966,reproduced,2
+cyclophosphamide | lapatinib,ovcar3,ALMANAC,ONEIL,-5.371607772618437,0.8621927186263234,reproduced,2
+cyclophosphamide | lapatinib,skov3,ALMANAC,ONEIL,-3.432471861357287,0.016351343626332948,reproduced,2
+cyclophosphamide | lapatinib,sw620,ALMANAC,ONEIL,-4.484409311111112,-7.6175651411399885,reproduced,2
+cyclophosphamide | lapatinib,t47d,ALMANAC,ONEIL,-2.177102113732584,-1.9736097813736737,reproduced,2
+cyclophosphamide | lapatinib,uacc62,ALMANAC,ONEIL,1.1969044576991923,-5.4783416563736775,reproduced,2
+cyclophosphamide | sorafenib,hct116,ALMANAC,ONEIL,1.059082668888891,4.221990747039856,reproduced,2
+cyclophosphamide | sorafenib,ht29,ALMANAC,ONEIL,2.7283910555555537,0.010060843626305771,reproduced,2
+cyclophosphamide | sorafenib,ncih23,ALMANAC,ONEIL,-2.7613714617340652,-1.4704987813736912,reproduced,2
+cyclophosphamide | sorafenib,ncih460,ALMANAC,ONEIL,0.9497825555555599,3.1447253227820204,reproduced,2
+cyclophosphamide | sorafenib,ovcar3,ALMANAC,ONEIL,-1.8291070075254174,-4.853499436579851,reproduced,2
+cyclophosphamide | sorafenib,skov3,ALMANAC,ONEIL,-6.075052881858877,13.738284921822405,partially_reproduced,2
+cyclophosphamide | sorafenib,sw620,ALMANAC,ONEIL,-10.868853790128846,4.490398080194883,partially_reproduced,2
+cyclophosphamide | sorafenib,t47d,ALMANAC,ONEIL,-7.023298234573294,2.063054476530274,reproduced,2
+cyclophosphamide | sorafenib,uacc62,ALMANAC,ONEIL,1.3194735941246742,-6.926264898469726,reproduced,2
+cyclophosphamide | sunitinib,hct116,ALMANAC,ONEIL,-11.740373802449827,5.647168824892116,partially_reproduced,2
+cyclophosphamide | sunitinib,ht29,ALMANAC,ONEIL,-5.561329229747633,14.542404593626308,partially_reproduced,2
+cyclophosphamide | sunitinib,ncih23,ALMANAC,ONEIL,-2.5335039514392252,5.034373093626309,reproduced,2
+cyclophosphamide | sunitinib,ncih460,ALMANAC,ONEIL,-6.862717644444448,2.640737436660973,reproduced,2
+cyclophosphamide | sunitinib,ovcar3,ALMANAC,ONEIL,-11.38996490123997,5.210987421822411,partially_reproduced,2
+cyclophosphamide | sunitinib,skov3,ALMANAC,ONEIL,-8.472220591868412,6.7362907186263055,reproduced,2
+cyclophosphamide | sunitinib,sw620,ALMANAC,ONEIL,-3.7699644666666674,2.9412268241261077,reproduced,2
+cyclophosphamide | sunitinib,t47d,ALMANAC,ONEIL,-9.273297777777776,9.039531557763056,reproduced,2
+cyclophosphamide | sunitinib,uacc62,ALMANAC,ONEIL,-1.250671852477001,2.146407718626323,reproduced,2
+cyclophosphamide | temozolomide,hct116,ALMANAC,ONEIL,-6.259756839438561,0.5679789651345679,reproduced,2
+cyclophosphamide | temozolomide,ht29,ALMANAC,ONEIL,-3.9763530322222187,-3.229691098486943,reproduced,2
+cyclophosphamide | temozolomide,ncih23,ALMANAC,ONEIL,-6.302835263196688,-4.421834293873674,reproduced,2
+cyclophosphamide | temozolomide,ncih460,ALMANAC,ONEIL,-4.734409345684393,3.535644707574305,reproduced,2
+cyclophosphamide | temozolomide,ovcar3,ALMANAC,ONEIL,0.03657106666667012,-2.213859067236947,reproduced,2
+cyclophosphamide | temozolomide,skov3,ALMANAC,ONEIL,-1.089467081782729,-4.9571090672369476,reproduced,2
+cyclophosphamide | temozolomide,sw620,ALMANAC,ONEIL,0.38866758618383557,0.3788943070340939,reproduced,2
+cyclophosphamide | temozolomide,t47d,ALMANAC,ONEIL,-3.6524277000000023,-11.17312078598695,partially_reproduced,2
+cyclophosphamide | temozolomide,uacc62,ALMANAC,ONEIL,-2.214662444444444,6.476941507780292,reproduced,2
+cyclophosphamide | zolinza,hct116,ALMANAC,ONEIL,3.230565862098701,5.01244079256913,reproduced,2
+cyclophosphamide | zolinza,ht29,ALMANAC,ONEIL,2.4250588940482336,2.658650468626301,reproduced,2
+cyclophosphamide | zolinza,ncih23,ALMANAC,ONEIL,-4.121192705526757,-1.260101148469708,reproduced,2
+cyclophosphamide | zolinza,ncih460,ALMANAC,ONEIL,-2.0593864444444456,-1.6948143524106667,reproduced,2
+cyclophosphamide | zolinza,ovcar3,ALMANAC,ONEIL,-7.584941444444443,5.095809851530287,reproduced,2
+cyclophosphamide | zolinza,skov3,ALMANAC,ONEIL,-3.8396109880488862,6.688569693626314,reproduced,2
+cyclophosphamide | zolinza,sw620,ALMANAC,ONEIL,-3.5393243359547992,4.28025887975867,reproduced,2
+cyclophosphamide | zolinza,t47d,ALMANAC,ONEIL,-10.682717833333331,5.221167626530296,partially_reproduced,2
+cyclophosphamide | zolinza,uacc62,ALMANAC,ONEIL,0.11415714372888067,-1.7670511484697127,reproduced,2
+dasatinib | lapatinib,hct116,ALMANAC,ONEIL,-1.4668920509902736,-13.148591455558392,partially_reproduced,2
+dasatinib | lapatinib,ht29,ALMANAC,ONEIL,4.437023640286245,7.031842618506086,reproduced,2
+dasatinib | lapatinib,ncih23,ALMANAC,ONEIL,4.889085092515308,-1.024033378373396,reproduced,2
+dasatinib | lapatinib,ncih460,ALMANAC,ONEIL,-3.311908633333333,-7.535074474864123,reproduced,2
+dasatinib | lapatinib,ovcar3,ALMANAC,ONEIL,-1.349697371116168,-0.5595435393430305,reproduced,2
+dasatinib | lapatinib,skov3,ALMANAC,ONEIL,6.619750691996135,5.65964265559405,reproduced,2
+dasatinib | lapatinib,sw620,ALMANAC,ONEIL,0.9843752438072109,-2.922631343485164,reproduced,2
+dasatinib | lapatinib,t47d,ALMANAC,ONEIL,-0.024816842876549616,-4.294952705553358,reproduced,2
+dasatinib | lapatinib,uacc62,ALMANAC,ONEIL,-3.562443331327129,2.2363280822816245,reproduced,2
+dasatinib | methotrexate,hct116,ALMANAC,ONEIL,-2.9908989791584903,-13.56743914305837,partially_reproduced,2
+dasatinib | methotrexate,ht29,ALMANAC,ONEIL,-0.6816730977375507,-11.349965108338361,partially_reproduced,2
+dasatinib | methotrexate,ncih23,ALMANAC,ONEIL,-0.3384312034750394,0.028431344112988532,reproduced,2
+dasatinib | methotrexate,ncih460,ALMANAC,ONEIL,-1.1065556555555471,-6.709021955883017,reproduced,2
+dasatinib | methotrexate,ovcar3,ALMANAC,ONEIL,-1.3680493421729238,-12.272211794016373,partially_reproduced,2
+dasatinib | methotrexate,skov3,ALMANAC,ONEIL,-8.351378531904086,-1.641236281504322,reproduced,2
+dasatinib | methotrexate,sw620,ALMANAC,ONEIL,-3.2904071031650863,-3.009216067263079,reproduced,2
+dasatinib | methotrexate,t47d,ALMANAC,ONEIL,-2.601062404476696,-3.7630290024975634,reproduced,2
+dasatinib | methotrexate,uacc62,ALMANAC,ONEIL,-2.1504406613151317,-6.9382227418177544,reproduced,2
+dasatinib | mitomycine,hct116,ALMANAC,ONEIL,-2.9976663115000557,5.320544856941627,reproduced,2
+dasatinib | mitomycine,ht29,ALMANAC,ONEIL,-1.380203235872335,6.007507147288103,reproduced,2
+dasatinib | mitomycine,ncih23,ALMANAC,ONEIL,1.3865498160388032,3.8447667632819797,reproduced,2
+dasatinib | mitomycine,ncih460,ALMANAC,ONEIL,-3.584332978166737,5.083011577370167,reproduced,2
+dasatinib | mitomycine,ovcar3,ALMANAC,ONEIL,-2.93760826011405,0.6056926057545748,reproduced,2
+dasatinib | mitomycine,skov3,ALMANAC,ONEIL,1.0513438334591347,-3.8004976777346777,reproduced,2
+dasatinib | mitomycine,sw620,ALMANAC,ONEIL,-2.7738050463402706,17.042045487684923,partially_reproduced,2
+dasatinib | mitomycine,t47d,ALMANAC,ONEIL,-4.827203643399829,-2.8257428133783393,reproduced,2
+dasatinib | mitomycine,uacc62,ALMANAC,ONEIL,0.38185568634150263,-1.0447870331290448,reproduced,2
+dasatinib | paclitaxel,hct116,ALMANAC,ONEIL,0.6093983879738464,4.033134731941622,reproduced,2
+dasatinib | paclitaxel,ht29,ALMANAC,ONEIL,-8.313581045356862,2.7305506279222813,reproduced,2
+dasatinib | paclitaxel,ncih23,ALMANAC,ONEIL,-5.090975317791771,-3.167174020301232,reproduced,2
+dasatinib | paclitaxel,ncih460,ALMANAC,ONEIL,0.23417870457072532,1.489737023059954,reproduced,2
+dasatinib | paclitaxel,ovcar3,ALMANAC,ONEIL,9.707208371014316,-1.8305800104083354,reproduced,2
+dasatinib | paclitaxel,skov3,ALMANAC,ONEIL,-7.3692543016913055,0.3389391753980099,reproduced,2
+dasatinib | paclitaxel,sw620,ALMANAC,ONEIL,-0.2219153241296894,6.045650246409648,reproduced,2
+dasatinib | paclitaxel,t47d,ALMANAC,ONEIL,-0.6326723042207902,2.574664227428504,reproduced,2
+dasatinib | paclitaxel,uacc62,ALMANAC,ONEIL,-2.2965433012516914,-1.5349325771124922,reproduced,2
+dasatinib | sn 38,hct116,ALMANAC,ONEIL,-1.3886661785805312,-0.22986140637367658,reproduced,2
+dasatinib | sn 38,ht29,ALMANAC,ONEIL,-2.5715121206640865,7.086089940061333,reproduced,2
+dasatinib | sn 38,ncih23,ALMANAC,ONEIL,-0.24324297377368975,2.3848602250691937,reproduced,2
+dasatinib | sn 38,ncih460,ALMANAC,ONEIL,-0.6152577944549822,7.388758304777138,reproduced,2
+dasatinib | sn 38,ovcar3,ALMANAC,ONEIL,-6.788042217258167,3.851729559589486,reproduced,2
+dasatinib | sn 38,skov3,ALMANAC,ONEIL,-8.019118068705218,0.9150687293600788,reproduced,2
+dasatinib | sn 38,sw620,ALMANAC,ONEIL,-1.3630553232455305,8.343814228997042,reproduced,2
+dasatinib | sn 38,t47d,ALMANAC,ONEIL,1.1091056046359995,4.755257361108405,reproduced,2
+dasatinib | sn 38,uacc62,ALMANAC,ONEIL,-0.9684743173407442,6.077187106426588,reproduced,2
+dasatinib | sorafenib,hct116,ALMANAC,ONEIL,3.1045727439158526,9.272225718626334,reproduced,2
+dasatinib | sorafenib,ht29,ALMANAC,ONEIL,1.1779875181384045,5.163148771318225,reproduced,2
+dasatinib | sorafenib,ncih23,ALMANAC,ONEIL,4.107798165202027,3.1549713039246576,reproduced,2
+dasatinib | sorafenib,ncih460,ALMANAC,ONEIL,-4.797653788736137,4.800569877764101,reproduced,2
+dasatinib | sorafenib,ovcar3,ALMANAC,ONEIL,1.9753986513604416,-1.4011174378416178,reproduced,2
+dasatinib | sorafenib,skov3,ALMANAC,ONEIL,0.030941179075105,5.309294651811031,reproduced,2
+dasatinib | sorafenib,sw620,ALMANAC,ONEIL,-8.97705948507463,10.863052875571109,partially_reproduced,2
+dasatinib | sorafenib,t47d,ALMANAC,ONEIL,-1.1437694444444375,0.5949878029220013,reproduced,2
+dasatinib | sorafenib,uacc62,ALMANAC,ONEIL,-2.540149657352038,3.885364130068056,reproduced,2
+dasatinib | sunitinib,hct116,ALMANAC,ONEIL,2.855819055708151,18.32111398194163,partially_reproduced,2
+dasatinib | sunitinib,ht29,ALMANAC,ONEIL,1.4662313333333346,16.757542618465,partially_reproduced,2
+dasatinib | sunitinib,ncih23,ALMANAC,ONEIL,-0.44707877740652446,11.704035008532326,partially_reproduced,2
+dasatinib | sunitinib,ncih460,ALMANAC,ONEIL,-0.5985855333333302,13.62216208991595,partially_reproduced,2
+dasatinib | sunitinib,ovcar3,ALMANAC,ONEIL,0.6895112500587588,0.07684999075150978,reproduced,2
+dasatinib | sunitinib,skov3,ALMANAC,ONEIL,4.738796278168183,1.6210740956635508,reproduced,2
+dasatinib | sunitinib,sw620,ALMANAC,ONEIL,-0.13889327416178077,17.81316943402016,partially_reproduced,2
+dasatinib | sunitinib,t47d,ALMANAC,ONEIL,-6.442958477261097,7.325497218626332,reproduced,2
+dasatinib | sunitinib,uacc62,ALMANAC,ONEIL,2.543334963687147,13.948833899534318,partially_reproduced,2
+dasatinib | temozolomide,hct116,ALMANAC,ONEIL,0.09274069222178048,-11.039452817236945,partially_reproduced,2
+dasatinib | temozolomide,ht29,ALMANAC,ONEIL,-6.377459861678815,-5.231134781373697,reproduced,2
+dasatinib | temozolomide,ncih23,ALMANAC,ONEIL,-4.5173783509048615,-4.896378592191297,reproduced,2
+dasatinib | temozolomide,ncih460,ALMANAC,ONEIL,-3.773331777777778,-0.22101872616267793,reproduced,2
+dasatinib | temozolomide,ovcar3,ALMANAC,ONEIL,-0.5588880000000012,-4.574954781373701,reproduced,2
+dasatinib | temozolomide,skov3,ALMANAC,ONEIL,1.3244461777777765,-2.251447906373701,reproduced,2
+dasatinib | temozolomide,sw620,ALMANAC,ONEIL,-2.8492707928416974,5.232644719254861,reproduced,2
+dasatinib | temozolomide,t47d,ALMANAC,ONEIL,-2.397474411111105,-6.593487156373671,reproduced,2
+dasatinib | temozolomide,uacc62,ALMANAC,ONEIL,-4.5379880068484155,-2.431090023597415,reproduced,2
+dasatinib | zolinza,hct116,ALMANAC,ONEIL,3.7751484080655278,-1.265169018058376,reproduced,2
+dasatinib | zolinza,ht29,ALMANAC,ONEIL,-1.8697156753922775,-2.8462864130838095,reproduced,2
+dasatinib | zolinza,ncih23,ALMANAC,ONEIL,-2.6831592445873658,-2.0722594793823577,reproduced,2
+dasatinib | zolinza,ncih460,ALMANAC,ONEIL,0.8774760722324915,-0.6040737727457206,reproduced,2
+dasatinib | zolinza,ovcar3,ALMANAC,ONEIL,4.803341093021889,-0.5970824193172277,reproduced,2
+dasatinib | zolinza,skov3,ALMANAC,ONEIL,-4.3328280893066,-4.307820778052119,reproduced,2
+dasatinib | zolinza,sw620,ALMANAC,ONEIL,-1.6611881043060055,2.1115109069034306,reproduced,2
+dasatinib | zolinza,t47d,ALMANAC,ONEIL,2.3869218283633824,5.348311183410845,reproduced,2
+dasatinib | zolinza,uacc62,ALMANAC,ONEIL,0.9326808466987566,4.067059361408502,reproduced,2
+lapatinib | methotrexate,ht29,ALMANAC,ONEIL,-6.5865552003889505,0.626938785194125,reproduced,2
+lapatinib | methotrexate,ncih23,ALMANAC,ONEIL,0.22011162222221892,5.305381274744882,reproduced,2
+lapatinib | methotrexate,ncih460,ALMANAC,ONEIL,-1.7543328777777754,-5.55971175854574,reproduced,2
+lapatinib | methotrexate,ovcar3,ALMANAC,ONEIL,-9.680863433768886,-5.542299152848499,reproduced,2
+lapatinib | methotrexate,sw620,ALMANAC,ONEIL,-9.164332978166735,-1.5997833676139148,reproduced,2
+lapatinib | methotrexate,t47d,ALMANAC,ONEIL,0.08196608289149825,-5.3652462545089685,reproduced,2
+lapatinib | methotrexate,uacc62,ALMANAC,ONEIL,-5.8526966736081,0.4875598196883315,reproduced,2
+lapatinib | mitomycine,hct116,ALMANAC,ONEIL,-10.628777422611172,1.6367106687531758,partially_reproduced,2
+lapatinib | mitomycine,ht29,ALMANAC,ONEIL,-3.511355492422199,12.004807420662075,partially_reproduced,2
+lapatinib | mitomycine,ncih23,ALMANAC,ONEIL,1.3046294576483004,9.450518455303582,reproduced,2
+lapatinib | mitomycine,ncih460,ALMANAC,ONEIL,-6.928777422611183,-1.5738880109844544,reproduced,2
+lapatinib | mitomycine,ovcar3,ALMANAC,ONEIL,-7.948945939051378,-3.7347903977796184,reproduced,2
+lapatinib | mitomycine,skov3,ALMANAC,ONEIL,-8.311269724521885,-5.276585554465707,reproduced,2
+lapatinib | mitomycine,sw620,ALMANAC,ONEIL,-0.4911116666666696,13.580680265724709,partially_reproduced,2
+lapatinib | mitomycine,t47d,ALMANAC,ONEIL,-5.822140967154336,2.7170148245914203,reproduced,2
+lapatinib | mitomycine,uacc62,ALMANAC,ONEIL,-0.6110326337961642,1.8145728928118745,reproduced,2
+lapatinib | paclitaxel,hct116,ALMANAC,ONEIL,11.889677489486568,3.3461657849234916,partially_reproduced,2
+lapatinib | paclitaxel,ht29,ALMANAC,ONEIL,12.022906233392943,2.929560491595724,partially_reproduced,2
+lapatinib | paclitaxel,ncih23,ALMANAC,ONEIL,25.79429768406022,-1.1349487778399787,partially_reproduced,2
+lapatinib | paclitaxel,ncih460,ALMANAC,ONEIL,12.32422632580792,5.698827749365336,partially_reproduced,2
+lapatinib | paclitaxel,ovcar3,ALMANAC,ONEIL,13.716010219567918,-0.002801112244167958,partially_reproduced,2
+lapatinib | paclitaxel,skov3,ALMANAC,ONEIL,12.028534647088179,1.4992964082723101,partially_reproduced,2
+lapatinib | paclitaxel,sw620,ALMANAC,ONEIL,9.233334292769147,-0.025416988349570513,reproduced,2
+lapatinib | paclitaxel,t47d,ALMANAC,ONEIL,11.852852847029244,-8.22925363581466,partially_reproduced,2
+lapatinib | paclitaxel,uacc62,ALMANAC,ONEIL,8.753090689063907,2.6867215703906915,reproduced,2
+lapatinib | sn 38,hct116,ALMANAC,ONEIL,-8.319074452608737,7.319211590452979,reproduced,2
+lapatinib | sn 38,ht29,ALMANAC,ONEIL,-3.185070660191112,12.368715540103555,partially_reproduced,2
+lapatinib | sn 38,ncih23,ALMANAC,ONEIL,1.5331722601928324,18.84784701466047,partially_reproduced,2
+lapatinib | sn 38,ncih460,ALMANAC,ONEIL,13.943175222222225,21.265633120091046,reproduced,2
+lapatinib | sn 38,ovcar3,ALMANAC,ONEIL,-2.0501229479088536,-0.5898242854077449,reproduced,2
+lapatinib | sn 38,skov3,ALMANAC,ONEIL,0.15663073859014176,7.616630028985646,reproduced,2
+lapatinib | sn 38,sw620,ALMANAC,ONEIL,-1.530921485769282,9.740970328978856,reproduced,2
+lapatinib | sn 38,t47d,ALMANAC,ONEIL,-9.946758433509231,-4.416014542657088,reproduced,2
+lapatinib | sn 38,uacc62,ALMANAC,ONEIL,1.4703531885163463,3.58276829323416,reproduced,2
+lapatinib | sorafenib,hct116,ALMANAC,ONEIL,-11.45883929749457,4.969392973197826,partially_reproduced,2
+lapatinib | sorafenib,ht29,ALMANAC,ONEIL,-2.2152971785700584,1.8575648166137904,reproduced,2
+lapatinib | sorafenib,ncih23,ALMANAC,ONEIL,-2.0379795590282734,1.230897147845123,reproduced,2
+lapatinib | sorafenib,ncih460,ALMANAC,ONEIL,-2.9509996448333657,4.3435083186864025,reproduced,2
+lapatinib | sorafenib,ovcar3,ALMANAC,ONEIL,-5.753768780399255,-1.5214444950294916,reproduced,2
+lapatinib | sorafenib,skov3,ALMANAC,ONEIL,-6.25685635645784,14.91388824683766,partially_reproduced,2
+lapatinib | sorafenib,sw620,ALMANAC,ONEIL,-13.795639634178798,7.163139873500358,partially_reproduced,2
+lapatinib | sorafenib,t47d,ALMANAC,ONEIL,-2.5493243359548226,6.237212750533166,reproduced,2
+lapatinib | sorafenib,uacc62,ALMANAC,ONEIL,-2.003353000837347,12.083054599128385,partially_reproduced,2
+lapatinib | sunitinib,hct116,ALMANAC,ONEIL,-3.2467555024767956,6.9038481241920495,reproduced,2
+lapatinib | sunitinib,ht29,ALMANAC,ONEIL,-0.5348792655555591,17.21861384182275,partially_reproduced,2
+lapatinib | sunitinib,ncih23,ALMANAC,ONEIL,-4.53106907784668,4.851534287621225,reproduced,2
+lapatinib | sunitinib,ncih460,ALMANAC,ONEIL,-4.079696606605037,1.0886462826397296,reproduced,2
+lapatinib | sunitinib,ovcar3,ALMANAC,ONEIL,-5.98024054453881,8.708774513732196,reproduced,2
+lapatinib | sunitinib,skov3,ALMANAC,ONEIL,-0.026281624273665847,11.826726226537545,partially_reproduced,2
+lapatinib | sunitinib,sw620,ALMANAC,ONEIL,-1.487474411111113,3.0194195163768933,reproduced,2
+lapatinib | sunitinib,t47d,ALMANAC,ONEIL,-1.9548801633333315,11.747983968626325,partially_reproduced,2
+lapatinib | sunitinib,uacc62,ALMANAC,ONEIL,-2.944442333333336,18.356288806567125,partially_reproduced,2
+lapatinib | temozolomide,hct116,ALMANAC,ONEIL,-2.6489845028046632,-1.7027661563736716,reproduced,2
+lapatinib | temozolomide,ht29,ALMANAC,ONEIL,-3.352110355555548,5.4596043436263235,reproduced,2
+lapatinib | temozolomide,ncih23,ALMANAC,ONEIL,-3.6660116146640473,1.103247766070469,reproduced,2
+lapatinib | temozolomide,ncih460,ALMANAC,ONEIL,-2.3687925555555505,-0.20097245737529534,reproduced,2
+lapatinib | temozolomide,ovcar3,ALMANAC,ONEIL,-5.073913264608727,5.654989593626322,reproduced,2
+lapatinib | temozolomide,skov3,ALMANAC,ONEIL,-0.7098062999999969,-2.135351781373665,reproduced,2
+lapatinib | temozolomide,sw620,ALMANAC,ONEIL,-3.266301027192702,1.182549239711187,reproduced,2
+lapatinib | temozolomide,t47d,ALMANAC,ONEIL,-3.3570822283235455,-13.374875406373675,partially_reproduced,2
+lapatinib | temozolomide,uacc62,ALMANAC,ONEIL,-2.077955087320651,8.782768852911836,reproduced,2
+lapatinib | zolinza,hct116,ALMANAC,ONEIL,-11.091070292959346,1.3076930238556106,partially_reproduced,2
+lapatinib | zolinza,ht29,ALMANAC,ONEIL,-3.292794183968888,7.289293585175196,reproduced,2
+lapatinib | zolinza,ncih23,ALMANAC,ONEIL,4.324154055501436,-1.0888216545277913,reproduced,2
+lapatinib | zolinza,ncih460,ALMANAC,ONEIL,0.9353986513604491,-4.108469046462039,reproduced,2
+lapatinib | zolinza,ovcar3,ALMANAC,ONEIL,-5.156313413587632,3.025333947203622,reproduced,2
+lapatinib | zolinza,skov3,ALMANAC,ONEIL,-2.9354450063023116,0.834110163269199,reproduced,2
+lapatinib | zolinza,sw620,ALMANAC,ONEIL,-0.6616590850140257,3.8897500554445985,reproduced,2
+lapatinib | zolinza,t47d,ALMANAC,ONEIL,-4.588406781097515,-4.87730874631264,reproduced,2
+lapatinib | zolinza,uacc62,ALMANAC,ONEIL,-2.7124142762604193,7.643315277415251,reproduced,2
+methotrexate | sorafenib,hct116,ALMANAC,ONEIL,-12.843505944158265,-7.692551311040946,partially_reproduced,2
+methotrexate | sorafenib,ht29,ALMANAC,ONEIL,-12.931307913118491,-2.642033097570274,partially_reproduced,2
+methotrexate | sorafenib,ncih23,ALMANAC,ONEIL,-3.7932215999999945,5.6791055592080255,reproduced,2
+methotrexate | sorafenib,ovcar3,ALMANAC,ONEIL,-1.5876662444444447,-2.9943202992009716,reproduced,2
+methotrexate | sorafenib,skov3,ALMANAC,ONEIL,-3.575251966666663,17.23311068358946,partially_reproduced,2
+methotrexate | sorafenib,sw620,ALMANAC,ONEIL,-13.06060861184809,-1.5965839469745131,partially_reproduced,2
+methotrexate | sorafenib,t47d,ALMANAC,ONEIL,-6.372427855555557,-2.8930065259642825,reproduced,2
+methotrexate | sorafenib,uacc62,ALMANAC,ONEIL,-2.4514419829331024,0.9299665831432599,reproduced,2
+methotrexate | sunitinib,hct116,ALMANAC,ONEIL,-13.92584496927231,-10.216932466216786,reproduced,2
+methotrexate | sunitinib,ht29,ALMANAC,ONEIL,-5.962988567070885,-4.095551374373256,reproduced,2
+methotrexate | sunitinib,ncih23,ALMANAC,ONEIL,-2.2605619008986273,1.805641670256863,reproduced,2
+methotrexate | sunitinib,ncih460,ALMANAC,ONEIL,-0.5114807709894374,-4.781203581443268,reproduced,2
+methotrexate | sunitinib,ovcar3,ALMANAC,ONEIL,-4.129406788287473,-1.7375882876728657,reproduced,2
+methotrexate | sunitinib,skov3,ALMANAC,ONEIL,-7.000807777777774,5.181533747922437,reproduced,2
+methotrexate | sunitinib,sw620,ALMANAC,ONEIL,-7.433410356637647,-8.225699791210072,reproduced,2
+methotrexate | sunitinib,t47d,ALMANAC,ONEIL,-1.2336652491277424,-5.234099482227326,reproduced,2
+methotrexate | sunitinib,uacc62,ALMANAC,ONEIL,-3.390238626530245,-4.817411400433464,reproduced,2
+methotrexate | temozolomide,hct116,ALMANAC,ONEIL,-3.0079346819729,-13.148220393058372,partially_reproduced,2
+methotrexate | temozolomide,ncih23,ALMANAC,ONEIL,-0.9707380722050897,3.241600198446114,reproduced,2
+methotrexate | temozolomide,ncih460,ALMANAC,ONEIL,2.446231219600756,-1.8963039148201264,reproduced,2
+methotrexate | temozolomide,skov3,ALMANAC,ONEIL,-1.8361026766467237,-6.750630893058393,reproduced,2
+methotrexate | temozolomide,sw620,ALMANAC,ONEIL,-4.07568726524163,-11.85146405814373,partially_reproduced,2
+methotrexate | temozolomide,t47d,ALMANAC,ONEIL,-21.904141051049507,-19.656380732227326,reproduced,2
+methotrexate | temozolomide,uacc62,ALMANAC,ONEIL,-2.0934902375284525,-6.929836797712977,reproduced,2
+methotrexate | zolinza,hct116,ALMANAC,ONEIL,-6.140602228540263,-9.83337679209411,reproduced,2
+methotrexate | zolinza,ht29,ALMANAC,ONEIL,-5.339631205067215,-6.012657682434104,reproduced,2
+methotrexate | zolinza,ncih23,ALMANAC,ONEIL,-3.641003255550206,0.41166722060874594,reproduced,2
+methotrexate | zolinza,ncih460,ALMANAC,ONEIL,-0.8456081701077508,-7.623397372435874,reproduced,2
+methotrexate | zolinza,ovcar3,ALMANAC,ONEIL,-4.3164687165890525,-0.7063692143670656,reproduced,2
+methotrexate | zolinza,skov3,ALMANAC,ONEIL,-3.969911420393421,4.641876174266293,reproduced,2
+methotrexate | zolinza,sw620,ALMANAC,ONEIL,-5.348492473506372,-1.6056374686246155,reproduced,2
+methotrexate | zolinza,t47d,ALMANAC,ONEIL,0.4976887365158595,0.10798561027420428,reproduced,2
+methotrexate | zolinza,uacc62,ALMANAC,ONEIL,-1.5347931332680942,-1.2950013163839014,reproduced,2
+mitomycine | sorafenib,hct116,ALMANAC,ONEIL,-6.29557710472593,-15.817545155049324,partially_reproduced,2
+mitomycine | sorafenib,ht29,ALMANAC,ONEIL,2.1328563674030567,-17.915683773027432,partially_reproduced,2
+mitomycine | sorafenib,ncih23,ALMANAC,ONEIL,-1.2351486194890655,-25.31624585465397,partially_reproduced,2
+mitomycine | sorafenib,ncih460,ALMANAC,ONEIL,-4.258751738041907,-32.3645807932093,partially_reproduced,2
+mitomycine | sorafenib,ovcar3,ALMANAC,ONEIL,-3.391421106365651,-23.052061485303064,partially_reproduced,2
+mitomycine | sorafenib,skov3,ALMANAC,ONEIL,-3.400468449043439,-22.182969434165557,partially_reproduced,2
+mitomycine | sorafenib,sw620,ALMANAC,ONEIL,-7.8937427943629395,-22.378758943793798,partially_reproduced,2
+mitomycine | sorafenib,t47d,ALMANAC,ONEIL,-6.419696606605052,-6.072114781915878,reproduced,2
+mitomycine | sorafenib,uacc62,ALMANAC,ONEIL,-0.9608458557589464,-14.49487446777194,partially_reproduced,2
+mitomycine | sunitinib,hct116,ALMANAC,ONEIL,0.23545503867685103,2.488837237749578,reproduced,2
+mitomycine | sunitinib,ht29,ALMANAC,ONEIL,-6.578908384342469,9.012922490648862,reproduced,2
+mitomycine | sunitinib,ncih23,ALMANAC,ONEIL,-2.897972793333468,0.41512714372015175,reproduced,2
+mitomycine | sunitinib,ncih460,ALMANAC,ONEIL,-4.827336522546949,1.6879438578755352,reproduced,2
+mitomycine | sunitinib,ovcar3,ALMANAC,ONEIL,-8.644605648192323,-2.4146842472657397,reproduced,2
+mitomycine | sunitinib,skov3,ALMANAC,ONEIL,-7.718868425282036,-2.2307461050979045,reproduced,2
+mitomycine | sunitinib,sw620,ALMANAC,ONEIL,0.2252088966128235,3.2974974817786675,reproduced,2
+mitomycine | sunitinib,t47d,ALMANAC,ONEIL,-7.995962081237865,2.249825392772676,reproduced,2
+mitomycine | sunitinib,uacc62,ALMANAC,ONEIL,1.2643159701192819,-0.38451095491180165,reproduced,2
+mitomycine | temozolomide,hct116,ALMANAC,ONEIL,-6.030938626206938,0.8309823569416241,reproduced,2
+mitomycine | temozolomide,ht29,ALMANAC,ONEIL,-0.7044175898028318,12.253922731941628,partially_reproduced,2
+mitomycine | temozolomide,ncih23,ALMANAC,ONEIL,-0.4166650363128885,3.705673744510685,reproduced,2
+mitomycine | temozolomide,ncih460,ALMANAC,ONEIL,-4.827248294302941,-0.5896525430051944,reproduced,2
+mitomycine | temozolomide,ovcar3,ALMANAC,ONEIL,0.5354345398857348,0.4608927319416267,reproduced,2
+mitomycine | temozolomide,skov3,ALMANAC,ONEIL,-2.942220599999998,-6.472596768058375,reproduced,2
+mitomycine | temozolomide,sw620,ALMANAC,ONEIL,0.12339903444223158,-0.9121444150733651,reproduced,2
+mitomycine | temozolomide,t47d,ALMANAC,ONEIL,-5.273985083808089,-8.964315232227325,reproduced,2
+mitomycine | temozolomide,uacc62,ALMANAC,ONEIL,0.3721403770789163,-0.45540117764735805,reproduced,2
+mitomycine | zolinza,hct116,ALMANAC,ONEIL,-7.807193048946311,-1.0236441871510675,reproduced,2
+mitomycine | zolinza,ht29,ALMANAC,ONEIL,1.374988613433575,8.98782753588589,reproduced,2
+mitomycine | zolinza,ncih23,ALMANAC,ONEIL,-2.5742780065995237,5.783952842480669,reproduced,2
+mitomycine | zolinza,ncih460,ALMANAC,ONEIL,2.135656591020753,3.4017434088473792,reproduced,2
+mitomycine | zolinza,ovcar3,ALMANAC,ONEIL,-6.120260208810814,-4.389953835820704,reproduced,2
+mitomycine | zolinza,skov3,ALMANAC,ONEIL,-0.23140730208805435,5.5462253175916985,reproduced,2
+mitomycine | zolinza,sw620,ALMANAC,ONEIL,-3.0352225408756444,9.299738584907946,reproduced,2
+mitomycine | zolinza,t47d,ALMANAC,ONEIL,-2.379962210804761,8.902379371222882,reproduced,2
+mitomycine | zolinza,uacc62,ALMANAC,ONEIL,5.98570173131255,4.458451043960417,reproduced,2
+paclitaxel | sorafenib,hct116,ALMANAC,ONEIL,16.84686987241101,0.8933952519782031,partially_reproduced,2
+paclitaxel | sorafenib,ht29,ALMANAC,ONEIL,6.770574886351107,-0.1670562646062029,reproduced,2
+paclitaxel | sorafenib,ncih23,ALMANAC,ONEIL,18.068877869799337,-1.288033941108453,partially_reproduced,2
+paclitaxel | sorafenib,ncih460,ALMANAC,ONEIL,6.3079282064893105,5.234539653436117,reproduced,2
+paclitaxel | sorafenib,ovcar3,ALMANAC,ONEIL,12.983114444444443,-8.163922785517673,partially_reproduced,2
+paclitaxel | sorafenib,skov3,ALMANAC,ONEIL,8.217392097535404,7.403156559107724,reproduced,2
+paclitaxel | sorafenib,sw620,ALMANAC,ONEIL,-0.11559749927352009,3.0303297226353516,reproduced,2
+paclitaxel | sorafenib,t47d,ALMANAC,ONEIL,10.3658691971864,-0.6839910904055535,partially_reproduced,2
+paclitaxel | sunitinib,hct116,ALMANAC,ONEIL,0.7921499717947708,7.421141592541591,reproduced,2
+paclitaxel | sunitinib,ht29,ALMANAC,ONEIL,0.017620222222220545,4.810891852885403,reproduced,2
+paclitaxel | sunitinib,ncih23,ALMANAC,ONEIL,9.844674493846592,-0.01000787682182025,reproduced,2
+paclitaxel | sunitinib,ncih460,ALMANAC,ONEIL,0.24064874700893812,6.5113685290374494,reproduced,2
+paclitaxel | sunitinib,ovcar3,ALMANAC,ONEIL,3.3447226774823897,-2.4653139582592845,reproduced,2
+paclitaxel | sunitinib,skov3,ALMANAC,ONEIL,0.9036730877972485,4.455167696505049,reproduced,2
+paclitaxel | sunitinib,sw620,ALMANAC,ONEIL,2.80507917653477,4.504427664304341,reproduced,2
+paclitaxel | sunitinib,t47d,ALMANAC,ONEIL,-3.147997222222231,2.7979086069416166,reproduced,2
+paclitaxel | sunitinib,uacc62,ALMANAC,ONEIL,0.8584338291284317,-0.4181513744591596,reproduced,2
+paclitaxel | temozolomide,hct116,ALMANAC,ONEIL,0.4333349636871231,-2.4593965180583783,reproduced,2
+paclitaxel | temozolomide,ht29,ALMANAC,ONEIL,-1.7530216672295065,-1.7576368930583794,reproduced,2
+paclitaxel | temozolomide,ncih23,ALMANAC,ONEIL,-4.768627206212459,-4.405914648229193,reproduced,2
+paclitaxel | temozolomide,skov3,ALMANAC,ONEIL,-3.0670795417964394,-1.90839385722732,reproduced,2
+paclitaxel | temozolomide,sw620,ALMANAC,ONEIL,-0.6869984014625933,-1.5281192873827367,reproduced,2
+paclitaxel | temozolomide,t47d,ALMANAC,ONEIL,-7.699806442528997,-5.823732018058383,reproduced,2
+paclitaxel | temozolomide,uacc62,ALMANAC,ONEIL,2.064964948655562,-4.0920503581251815,reproduced,2
+paclitaxel | zolinza,hct116,ALMANAC,ONEIL,-6.916513177100443,-0.5837458410421223,reproduced,2
+paclitaxel | zolinza,ht29,ALMANAC,ONEIL,-13.032101170968001,5.846685292583729,partially_reproduced,2
+paclitaxel | zolinza,ncih23,ALMANAC,ONEIL,0.050344038117960385,-1.6403238066873072,reproduced,2
+paclitaxel | zolinza,ncih460,ALMANAC,ONEIL,-10.59673967669837,-0.8847121921336607,partially_reproduced,2
+paclitaxel | zolinza,ovcar3,ALMANAC,ONEIL,0.5843808159825821,3.963686671902419,reproduced,2
+paclitaxel | zolinza,skov3,ALMANAC,ONEIL,-0.3624744215183008,4.86807170051331,reproduced,2
+paclitaxel | zolinza,sw620,ALMANAC,ONEIL,-3.60611633609279,3.2514190272206496,reproduced,2
+paclitaxel | zolinza,t47d,ALMANAC,ONEIL,-16.859710837858184,6.223452279259,partially_reproduced,2
+paclitaxel | zolinza,uacc62,ALMANAC,ONEIL,-8.666745387158493,0.06226248737868706,reproduced,2
+sn 38 | sorafenib,hct116,ALMANAC,ONEIL,1.449834835232664,5.660432760937587,reproduced,2
+sn 38 | sorafenib,ht29,ALMANAC,ONEIL,1.3281522970279425,-1.0548802265100017,reproduced,2
+sn 38 | sorafenib,ncih23,ALMANAC,ONEIL,-4.906203723726591,6.901880339999106,reproduced,2
+sn 38 | sorafenib,ncih460,ALMANAC,ONEIL,-4.459500792394282,13.280067090624467,partially_reproduced,2
+sn 38 | sorafenib,ovcar3,ALMANAC,ONEIL,-5.617995896414306,-4.589882575652292,reproduced,2
+sn 38 | sorafenib,skov3,ALMANAC,ONEIL,-8.042631690080603,15.410661507571016,partially_reproduced,2
+sn 38 | sorafenib,sw620,ALMANAC,ONEIL,-4.5450040475806635,7.150522650699821,reproduced,2
+sn 38 | sorafenib,t47d,ALMANAC,ONEIL,-0.23827443928510356,4.213379667170162,reproduced,2
+sn 38 | sorafenib,uacc62,ALMANAC,ONEIL,-0.34655690209137624,6.0960307470083155,reproduced,2
+sn 38 | sunitinib,hct116,ALMANAC,ONEIL,-11.961178782548375,6.103644930564453,partially_reproduced,2
+sn 38 | sunitinib,ht29,ALMANAC,ONEIL,-3.2212680153062285,8.100223916528293,reproduced,2
+sn 38 | sunitinib,ncih23,ALMANAC,ONEIL,-1.7985646047509651,8.146437954572626,reproduced,2
+sn 38 | sunitinib,ncih460,ALMANAC,ONEIL,1.635817419812548,17.299084601022997,partially_reproduced,2
+sn 38 | sunitinib,ovcar3,ALMANAC,ONEIL,-2.5254073519284037,-1.0563751010044231,reproduced,2
+sn 38 | sunitinib,skov3,ALMANAC,ONEIL,-5.737948406677511,5.88802463605187,reproduced,2
+sn 38 | sunitinib,sw620,ALMANAC,ONEIL,-1.5812140153639964,3.7045697000965574,reproduced,2
+sn 38 | sunitinib,t47d,ALMANAC,ONEIL,-2.4802188888888925,10.972814351530287,partially_reproduced,2
+sn 38 | sunitinib,uacc62,ALMANAC,ONEIL,-2.4152218262310408,8.341073504987028,reproduced,2
+sn 38 | temozolomide,hct116,ALMANAC,ONEIL,-6.5927777301066435,-3.729845781373677,reproduced,2
+sn 38 | temozolomide,ht29,ALMANAC,ONEIL,-3.8922205918684307,-0.9754412813736804,reproduced,2
+sn 38 | temozolomide,ncih23,ALMANAC,ONEIL,-0.7099029441615128,-8.494972175571105,reproduced,2
+sn 38 | temozolomide,ncih460,ALMANAC,ONEIL,-7.610034396802313,-3.172073229492954,reproduced,2
+sn 38 | temozolomide,ovcar3,ALMANAC,ONEIL,-6.943555812596383,-1.0394723984697207,reproduced,2
+sn 38 | temozolomide,skov3,ALMANAC,ONEIL,-3.6153619980845466,-7.71661631157985,reproduced,2
+sn 38 | temozolomide,sw620,ALMANAC,ONEIL,-3.0239579983979983,-1.2205942051577603,reproduced,2
+sn 38 | temozolomide,t47d,ALMANAC,ONEIL,-16.595252162160605,-9.61484189846971,partially_reproduced,2
+sn 38 | temozolomide,uacc62,ALMANAC,ONEIL,-4.8599983666666695,-2.626448445542713,reproduced,2
+sn 38 | zolinza,hct116,ALMANAC,ONEIL,-6.52508085733484,-0.7580235501714105,reproduced,2
+sn 38 | zolinza,ht29,ALMANAC,ONEIL,0.10011569094035425,4.75998029580869,reproduced,2
+sn 38 | zolinza,ncih23,ALMANAC,ONEIL,-1.170440593173684,-1.9205186890332584,reproduced,2
+sn 38 | zolinza,ncih460,ALMANAC,ONEIL,-0.2631491873219349,0.8188666511606624,reproduced,2
+sn 38 | zolinza,ovcar3,ALMANAC,ONEIL,3.9556891618385768,-0.901682106931815,reproduced,2
+sn 38 | zolinza,skov3,ALMANAC,ONEIL,3.8640787416155766,5.409877104784334,reproduced,2
+sn 38 | zolinza,sw620,ALMANAC,ONEIL,-4.294190402163549,4.486688090346693,reproduced,2
+sn 38 | zolinza,t47d,ALMANAC,ONEIL,-6.357108600284739,5.3384951851820865,reproduced,2
+sn 38 | zolinza,uacc62,ALMANAC,ONEIL,-4.300243120611558,5.274062349380369,reproduced,2
+sorafenib | sunitinib,hct116,ALMANAC,ONEIL,0.34617544417816654,10.539021826873796,partially_reproduced,2
+sorafenib | sunitinib,ht29,ALMANAC,ONEIL,0.851455830743982,3.1990220588781506,reproduced,2
+sorafenib | sunitinib,ncih23,ALMANAC,ONEIL,4.391576301334499,2.671923294067712,reproduced,2
+sorafenib | sunitinib,ncih460,ALMANAC,ONEIL,-1.376676243229342,-0.7373582448941682,reproduced,2
+sorafenib | sunitinib,ovcar3,ALMANAC,ONEIL,-4.601076012351064,-7.597369739037355,reproduced,2
+sorafenib | sunitinib,skov3,ALMANAC,ONEIL,-2.03934864134889,7.562245839875178,reproduced,2
+sorafenib | sunitinib,sw620,ALMANAC,ONEIL,-7.327156091519075,4.855335097311606,reproduced,2
+sorafenib | sunitinib,uacc62,ALMANAC,ONEIL,-1.459941930413792,7.886716375075075,reproduced,2
+sorafenib | temozolomide,hct116,ALMANAC,ONEIL,-5.893724963975806,1.9321319686263343,reproduced,2
+sorafenib | temozolomide,ht29,ALMANAC,ONEIL,-2.8099041808889265,-4.5429391563736985,reproduced,2
+sorafenib | temozolomide,ncih23,ALMANAC,ONEIL,-3.016793983286078,-2.6436316709604673,reproduced,2
+sorafenib | temozolomide,ncih460,ALMANAC,ONEIL,-0.48409268879714634,4.570891871096794,reproduced,2
+sorafenib | temozolomide,ovcar3,ALMANAC,ONEIL,-7.273019811111109,-2.8827963115798534,reproduced,2
+sorafenib | temozolomide,skov3,ALMANAC,ONEIL,-4.175845590780258,7.559956796822404,reproduced,2
+sorafenib | temozolomide,sw620,ALMANAC,ONEIL,-13.501966628766146,2.0226204800338645,partially_reproduced,2
+sorafenib | temozolomide,t47d,ALMANAC,ONEIL,-1.9143481312429844,8.493288851530274,reproduced,2
+sorafenib | temozolomide,uacc62,ALMANAC,ONEIL,-1.8676023046239334,5.327375918897878,reproduced,2
+sorafenib | zolinza,hct116,ALMANAC,ONEIL,-5.885659451700327,4.43284086536293,reproduced,2
+sorafenib | zolinza,ht29,ALMANAC,ONEIL,-2.7920098768831725,-1.4970221257302667,reproduced,2
+sorafenib | zolinza,ncih23,ALMANAC,ONEIL,-2.4255275030807066,-0.8790660725647149,reproduced,2
+sorafenib | zolinza,ncih460,ALMANAC,ONEIL,-3.738748647754276,5.458273761127881,reproduced,2
+sorafenib | zolinza,ovcar3,ALMANAC,ONEIL,-8.201329229747643,0.22527601800716296,reproduced,2
+sorafenib | zolinza,skov3,ALMANAC,ONEIL,-3.4998853182905325,9.116546231927519,reproduced,2
+sorafenib | zolinza,sw620,ALMANAC,ONEIL,-10.627755922478473,7.360920919311305,partially_reproduced,2
+sorafenib | zolinza,t47d,ALMANAC,ONEIL,-6.932440399999998,9.013369145708708,reproduced,2
+sorafenib | zolinza,uacc62,ALMANAC,ONEIL,-4.616592405199932,3.073862004646851,reproduced,2
+sunitinib | temozolomide,hct116,ALMANAC,ONEIL,-8.326361428429571,8.044301481941629,reproduced,2
+sunitinib | temozolomide,ht29,ALMANAC,ONEIL,-13.406631567906622,11.186977731941623,contradictory,2
+sunitinib | temozolomide,ncih23,ALMANAC,ONEIL,1.7246380019154692,1.6334849460934902,reproduced,2
+sunitinib | temozolomide,ncih460,ALMANAC,ONEIL,-4.200268387368908,2.243222692299056,reproduced,2
+sunitinib | temozolomide,ovcar3,ALMANAC,ONEIL,-6.459095355555558,1.731584110619568,reproduced,2
+sunitinib | temozolomide,skov3,ALMANAC,ONEIL,-0.5598881188888934,6.667754481941625,reproduced,2
+sunitinib | temozolomide,sw620,ALMANAC,ONEIL,-1.8883738597706738,3.032682052326212,reproduced,2
+sunitinib | temozolomide,t47d,ALMANAC,ONEIL,-6.370797666666665,7.466406557763051,reproduced,2
+sunitinib | temozolomide,uacc62,ALMANAC,ONEIL,-3.7966188665206664,5.543815593385892,reproduced,2
+sunitinib | zolinza,hct116,ALMANAC,ONEIL,2.3911018134992768,7.382472171282448,reproduced,2
+sunitinib | zolinza,ht29,ALMANAC,ONEIL,-2.6482125555555562,5.816411744209615,reproduced,2
+sunitinib | zolinza,ncih23,ALMANAC,ONEIL,-2.177803346016338,2.7492936774658374,reproduced,2
+sunitinib | zolinza,ncih460,ALMANAC,ONEIL,-0.8441243011868527,0.443605327886917,reproduced,2
+sunitinib | zolinza,ovcar3,ALMANAC,ONEIL,-9.473022544629558,0.6659086404876036,reproduced,2
+sunitinib | zolinza,skov3,ALMANAC,ONEIL,-6.152955594647198,-0.3204373011093187,reproduced,2
+sunitinib | zolinza,sw620,ALMANAC,ONEIL,1.6433569024133226,2.6210395025638116,reproduced,2
+sunitinib | zolinza,t47d,ALMANAC,ONEIL,-2.0968847853031893,21.834694917772666,partially_reproduced,2
+sunitinib | zolinza,uacc62,ALMANAC,ONEIL,1.7823252647011505,3.3619093042574324,reproduced,2
+temozolomide | zolinza,hct116,ALMANAC,ONEIL,-5.43936568268193,-1.1396065180583763,reproduced,2
+temozolomide | zolinza,ht29,ALMANAC,ONEIL,-7.478585495493935,1.1991142319416146,reproduced,2
+temozolomide | zolinza,ncih23,ALMANAC,ONEIL,-0.9327208194240916,-4.864360230523412,reproduced,2
+temozolomide | zolinza,ncih460,ALMANAC,ONEIL,-3.421109480757325,0.8350583124569213,reproduced,2
+temozolomide | zolinza,ovcar3,ALMANAC,ONEIL,-7.326363111111113,2.0877277677726767,reproduced,2
+temozolomide | zolinza,skov3,ALMANAC,ONEIL,-1.3387348736434417,-2.7493727930583756,reproduced,2
+temozolomide | zolinza,sw620,ALMANAC,ONEIL,-4.047746313566857,4.760235970546488,reproduced,2
+temozolomide | zolinza,t47d,ALMANAC,ONEIL,-13.31849695884519,4.300726167772667,partially_reproduced,2
+temozolomide | zolinza,uacc62,ALMANAC,ONEIL,-9.215553925201775,8.696136930706041,reproduced,2

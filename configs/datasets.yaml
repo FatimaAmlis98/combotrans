@@ -50,15 +50,16 @@ datasets:
   drugcombdb:
     name: DrugCombDB
     provider: Liu et al.
-    official_url: https://drugcombdb.idrblab.cn/
+    official_url: http://drugcombdb.denglab.org/
+    download_url: http://drugcombdb.denglab.org/download/drugcombs_response.csv
     publication: "Liu H et al. Nucleic Acids Res 2020;48(D1):D871-D881. doi:10.1093/nar/gkz1007"
     license: "See DrugCombDB terms; aggregates other datasets (including NCI-ALMANAC)."
-    access: manual
+    access: automatic
+    expected_sha256: 3f67aab5efc4df3ae60fc95122b6daf5016f6fde40abc1be115a9683ad69bf73
     manual_instructions: >
-      Download the dose-response table from DrugCombDB and import with
-      `combotrans data import --source drugcombdb --file <file>`. Records derived from
-      NCI-ALMANAC are tagged parent_dataset=nci_almanac so they are NOT counted as
-      independent replication. The site was not reachable from the development environment.
+      Also download drugcombs_scored.csv from the same page (block -> cell line). Import with
+      `combotrans data import --source drugcombdb --file drugcombs_response.csv --scored
+      drugcombs_scored.csv`. Records from NCI-ALMANAC are tagged parent_dataset=nci_almanac.
     adapter: combotrans.ingestion.drugcombdb
   sanger_pancancer_2024:
     name: Sanger pan-cancer anchored combination screen (757 cell lines, 51 combinations)
