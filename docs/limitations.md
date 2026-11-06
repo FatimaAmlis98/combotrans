@@ -11,10 +11,15 @@
 * Public combination screens rarely include non-malignant models, so selectivity is often
   *insufficient* — this reflects the evidence base, not a software default.
 
+* The cross-screen comparison (V5) relies on curve-level Sanger summaries; Sanger raw
+  well-level data (figshare) have not been imported.
+
 ## Methods
 * The 4PL model assumes monotone sigmoidal responses.
 * Loewe is undefined above the lower monotherapy Emax; such cells are reported, not imputed.
-* ZIP numbers are close to but not identical with SynergyFinder.
+* ZIP depends on directional curve fits: on irregular surfaces two implementations can reach
+  different fits in high-dose cells (observed differences up to 15 pp in individual cells
+  versus the `synergy` package); summary means are more robust than single cells.
 * Bootstrap intervals with 2–4 biological replicates are coarse.
 * Random-effects estimates with k = 2–3 units are imprecise; HKSJ intervals are wide by design.
 * Exposure: plasma ≠ tumour exposure; in-vitro media protein binding is not corrected;

@@ -15,9 +15,33 @@ Validation is reported at three levels. Only what was actually run is claimed.
 | PK | one-compartment analytic values (half-lives, accumulation R = 2 at τ = t½, steady-state time above), trapezoid AUC, unit conversions | pass |
 | Selectivity | identical cancer/normal responses → not selective; 100× shift → selective; missing → insufficient; mismatched assay/duration → not comparable | pass |
 
-SynergyFinder itself (R) was not available in the development environment, so
-cross-software numeric comparison for Loewe/ZIP has not been performed; agreement is
-established against analytically defined null surfaces instead.
+### Cross-implementation check (`tests/scientific_validation/test_cross_implementation.py`)
+
+SynergyFinder (R) was not available, so Bliss, Loewe and ZIP were compared with the
+independent Python package `synergy` 1.0.0 (Wooten et al., Bioinformatics 2021). Both
+received identical monotherapy Hill curves, isolating the null-model calculations. Eight
+blocks: six full-matrix demo blocks plus two analytic surfaces. Acceptance criteria were
+written before running.
+
+| Metric | Pre-specified criterion | Result | Met? |
+|---|---|---|---|
+| Bliss (fitted single-drug curves in both) | max \|Δ\| < 1e-6 pp | max 2.8e-14 pp | yes |
+| Loewe | max \|Δ\| < 1e-6 pp | max 1.7e-4 pp | **no** — see below |
+| ZIP | mean \|Δ\| < 1 pp and Spearman ρ > 0.99 | mean 0.0026–0.21 pp, ρ 0.9974–0.9998 on seven blocks; **0.995 pp** (ρ 0.9967) on DEMO-07+08 | yes (narrowly on one block) |
+
+* **Loewe deviation.** `synergy` solves the Loewe equation with
+  `scipy.optimize.minimize_scalar` at default tolerance (equation residual up to 3e-5);
+  ComboTrans' Brent root has residual < 1e-9. The 1.7e-4 pp gap is therefore the reference
+  solver's precision. The test now asserts the Loewe equation residual < 1e-8 directly and
+  compares with `synergy` at 1e-3 pp. Undefined (above lower Emax) cells coincide exactly.
+* **ZIP sensitivity.** On DEMO-07+08 — a block pooling two contradictory studies, which gives
+  an irregular surface — the median difference is ~0 but four high-dose cells differ by
+  4–15 pp because the two optimisers reach different directional fits. ZIP values in
+  regions where directional fits are poorly constrained should be interpreted with care;
+  this is now listed in the limitations.
+* ComboTrans' *reported* Bliss uses observed monotherapy responses (SynergyFinder
+  convention); `synergy` uses fitted curves, so the Bliss check evaluates ComboTrans' Bliss
+  formula on the same fitted curves.
 
 ## 2. Independent real-data validation (NCI-ALMANAC)
 
@@ -44,8 +68,40 @@ classifications.
   are therefore not independent studies (0 % of pair × cell-line blocks with ≥ 2 units).
 
 ### V4 hypotheses
-H1–H4 cannot be tested with NCI-ALMANAC alone (no PK, no normal models, no independent
-second study). This is a finding about evidence availability, reported as a limitation.
+H1, H2 and H4 cannot be tested with NCI-ALMANAC alone (no PK, no normal models). H3 was
+examined descriptively with a second screen (V5 below).
+
+## 2b. Cross-screen reproducibility (V5, pre-specified in Addendum A)
+
+NCI-ALMANAC vs the independent Sanger breast anchored screen (Jaaks et al., Nature 2022).
+Script `scripts/validate_cross_screen.py`; results `validation/results/cross_screen_*`.
+Units: 203 drug pair × cell-line combinations (35 pairs, 6 cell lines; all ALMANAC blocks 3×3;
+no ambiguous name matches).
+
+| Endpoint | Result |
+|---|---|
+| Spearman ρ, ALMANAC top-dose Bliss vs Sanger ΔEmax | **0.21** (bootstrap 95 % CI 0.08–0.34) |
+| Spearman ρ, ALMANAC mean Bliss (secondary) | 0.03 |
+| Direction agreement (±10 pp) | 37 %; Cohen's κ = **0.02** |
+| ALMANAC-synergistic units also synergistic in Sanger | **2 / 82 (2.4 %; Wilson 95 % CI 0.7–8.5 %)** |
+| Sanger-synergistic units also synergistic in ALMANAC | 2 / 3 |
+
+Direction table (rows ALMANAC, columns Sanger): additive 62/18/0, antagonism 28/12/1,
+synergy 74/6/2 (additive/antagonism/synergy).
+
+**Exploratory (not pre-specified) sensitivity.** In 50 / 203 units ALMANAC's top-dose cell
+shows net cell kill (inhibition > 1), which is clipped in the Bliss expectation but not in
+the observation, inflating apparent synergy. Clipping the observation too reduces
+ALMANAC synergy calls from 82 to 41, but replication in Sanger remains 1 / 41 and ρ is
+unchanged (0.21) (`cross_screen_units_exploratory.csv`).
+
+**Interpretation.** Across two independent public screens, Bliss synergy calls for the same
+drug pair in the same cell line agreed no better than chance, and apparent synergy in one
+screen almost never replicated in the other. This is consistent with hypothesis H3's premise
+(single-study synergy is weak evidence) but cannot be attributed to irreproducibility alone:
+the screens differ in design (3×3 vs anchored 2 × 7), concentrations, readout (NCI-60 growth vs
+viability), duration and metric definition (top-cell Bliss excess vs curve-level ΔEmax).
+It supports ComboTrans' rule that a single evidence unit never counts as reproduced.
 
 ## 3. Workflow validation on synthetic scenarios
 
@@ -57,6 +113,6 @@ what the rules state; they are **not** evidence about real combinations.
 ## 4. Not yet validated
 * Translational categories against an external reference standard (e.g. combinations with
   documented clinical outcomes) — no such dataset was assembled.
-* Loewe/ZIP numeric agreement with SynergyFinder on shared real matrices.
+* Numeric agreement with SynergyFinder (R) itself; the independent `synergy` package was used instead.
 * DrugComb/DrugCombDB/Sanger adapters on real downloads (sources unreachable here; column
   mappings must be verified on first import).
