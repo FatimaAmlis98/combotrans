@@ -132,6 +132,8 @@ def data_import(
     mapping: Path = typer.Option(None, help="YAML with 'columns' and 'constants'."),
     response_type: str = typer.Option(None, help="If not given in the file/mapping."),
     synthetic: bool = typer.Option(False, help="Flag the data as synthetic."),
+    scored: Path = typer.Option(None, help="DrugCombDB drugcombs_scored.csv (block -> cell line); "
+                                "required with --source drugcombdb."),
     store_db: bool = typer.Option(True, help="Also store measurements in the database."),
 ) -> None:
     """Import, validate and harmonise an experimental dataset."""
@@ -154,7 +156,12 @@ def data_import(
         res = import_drugcomb(file, ds, cm, drug_registry=reg)
     elif source == "drugcombdb":
         from combotrans.ingestion.drugcombdb import import_drugcombdb
-        res = import_drugcombdb(file, ds, cm, drug_registry=reg)
+        if scored is None:
+            typer.echo("--scored is required for DrugCombDB (cell lines are in the scored file)",
+                       err=True)
+            raise typer.Exit(1)
+        res = import_drugcombdb(file, scored, ds)
+        typer.echo(res.source_checks.to_string(index=False))
     else:
         from combotrans.ingestion.generic_upload import import_file
         res = import_file(file, ds, cm, drug_registry=reg, is_synthetic=synthetic,

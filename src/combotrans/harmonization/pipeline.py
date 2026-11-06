@@ -240,11 +240,13 @@ def harmonize(
             return f"{dataset_id}::controls::{row['plate'] or row['study_id']}"
         return f"{dataset_id}::" + stable_hash([str(row[c]) for c in key_cols])[:12]
 
-    derived = out.apply(_derive, axis=1) if len(out) else pd.Series(dtype=str)
-    out["experiment_id"] = [
-        f"{dataset_id}::{g}" if isinstance(g, str) and g.strip() else d
-        for g, d in zip(exp_given, derived, strict=True)
-    ]
+    given = exp_given.astype("string").str.strip()
+    has_given = given.notna() & (given != "") & (given != "nan")
+    exp_ids = (dataset_id + "::" + given).where(has_given)
+    missing = ~has_given.to_numpy()
+    if missing.any():
+        exp_ids[missing] = out[missing].apply(_derive, axis=1).to_numpy()
+    out["experiment_id"] = exp_ids.astype(str).to_numpy()
     out["measurement_id"] = [f"{dataset_id}:{i}" for i in range(len(out))]
     out = out[MEASUREMENT_COLUMNS].reset_index(drop=True)
 
