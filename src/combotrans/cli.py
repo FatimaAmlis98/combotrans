@@ -29,10 +29,12 @@ repro_app = typer.Typer(help="Cross-study reproducibility.", no_args_is_help=Tru
 trans_app = typer.Typer(help="Translational evidence assessment.", no_args_is_help=True)
 report_app = typer.Typer(help="Research reports.", no_args_is_help=True)
 demo_app = typer.Typer(help="Synthetic demonstration data.", no_args_is_help=True)
+pk_app = typer.Typer(help="Pharmacokinetic evidence curation aids.", no_args_is_help=True)
 for name, sub in (("datasets", datasets_app), ("data", data_app), ("quality", quality_app),
                   ("efficacy", efficacy_app), ("exposure", exposure_app),
                   ("selectivity", selectivity_app), ("reproducibility", repro_app),
-                  ("translational", trans_app), ("report", report_app), ("demo", demo_app)):
+                  ("translational", trans_app), ("report", report_app), ("demo", demo_app),
+                  ("pk", pk_app)):
     app.add_typer(sub, name=name)
 
 DemoOpt = typer.Option(False, "--demo", help="Use the synthetic demonstration dataset.")
@@ -130,6 +132,8 @@ def data_import(
     mapping: Path = typer.Option(None, help="YAML with 'columns' and 'constants'."),
     response_type: str = typer.Option(None, help="If not given in the file/mapping."),
     synthetic: bool = typer.Option(False, help="Flag the data as synthetic."),
+    scored: Path = typer.Option(None, help="DrugCombDB drugcombs_scored.csv (block -> cell line); "
+                                "required with --source drugcombdb."),
     store_db: bool = typer.Option(True, help="Also store measurements in the database."),
 ) -> None:
     """Import, validate and harmonise an experimental dataset."""
@@ -152,7 +156,12 @@ def data_import(
         res = import_drugcomb(file, ds, cm, drug_registry=reg)
     elif source == "drugcombdb":
         from combotrans.ingestion.drugcombdb import import_drugcombdb
-        res = import_drugcombdb(file, ds, cm, drug_registry=reg)
+        if scored is None:
+            typer.echo("--scored is required for DrugCombDB (cell lines are in the scored file)",
+                       err=True)
+            raise typer.Exit(1)
+        res = import_drugcombdb(file, scored, ds)
+        typer.echo(res.source_checks.to_string(index=False))
     else:
         from combotrans.ingestion.generic_upload import import_file
         res = import_file(file, ds, cm, drug_registry=reg, is_synthetic=synthetic,
@@ -304,6 +313,29 @@ def demo_generate(outdir: Path = typer.Option(None)) -> None:
     from combotrans.workflow import demo_dir
     res = generate_demo(outdir or demo_dir())
     typer.echo(f"{SYNTHETIC_LABEL}\nGenerated {res}")
+
+
+@pk_app.command("label-candidates")
+def pk_label_candidates(drug: str = typer.Option(..., "--drug", help="Generic drug name."),
+                        out: Path = typer.Option(None, help="CSV path (default: "
+                                                 "data/reference/pk_label_candidates/<drug>.csv)."),
+                        max_labels: int = typer.Option(5)) -> None:
+    """List candidate PK values from FDA labels (openFDA) for curator review.
+
+    Nothing is written to pk_curated.csv: a curator must confirm each value, its population
+    and regimen, and copy it there with the label citation.
+    """
+    from combotrans.pharmacokinetics.label_curation import label_candidates
+    df, notes = label_candidates(drug, max_labels=max_labels)
+    path = out or data_dir() / "reference" / "pk_label_candidates" / f"{drug.lower()}.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False)
+    for n in notes:
+        typer.echo(n)
+    if len(df):
+        typer.echo(df[["parameter_guess", "value", "unit", "qualifier", "context_flag",
+                       "dose_hint"]].to_string(index=False))
+    typer.echo(f"Wrote {path} (status: needs_review).")
 
 
 @app.command("combinations")

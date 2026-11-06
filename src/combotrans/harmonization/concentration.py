@@ -22,19 +22,26 @@ def convert_concentrations(
     """
     if isinstance(units, str):
         units = pd.Series([units] * len(values), index=values.index)
-    out = np.full(len(values), np.nan)
-    errs: list[str] = [""] * len(values)
-    mws = molecular_weights if molecular_weights is not None else pd.Series(
-        [None] * len(values), index=values.index)
-    for i, (v, u, mw) in enumerate(zip(values.to_numpy(), units.to_numpy(), mws.to_numpy(),
-                                        strict=True)):
+    v = pd.to_numeric(values, errors="coerce").to_numpy(dtype=float)
+    u = units.astype(str).to_numpy()
+    mw = (pd.to_numeric(molecular_weights, errors="coerce").to_numpy(dtype=float)
+          if molecular_weights is not None else np.full(len(v), np.nan))
+    out = np.full(len(v), np.nan)
+    errs = np.full(len(v), "", dtype=object)
+    errs[~np.isfinite(v)] = "missing concentration"
+    neg = np.isfinite(v) & (v < 0)
+    errs[neg] = [f"Negative concentration: {x}" for x in v[neg]]
+    ok = np.isfinite(v) & (v >= 0)
+    # conversion is linear in the value, so convert 1.0 once per (unit, MW) combination
+    keys = pd.DataFrame({"u": u, "mw": mw})
+    for (unit, m), idx in keys[ok].groupby(["u", "mw"], dropna=False).groups.items():
+        rows = np.asarray(idx)
         try:
-            if v is None or (isinstance(v, float) and np.isnan(v)):
-                raise UnitConversionError("missing concentration")
-            mw_val = None if mw is None or (isinstance(mw, float) and np.isnan(mw)) else float(mw)
-            out[i] = to_micromolar(float(v), str(u), mw_val)
+            factor = to_micromolar(1.0, unit, None if pd.isna(m) else float(m))
         except (UnitConversionError, ValueError, TypeError) as exc:
-            errs[i] = str(exc)
+            errs[rows] = str(exc)
+            continue
+        out[rows] = v[rows] * factor
     return pd.Series(out, index=values.index), pd.Series(errs, index=values.index)
 
 

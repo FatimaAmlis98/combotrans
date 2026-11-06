@@ -103,3 +103,41 @@ values > 100 % inhibition are clipped for Bliss. Low agreement therefore cannot 
 to irreproducibility alone. Results inform hypothesis H3 only descriptively.
 
 Script: `scripts/validate_cross_screen.py`; outputs: `validation/results/cross_screen_*.{json,csv}`.
+
+---
+
+# Addendum B (pre-specified 2026-11-06, before the DrugCombDB data were analysed)
+
+Only the file list, the two file headers and a few rows sampled at fixed byte offsets were
+inspected (sources seen: O'Neil/Merck "ONEIL", "ALMANAC"; `Response` ≈ 100 at zero dose).
+
+**Data.** DrugCombDB (Liu et al., NAR 2020), files `drugcombs_response.csv` (dose level;
+BlockID, Row, Col, DrugRow, DrugCol, ConcRow, ConcCol, Response, units, source) and
+`drugcombs_scored.csv` (ID = BlockID → Drug1, Drug2, Cell line, ZIP, Bliss, Loewe, HSA),
+downloaded from drugcombdb.denglab.org with SHA-256 recorded at run time.
+
+**Harmonisation rules (fixed in advance).**
+* Cell line per block from the scored file (`ID` = `BlockID`).
+* `Response` treated as viability percent (inhibition = 1 − R/100) **only for sources whose
+  median zero-dose (vehicle) response is within 100 ± 10**; other sources are excluded and
+  reported.
+* study_id = `source`; records with `source` = ALMANAC get parent_dataset = `nci_almanac`.
+
+## V6 — ComboTrans vs DrugCombDB published synergy scores (same blocks, real data)
+For a random sample of 500 full-matrix O'Neil blocks (seed 20261103), compare ComboTrans
+block scores (mean over combination cells, pp) with DrugCombDB's published ZIP, Bliss, Loewe
+and HSA for the same block. Metrics per score: Spearman ρ across blocks, mean and median
+absolute difference. Descriptive; expectation stated in advance: ρ > 0.9 for Bliss and HSA,
+lower for Loewe and ZIP (implementation-dependent). Systematic offsets are reported, not
+corrected (DrugCombDB's summary convention may include monotherapy cells).
+
+## V7 — Cross-source reproducibility on dose-level data
+Units: drug pair × cell line tested by ≥ 2 sources (after the harmonisation rules). For each
+source the study effect is ComboTrans' mean Bliss (pp) over combination cells. For units with
+exactly two sources (first two alphabetically if more): Spearman ρ between sources (bootstrap
+95 % CI, 2000 resamples), direction table at ±10 pp, Cohen's κ, and replication rate of
+synergy calls in each direction (Wilson 95 % CI). Additionally run the ComboTrans
+reproducibility engine on every unit and report the distribution of statuses. If fewer than
+20 units exist, V7 is reported as insufficient.
+
+Scripts: `scripts/validate_drugcombdb.py`; outputs `validation/results/drugcombdb_*`.
