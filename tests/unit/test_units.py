@@ -58,3 +58,9 @@ def test_auc_and_time():
     assert auc_to_micromolar_hours(60, "uM*min") == pytest.approx(1.0)
     assert time_to_hours(2, "days") == 48
     assert normalize_unit_label(" µM ") == "um"
+
+
+def test_auc_unicode_dot_units():
+    assert auc_to_micromolar_hours(6.0, "µM∙hr") == pytest.approx(6.0)
+    assert auc_to_micromolar_hours(18000, "ng∙h/mL", 529.5) == pytest.approx(18000 / 529.5)
+    assert auc_to_micromolar_hours(23.4, "mcg·hr/mL", 194.15) == pytest.approx(23400 / 194.15)

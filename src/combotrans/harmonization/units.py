@@ -113,7 +113,9 @@ def auc_to_micromolar_hours(value: float, unit: str, molecular_weight: float | N
     Accepted forms: ``<conc>*<time>`` or ``<mass>*<time>/<vol>``, e.g. "ng*h/mL", "ng.h/mL",
     "uM*h", "ug·h/mL", "nmol*h/L" (treated as nM*h).
     """
-    u = normalize_unit_label(unit).replace("·", "*").replace(".", "*")
+    u = normalize_unit_label(unit)
+    for dot in ("·", "∙", "⋅", "•", "×", "."):
+        u = u.replace(dot, "*")
     u = u.replace("nmol*h/l", "nm*h").replace("umol*h/l", "um*h")
     m = re.fullmatch(r"(?P<a>[a-z]+)\*(?P<t>[a-z]+)(?:/(?P<v>[a-z]+))?", u)
     if not m:
