@@ -1,0 +1,132 @@
+{
+  "protocol": "docs/validation_protocol.md#addendum-b",
+  "software_version": "0.1.0",
+  "python": "3.12.3",
+  "run_at": "2026-11-06T15:31:48.653730+00:00",
+  "inputs": {
+    "drugcombs_response.csv": "3f67aab5efc4df3ae60fc95122b6daf5016f6fde40abc1be115a9683ad69bf73",
+    "drugcombs_scored.csv": "e821d3662703c931852d77f237e1ad914659ff2f8b2515f032666271ee0b7302"
+  },
+  "source_checks": [
+    {
+      "source": "ALMANAC",
+      "n_blocks": 227324,
+      "n_rows": 3637170,
+      "vehicle_median": 100.00062645381074,
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "source": "CLOUD",
+      "n_blocks": 40160,
+      "n_rows": 160640,
+      "vehicle_median": 100.63062645381075,
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "source": "ONEIL",
+      "n_blocks": 92208,
+      "n_rows": 2305200,
+      "vehicle_median": 100.00062645381074,
+      "accepted": true,
+      "reason": ""
+    },
+    {
+      "source": "nih",
+      "n_blocks": 2,
+      "n_rows": 226,
+      "vehicle_median": 98.34556,
+      "accepted": true,
+      "reason": ""
+    }
+  ],
+  "V6": {
+    "n_blocks": 500,
+    "bliss": {
+      "n": 496,
+      "spearman": 0.9679058016394886,
+      "mean_abs_diff": 0.9179425839248051,
+      "median_abs_diff": 0.06290403463988836,
+      "mean_diff_ct_minus_db": -0.9155400412689859
+    },
+    "hsa": {
+      "n": 496,
+      "spearman": 0.9999985740434454,
+      "mean_abs_diff": 0.002551542321723537,
+      "median_abs_diff": 0.002659318235748387,
+      "mean_diff_ct_minus_db": -0.00015811630872024476
+    },
+    "loewe": {
+      "n": 367,
+      "spearman": 0.8010043692327111,
+      "mean_abs_diff": 4.0560799282557785,
+      "median_abs_diff": 1.6584940541697577,
+      "mean_diff_ct_minus_db": 2.2997780085435036
+    },
+    "zip": {
+      "n": 391,
+      "spearman": 0.8979831240879017,
+      "mean_abs_diff": 1.6736143108407782,
+      "median_abs_diff": 0.9558253955314253,
+      "mean_diff_ct_minus_db": 0.6936565167307832
+    }
+  },
+  "V7": {
+    "n_units": 594,
+    "source_combinations": {
+      "ALMANAC+ONEIL": 594
+    },
+    "engine_status_distribution": {
+      "reproduced": 489,
+      "partially_reproduced": 104,
+      "contradictory": 1
+    },
+    "n_units_compared": 594,
+    "pairs_of_sources_compared": {
+      "ALMANAC+ONEIL": 594
+    },
+    "spearman": {
+      "rho": 0.12363918637105817,
+      "ci95": [
+        0.048376508263164836,
+        0.1991093079304307
+      ]
+    },
+    "direction_table": {
+      "additive": {
+        "additive": 486,
+        "antagonism": 22,
+        "synergy": 32
+      },
+      "antagonism": {
+        "additive": 39,
+        "antagonism": 2,
+        "synergy": 1
+      },
+      "synergy": {
+        "additive": 11,
+        "antagonism": 0,
+        "synergy": 1
+      }
+    },
+    "percent_agreement": 0.8232323232323232,
+    "cohen_kappa": -0.0062923523717327585,
+    "replication_source1_synergy_in_source2": {
+      "k": 1,
+      "n": 12,
+      "ci95": [
+        0.014865094239669363,
+        0.35387991372124555
+      ]
+    },
+    "replication_source2_synergy_in_source1": {
+      "k": 1,
+      "n": 34,
+      "ci95": [
+        0.005210906218596753,
+        0.14915573433878604
+      ]
+    }
+  }
+}

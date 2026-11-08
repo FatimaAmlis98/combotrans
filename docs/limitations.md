@@ -14,6 +14,9 @@
 * The cross-screen comparison (V5) relies on curve-level Sanger summaries; Sanger raw
   well-level data (figshare) have not been imported.
 
+* DrugCombDB `Response` is treated as percent of control after a per-source vehicle check;
+  sources processed differently by DrugCombDB could still differ in normalisation.
+
 ## Methods
 * The 4PL model assumes monotone sigmoidal responses.
 * Loewe is undefined above the lower monotherapy Emax; such cells are reported, not imputed.

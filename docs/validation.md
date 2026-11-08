@@ -103,6 +103,60 @@ the screens differ in design (3×3 vs anchored 2 × 7), concentrations, readout 
 viability), duration and metric definition (top-cell Bliss excess vs curve-level ΔEmax).
 It supports ComboTrans' rule that a single evidence unit never counts as reproduced.
 
+## 2c. DrugCombDB analyses (V6, V7; pre-specified in Addendum B)
+
+Data: DrugCombDB `drugcombs_response.csv` (6,103,237 rows) and `drugcombs_scored.csv`,
+downloaded from drugcombdb.denglab.org (SHA-256 in `validation/results/drugcombdb_validation.json`).
+All four sources passed the vehicle rule (median zero-dose response 100 ± 10): ALMANAC
+227,324 blocks (3×3 combinations), O'Neil 92,208 (4×4), CLOUD 40,160 (single point),
+nih 2 (sham drug-with-itself blocks). Units were matched across sources by ComboTrans'
+exact case/punctuation-insensitive keys (clarification recorded before effects were computed).
+
+### V6 — ComboTrans vs DrugCombDB published scores (500 random O'Neil blocks)
+
+| Score | Spearman ρ | Median \|Δ\| (pp) | Mean Δ, ComboTrans − DrugCombDB (pp) |
+|---|---|---|---|
+| HSA | 0.999999 | 0.003 | −0.0002 |
+| Bliss | 0.968 | 0.06 | −0.92 |
+| ZIP | 0.90 | 0.96 | +0.69 |
+| Loewe | 0.80 (367 blocks; undefined elsewhere) | 1.66 | +2.30 |
+
+The pre-stated expectation (ρ > 0.9 for Bliss and HSA) was met. The HSA match confirms that
+the DrugCombDB import (block → cell line join, viability-percent conversion, matrix
+assembly) is exact.
+
+*Exploratory (not pre-specified):* all 165 blocks with Bliss \|Δ\| > 0.5 pp contain at least
+one monotherapy viability outside 0–100 %; in blocks without such values the maximum \|Δ\| is
+0.005 pp (rounding). The Bliss formulas therefore agree; the offset comes from ComboTrans
+clipping monotherapy responses to [0, 1] in the Bliss expectation (a documented choice).
+Loewe and ZIP depend on curve-fitting and on how undefined cells are handled, which explains
+their lower agreement.
+
+### V7 — Cross-source reproducibility on dose-level data (NCI-ALMANAC vs O'Neil)
+
+594 drug pair × cell-line units were tested by two sources (all ALMANAC + O'Neil); study
+effect = ComboTrans mean Bliss per source.
+
+| Endpoint | Result |
+|---|---|
+| Spearman ρ between sources | **0.12** (bootstrap 95 % CI 0.05–0.20) |
+| Direction agreement (±10 pp) | 82 %, Cohen's κ = **−0.006** |
+| ALMANAC synergy calls also synergistic in O'Neil | **1 / 12** (Wilson 95 % CI 1.5–35 %) |
+| O'Neil synergy calls also synergistic in ALMANAC | **1 / 34** (0.5–15 %) |
+| ComboTrans reproducibility engine | 489 reproduced, 104 partially reproduced, 1 contradictory |
+
+Direction table (rows ALMANAC, columns O'Neil; additive/antagonism/synergy): additive
+486/22/32, antagonism 39/2/1, synergy 11/0/1.
+
+**Interpretation.** The high raw agreement is almost entirely units that are additive in both
+screens; agreement beyond chance is nil (κ ≈ 0) and synergy calls rarely replicate. The 489
+"reproduced" engine statuses are by design: they record a consistently *additive* effect,
+which the evidence integration does not treat as reproduced *synergy*. Together with V5
+(ALMANAC vs Sanger, κ = 0.02), two independent comparisons — one on dose-level data with the
+same metric in both sources — show that single-screen synergy calls are a weak basis for
+prioritisation, supporting hypothesis H3's premise. The caveats of V5 (different designs,
+concentrations, readouts and durations) apply here too.
+
 ## 3. Workflow validation on synthetic scenarios
 
 Six deterministic synthetic scenarios (`data/demo`, labelled synthetic) exercise every
@@ -114,5 +168,5 @@ what the rules state; they are **not** evidence about real combinations.
 * Translational categories against an external reference standard (e.g. combinations with
   documented clinical outcomes) — no such dataset was assembled.
 * Numeric agreement with SynergyFinder (R) itself; the independent `synergy` package was used instead.
-* DrugComb/DrugCombDB/Sanger adapters on real downloads (sources unreachable here; column
-  mappings must be verified on first import).
+* The DrugComb adapter on a real download (the DrugComb hosts remain unreachable from the
+  development environment; DrugCombDB and Sanger adapters are verified on real files).
