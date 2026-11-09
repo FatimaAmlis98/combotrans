@@ -119,6 +119,13 @@ datasets:
     access: api
     license: "Public domain (U.S. Government work); see openFDA terms."
     adapter: combotrans.pharmacokinetics.label_curation
+  dailymed:
+    name: DailyMed structured product labels (curation aid fallback)
+    provider: U.S. National Library of Medicine
+    official_url: https://dailymed.nlm.nih.gov/dailymed/
+    access: api
+    license: "Public domain (U.S. Government work)."
+    adapter: combotrans.pharmacokinetics.label_curation
   pk_curated:
     name: Curated human pharmacokinetics
     provider: ComboTrans curators (user-supplied)

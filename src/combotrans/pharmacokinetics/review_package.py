@@ -23,8 +23,10 @@ Selection rules (per drug and parameter, in label order):
   (labels often state binding in parentheses, e.g. "highly bound (>99%)"; the qualifier is kept
   in notes).
 
-"Unflagged" means not inside parentheses, not a range endpoint ("40 to 193 hours") and not a
-spread after "±". When every candidate for a parameter is flagged, no draft row is written
+"Unflagged" means not inside parentheses, not a range endpoint ("40 to 193 hours"), not a
+spread after "±", and (for Cmax/AUC) not from a special-population sentence (paediatric,
+hepatic or renal impairment). Body-surface dosing (mg/m²) is standard adult dosing for
+cytotoxics and is not flagged. When every candidate for a parameter is flagged, no draft row is written
 for it and the curator works from the candidate list.
 """
 
@@ -41,7 +43,8 @@ from combotrans.core.exceptions import DataSourceUnavailableError
 from combotrans.ingestion.pharmacokinetics import PK_COLUMNS
 from combotrans.pharmacokinetics.label_curation import OpenFDALabels, label_candidates
 
-PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{}/property/MolecularWeight,InChIKey/JSON"
+PUBCHEM = ("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{}/property/"
+           "MolecularWeight,InChIKey/JSON")
 PARAMS = ("cmax_total", "auc_total", "half_life", "protein_binding_percent")
 
 

@@ -15,6 +15,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | DepMap CRISPRGeneEffect / Model | manual download | `biology/depmap.py` | File-based import; release must be recorded |
 | PubChem | API | (molecular weights) | Reachable; MW must be recorded with source in drugs.csv |
 | openFDA drug labels | API (cached) | `pharmacokinetics/label_curation.py` | **Curation aid only**: lists candidate PK values with label provenance for review; never writes PK values |
+| DailyMed SPL documents | API (cached) | `pharmacokinetics/label_curation.py` | Fallback when openFDA has no label for a name (e.g. crizotinib); pharmacokinetics section read by its LOINC code (43682-4) |
 | Human PK (labels, regulatory reviews, PK papers, NCATS Inxight) | manual curation | `ingestion/pharmacokinetics.py` | **No real records shipped** |
 
 ## NCI-ALMANAC
@@ -41,7 +42,11 @@ steady-state hint, a flag for values inside parentheses (often CI or range bound
 label's set ID, effective date, manufacturer and DailyMed link. `combotrans pk review-package --drugs A,B,C` goes one step further: it drafts at most one
 row per drug × parameter (unflagged candidates only, steady state preferred) in the
 `pk_curated.csv` layout, adds PubChem molecular weights, and writes a `REVIEW.md` checklist.
-The drafts carry `curation_status = draft_unreviewed`; ComboTrans never reads them. Candidates
+When openFDA has no label for a name, DailyMed structured product labels are used instead.
+Candidates from special-population sentences (paediatric, hepatic or renal impairment —
+including a population named in the preceding sentence) or non-standard doses ("2 times the
+recommended dose") are flagged and never drafted. The drafts carry
+`curation_status = draft_unreviewed`; ComboTrans never reads them. Candidates
 include
 look-alikes (e.g. "steady state within 7 days" read as a half-life), so each must be read in
 context before being copied into `pk_curated.csv`.
