@@ -43,8 +43,12 @@ class CachedClient:
         d.mkdir(parents=True, exist_ok=True)
         return d / f"{stable_hash([url, params or {}])}.json"
 
-    def get_json(self, url: str, params: dict | None = None) -> tuple[Any, dict]:
-        """Return (payload, provenance). Provenance has url, params, accessed, from_cache."""
+    def get_json(self, url: str, params: dict | None = None, as_text: bool = False
+                 ) -> tuple[Any, dict]:
+        """Return (payload, provenance). Provenance has url, params, accessed, from_cache.
+
+        With ``as_text`` the response body is returned as a string (e.g. XML documents).
+        """
         path = self._cache_path(url, params)
         if self.cache and path.exists():
             blob = json.loads(path.read_text())
@@ -62,6 +66,8 @@ class CachedClient:
             payload = None
         elif r.status_code >= 400:
             raise DataSourceUnavailableError(f"{self.source} returned HTTP {r.status_code}")
+        elif as_text:
+            payload = r.text
         else:
             try:
                 payload = r.json()

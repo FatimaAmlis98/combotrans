@@ -15,6 +15,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | DepMap CRISPRGeneEffect / Model | manual download | `biology/depmap.py` | File-based import; release must be recorded |
 | PubChem | API | (molecular weights) | Reachable; MW must be recorded with source in drugs.csv |
 | openFDA drug labels | API (cached) | `pharmacokinetics/label_curation.py` | **Curation aid only**: lists candidate PK values with label provenance for review; never writes PK values |
+| DailyMed SPL documents | API (cached) | `pharmacokinetics/label_curation.py` | Fallback when openFDA has no label for a name (e.g. crizotinib); pharmacokinetics section read by its LOINC code (43682-4) |
 | Human PK (labels, regulatory reviews, PK papers, NCATS Inxight) | manual curation | `ingestion/pharmacokinetics.py` | **No real records shipped** |
 
 ## NCI-ALMANAC
@@ -41,7 +42,11 @@ steady-state hint, a flag for values inside parentheses (often CI or range bound
 label's set ID, effective date, manufacturer and DailyMed link. `combotrans pk review-package --drugs A,B,C` goes one step further: it drafts at most one
 row per drug × parameter (unflagged candidates only, steady state preferred) in the
 `pk_curated.csv` layout, adds PubChem molecular weights, and writes a `REVIEW.md` checklist.
-The drafts carry `curation_status = draft_unreviewed`; ComboTrans never reads them. Candidates
+When openFDA has no label for a name, DailyMed structured product labels are used instead.
+Candidates from special-population sentences (paediatric, hepatic or renal impairment —
+including a population named in the preceding sentence) or non-standard doses ("2 times the
+recommended dose") are flagged and never drafted. The drafts carry
+`curation_status = draft_unreviewed`; ComboTrans never reads them. Candidates
 include
 look-alikes (e.g. "steady state within 7 days" read as a half-life), so each must be read in
 context before being copied into `pk_curated.csv`.
@@ -55,3 +60,19 @@ are in mass units. Rows without citations are rejected.
 Respect each provider's terms; aggregated databases inherit the licences of their source
 studies. ComboTrans does not scrape websites and respects API rate limits (≤ 3 req/s/host,
 cached responses).
+
+
+## Non-malignant (normal-cell) combination data — search record (2026-11-09)
+
+Hypothesis H2 needs combination dose matrices measured in non-malignant models. A search for
+public sources found none that are accessible from the development environment:
+
+* NCI-ALMANAC, O'Neil et al. (via DrugCombDB), CLOUD and the Sanger anchored/matrix screens
+  contain cancer cell lines only.
+* A kinase-inhibitor selectivity study used the normal fibroblast line IMR-90 as a
+  comparator (arXiv:1307.4802), but no downloadable combination matrix was identified.
+* The NCATS Matrix portal (matrix.ncats.nih.gov) refused connections, and the former
+  tripod.nih.gov/matrix-client address redirects to the NCATS home page.
+
+Normal-cell data therefore have to come from users' own experiments or from collaborators;
+the selectivity module is ready for them (see the data dictionary, `model_type = normal`).

@@ -1,6 +1,6 @@
 # PK review package — DRAFT, UNREVIEWED
 
-Generated 2026-11-08 by `combotrans pk review-package`. **ComboTrans does not read these files.**
+Generated 2026-11-09 by `combotrans pk review-package`. **ComboTrans does not read these files.**
 
 For each row in `pk_curated_DRAFT.csv`:
 
@@ -18,10 +18,10 @@ to (rows flagged `review_flag` match several compounds), then copy into
 
 | Drug | Draft rows | Parameters missing | Notes |
 |---|---|---|---|
-| axitinib | 1 | cmax_total, auc_total, half_life | - |
+| axitinib | 3 | half_life | - |
 | bortezomib | 1 | auc_total, half_life, protein_binding_percent | - |
 | cisplatin | 1 | cmax_total, auc_total, half_life | - |
-| crizotinib | 0 | cmax_total, auc_total, half_life, protein_binding_percent | No FDA label found for generic name 'crizotinib'. |
+| crizotinib | 2 | cmax_total, auc_total | No openFDA label for 'crizotinib'; used DailyMed SPL documents.; Label 893c7747-7aa3-4660-a863-d89ded906ad7 has no pharmacokinetics section. |
 | docetaxel | 2 | cmax_total, auc_total | - |
 | nilotinib | 4 | - | - |
 | paclitaxel | 1 | cmax_total, auc_total, half_life | - |
