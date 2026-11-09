@@ -60,3 +60,19 @@ are in mass units. Rows without citations are rejected.
 Respect each provider's terms; aggregated databases inherit the licences of their source
 studies. ComboTrans does not scrape websites and respects API rate limits (≤ 3 req/s/host,
 cached responses).
+
+
+## Non-malignant (normal-cell) combination data — search record (2026-11-09)
+
+Hypothesis H2 needs combination dose matrices measured in non-malignant models. A search for
+public sources found none that are accessible from the development environment:
+
+* NCI-ALMANAC, O'Neil et al. (via DrugCombDB), CLOUD and the Sanger anchored/matrix screens
+  contain cancer cell lines only.
+* A kinase-inhibitor selectivity study used the normal fibroblast line IMR-90 as a
+  comparator (arXiv:1307.4802), but no downloadable combination matrix was identified.
+* The NCATS Matrix portal (matrix.ncats.nih.gov) refused connections, and the former
+  tripod.nih.gov/matrix-client address redirects to the NCATS home page.
+
+Normal-cell data therefore have to come from users' own experiments or from collaborators;
+the selectivity module is ready for them (see the data dictionary, `model_type = normal`).

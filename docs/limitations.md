@@ -9,7 +9,8 @@
   against the actual download.
 * NCI-ALMANAC exposure duration is not stored per row; it is left missing unless supplied.
 * Public combination screens rarely include non-malignant models, so selectivity is often
-  *insufficient* — this reflects the evidence base, not a software default.
+  *insufficient* — this reflects the evidence base, not a software default. A search for
+  public normal-cell combination matrices found none accessible (see data sources).
 
 * The cross-screen comparison (V5) relies on curve-level Sanger summaries; Sanger raw
   well-level data (figshare) have not been imported.
