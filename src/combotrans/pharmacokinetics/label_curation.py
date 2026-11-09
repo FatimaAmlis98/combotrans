@@ -22,23 +22,26 @@ import httpx
 import pandas as pd
 
 from combotrans.biology.http import CachedClient
+from combotrans.core.exceptions import DataSourceUnavailableError
 
 BASE = "https://api.fda.gov/drug/label.json"
 SECTIONS = ("pharmacokinetics", "clinical_pharmacology")
 
 _CONC_UNIT = r"(?:ng|mcg|µg|μg|ug|mg|pg)\s*/\s*(?:mL|L|dL)|(?:nM|µM|μM|uM|mM|nmol/L|µmol/L|μmol/L)"
-_AUC_UNIT = (r"(?:ng|mcg|µg|μg|ug|mg)\s*[.·•*×x]?\s*(?:h|hr|hour)s?\s*/\s*(?:mL|L)"
-             r"|(?:ng|mcg|µg|μg|ug|mg)\s*/\s*(?:mL|L)\s*[.·•*×x]?\s*(?:h|hr|hour)s?"
-             r"|(?:nM|µM|μM|uM)\s*[.·•*×x]?\s*(?:h|hr)")
+_DOT = r"[.·•∙⋅*×x]"  # multiplication dots used in labels (incl. U+2219, U+22C5)
+_AUC_UNIT = (r"(?:ng|mcg|µg|μg|ug|mg)\s*" + _DOT + r"?\s*(?:h|hr|hour)s?\s*/\s*(?:mL|L)"
+             r"|(?:ng|mcg|µg|μg|ug|mg)\s*/\s*(?:mL|L)\s*" + _DOT + r"?\s*(?:h|hr|hour)s?"
+             r"|(?:nM|µM|μM|uM)\s*" + _DOT + r"?\s*(?:h|hr)")
 _TIME_UNIT = r"(?:hours?|hrs?|h|days?|minutes?|min)\b"
-_NUM = r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+_NUM = (r"(?P<num>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
+        r"(?:\s*±\s*(?P<sd>\d+(?:\.\d+)?))?")  # "1.2±0.53 µM" -> value 1.2, spread 0.53
 
 PATTERNS: dict[str, tuple[re.Pattern, re.Pattern]] = {
     # parameter: (sentence trigger, value pattern)
     "auc_total": (re.compile(r"\bAUC", re.I),
                   re.compile(_NUM + r"\s*(?P<unit>" + _AUC_UNIT + r")", re.I)),
     "cmax_total": (re.compile(r"\bC\s?max\b|peak (?:plasma )?concentration", re.I),
-                   re.compile(_NUM + r"\s*(?P<unit>" + _CONC_UNIT + r")(?!\s*[.·•*×x]?\s*h)",
+                   re.compile(_NUM + r"\s*(?P<unit>" + _CONC_UNIT + r")(?!\s*" + _DOT + r"?\s*h)",
                               re.I)),
     "half_life": (re.compile(r"half[- ]life|t\s?½|t1/2", re.I),
                   re.compile(_NUM + r"\s*(?P<unit>" + _TIME_UNIT + r")", re.I)),
@@ -88,6 +91,26 @@ def _paren_depth(s: str, pos: int) -> int:
     return depth
 
 
+_RANGE_BEFORE = re.compile(r"(?:\bto|\bfrom|\bbetween|\branges?|–|-)\s*$", re.I)
+_RANGE_AFTER = re.compile(r"^\s*(?:%|[a-zA-Zµμ/·∙.]+)?\s*(?:to|–|-)\s*\d", re.I)
+
+
+def context_flag(s: str, m: re.Match) -> str:
+    """Why a value may not be a point estimate (empty string if no reason found)."""
+    flags = []
+    if _paren_depth(s, m.start()):
+        flags.append("inside parentheses (often a CI or range bound)")
+    if _RANGE_BEFORE.search(s[max(0, m.start() - 12):m.start()]) or \
+            _RANGE_AFTER.search(s[m.end():m.end() + 14]):
+        flags.append("range endpoint")
+    if "±" in s[max(0, m.start() - 3):m.start()]:
+        flags.append("spread (± SD/SE), not a point estimate")
+    return "; ".join(flags)
+
+
+_NOT_BINDING = re.compile(r"clearance|volume of distribution", re.I)
+
+
 def extract_candidates(text: str, meta: dict, section: str) -> list[Candidate]:
     out: list[Candidate] = []
     for s in sentences(text):
@@ -99,11 +122,16 @@ def extract_candidates(text: str, meta: dict, section: str) -> list[Candidate]:
             for m in value_re.finditer(s):
                 num = float(m.group("num").replace(",", ""))
                 qual = (m.groupdict().get("qual") or "").strip()
+                if m.groupdict().get("sd"):
+                    qual = (qual + f" ± {m.group('sd')}").strip()
                 out.append(Candidate(
                     drug=meta["drug"], parameter_guess=param, value=num,
                     unit=re.sub(r"\s+", "", m.group("unit")), qualifier=qual,
-                    context_flag="inside parentheses (often a CI or range bound)"
-                    if _paren_depth(s, m.start()) else "", dose_hint=dose,
+                    context_flag="; ".join(f for f in (
+                        context_flag(s, m),
+                        "sentence about clearance/volume, not a binding statement"
+                        if param == "protein_binding_percent" and _NOT_BINDING.search(s) else "")
+                        if f), dose_hint=dose,
                     steady_state_hint=ss, sentence=s, section=section,
                     set_id=meta["set_id"], effective_time=meta["effective_time"],
                     manufacturer=meta["manufacturer"], label_url=meta["label_url"]))
@@ -128,7 +156,11 @@ def label_candidates(drug: str, client: OpenFDALabels | None = None, max_labels:
     curator can see when labels of different manufacturers agree or differ."""
     client = client or OpenFDALabels()
     notes: list[str] = []
-    labels = client.labels(drug, max_labels)
+    try:
+        labels = client.labels(drug, max_labels)
+    except DataSourceUnavailableError as exc:
+        return pd.DataFrame(columns=list(Candidate.__dataclass_fields__)), [
+            f"openFDA unavailable for {drug!r}: {exc} (retry later; not evidence of absence)."]
     if not labels:
         return pd.DataFrame(columns=list(Candidate.__dataclass_fields__)), [
             f"No FDA label found for generic name {drug!r}."]

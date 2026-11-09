@@ -78,3 +78,25 @@ def test_live_lapatinib_label():
     df, _ = label_candidates("lapatinib", max_labels=1)
     hit = df[(df.parameter_guess == "cmax_total") & (df.value == 2.43)]
     assert not hit.empty and hit.iloc[0].context_flag == ""
+
+
+def test_unicode_dots_spreads_and_ranges():
+    text = ("At steady state, multiple 400-mg doses resulted in a mean AUC and C max of "
+            "6.0±2.0 µM∙hr, 1.2±0.53 µM, respectively. The steady-state C max and AUC were "
+            "2260 ng/mL and 18000 ng∙h/mL. The elimination half-life ranged from 40 to 193 hours.")
+    c = pd.DataFrame([x.__dict__ for x in extract_candidates(text, META, "pharmacokinetics")])
+    clean = c[c.context_flag == ""]
+    cmax = set(clean[clean.parameter_guess == "cmax_total"].value)
+    auc = set(clean[clean.parameter_guess == "auc_total"].value)
+    assert cmax == {1.2, 2260.0} and auc == {6.0, 18000.0}
+    assert c[(c.value == 1.2)].qualifier.iloc[0] == "± 0.53"
+    hl = c[c.parameter_guess == "half_life"]
+    # "40" has no unit attached, so only 193 is a candidate, and it is flagged as a range end
+    assert set(hl.value) == {193.0} and hl.context_flag.str.contains("range").all()
+
+
+def test_rate_limit_is_a_note_not_a_crash():
+    client = OpenFDALabels(transport=httpx.MockTransport(
+        lambda req: httpx.Response(429, json={"error": {"code": "OVER_RATE_LIMIT"}})), cache=False)
+    df, notes = label_candidates("drugzy", client)
+    assert df.empty and "not evidence of absence" in notes[0]

@@ -68,7 +68,8 @@ calculations, assumptions, tests, and how to run it alone. Paths are relative to
   `concentration_comparison.py` (effective cells, ratios, limiting ratio), `pk_models.py`
   (one-compartment functions, profile time-above, AUC), `duration.py`, `compatibility.py`
   (`assess_exposure`, coverage report), `label_curation.py` (openFDA label candidates for
-  curators; never writes PK values).
+  curators; never writes PK values), `review_package.py` (draft rows + PubChem molecular
+  weights for review; never read by analyses).
 * **Assumptions/limits.** See statistical methods §6. Missing PK ⇒ insufficient.
 * **Tests.** `tests/unit/test_pharmacokinetics.py`. **Run.** `combotrans exposure assess -c … --demo`.
 

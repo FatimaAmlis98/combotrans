@@ -38,7 +38,11 @@ pharmacokinetics sections from openFDA and writes every number-with-unit in sent
 mention Cmax, AUC, half-life, Tmax or protein binding to
 `data/reference/pk_label_candidates/<drug>.csv`, with the full sentence, a dose hint, a
 steady-state hint, a flag for values inside parentheses (often CI or range bounds), and the
-label's set ID, effective date, manufacturer and DailyMed link. Candidates include
+label's set ID, effective date, manufacturer and DailyMed link. `combotrans pk review-package --drugs A,B,C` goes one step further: it drafts at most one
+row per drug × parameter (unflagged candidates only, steady state preferred) in the
+`pk_curated.csv` layout, adds PubChem molecular weights, and writes a `REVIEW.md` checklist.
+The drafts carry `curation_status = draft_unreviewed`; ComboTrans never reads them. Candidates
+include
 look-alikes (e.g. "steady state within 7 days" read as a half-life), so each must be read in
 context before being copied into `pk_curated.csv`.
 

@@ -338,6 +338,22 @@ def pk_label_candidates(drug: str = typer.Option(..., "--drug", help="Generic dr
     typer.echo(f"Wrote {path} (status: needs_review).")
 
 
+@pk_app.command("review-package")
+def pk_review_package(drugs: str = typer.Option(..., "--drugs", help="Comma-separated generic names."),
+                      out: Path = typer.Option(None, help="Output folder (default: "
+                                               "data/reference/pk_review).")) -> None:
+    """Draft PK rows (FDA labels) and molecular weights (PubChem) for curator review.
+
+    Writes pk_curated_DRAFT.csv, drugs_DRAFT.csv and REVIEW.md. ComboTrans never reads the
+    draft files; a curator checks each row and copies it to pk_curated.csv / drugs.csv.
+    """
+    from combotrans.pharmacokinetics.review_package import build_review_package
+    names = [d.strip() for d in drugs.split(",") if d.strip()]
+    res = build_review_package(names, out or data_dir() / "reference" / "pk_review")
+    typer.echo(f"{res['n_draft_rows']} draft rows for {res['n_drugs']} drug(s) in {res['outdir']}"
+               " (status: draft_unreviewed; see REVIEW.md).")
+
+
 @app.command("combinations")
 def combinations(demo: bool = DemoOpt) -> None:
     """List combinations (pair × cancer cell line × schedule) available for analysis."""
