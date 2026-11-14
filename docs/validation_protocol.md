@@ -141,3 +141,79 @@ reproducibility engine on every unit and report the distribution of statuses. If
 20 units exist, V7 is reported as insufficient.
 
 Scripts: `scripts/validate_drugcombdb.py`; outputs `validation/results/drugcombdb_*`.
+
+---
+
+# Addendum C (pre-specified 2026-11-14, before any effect value of these files was examined)
+
+Only the following were inspected before writing this addendum: the figshare file list and
+licence text, the glossary, the column headers, and structural columns (plate barcodes,
+combination and cell-line identifiers, tissues, drug IDs and concentrations). No synergy,
+viability or curve-fit value was read.
+
+**Data.** Sanger anchored combination screens, Jaaks P, Coker EA et al., *Nature*
+2022;603:166–173, figshare project 117084 (CC BY 4.0 with the provider's research-use
+terms; no resale or commercial services):
+* original screen, `Original screen_All tissues_fitted data.csv` (figshare 16843597,
+  MD5 `786589e5eb556670cc7d24356487f8fd`, SHA-256
+  `1188968ce7fdcfb66d03791cf266515b7c7a2794e1fc73c966dba40266ffa278`);
+* validation screen, `Validation screen_All tissues_fitted data.csv` (figshare 16843600,
+  MD5 `7cbc398261624ff3d9965669c1645a51`, SHA-256
+  `dcbd4c3108d212fa771c52ae977c8e1c01a421162a2232cdc4273faf257b2775`).
+
+Rows are per-plate curve fits (anchor × library × cell line × plate). Structure seen: original
+296,707 rows, 3,106 plates, 125 cell lines, 2,025 combinations; validation 23,505 rows,
+454 plates, 97 cell lines, 131 combinations. 4,760 combination × cell-line pairs occur in
+both; **no plate barcode is shared**. In the original screen, 2,880 rows have a two-drug
+anchor (`ANCHOR_ID` `1032|1372`).
+
+## V8 — Within-laboratory replication: Sanger original vs validation screen
+
+Purpose: a reproducibility baseline for H3. V5 (ALMANAC vs Sanger, κ 0.02) and V7
+(ALMANAC vs O'Neil, κ ≈ 0) compare different laboratories, assays and designs. V8 compares
+two screens from one laboratory with the same assay and design, so its agreement is an
+approximate upper bound for what cross-laboratory comparisons could reach.
+
+**Unit of analysis.** `COMBI_ID` (ordered anchor:library) × cell line (`SIDM`) × anchor
+concentration, present in both screens with the same highest library concentration.
+Excluded and counted: rows whose anchor or library ID contains more than one drug (`|`),
+rows with missing `SYNERGY_DELTA_EMAX`, units whose library concentration differs between
+screens. No exclusion on fit quality.
+
+**Effect per screen.** Mean over plates of `SYNERGY_DELTA_EMAX` × 100 (Bliss-expected minus
+observed viability at the highest library concentration; percentage points, positive =
+synergy) — the same quantity V5 used for Sanger.
+
+**Endpoints (descriptive; no acceptance threshold).**
+1. Spearman ρ between screens, with a 95 % CI from a **cluster bootstrap over combinations**
+   (`COMBI_ID`; units of one combination are not independent), 2000 resamples,
+   seed 20261114.
+2. Direction table at the ComboTrans threshold (synergy > +10 pp, antagonism < −10 pp, else
+   additive), percent agreement and Cohen's κ (same cluster-bootstrap CI).
+3. Replication rates: among units synergistic in the original, the proportion synergistic in
+   the validation screen, and the reverse (Wilson 95 % CI, plus cluster-bootstrap CI).
+4. Secondary: agreement of Sanger's own `Synergy` flag (a unit is flagged when > 50 % of its
+   plates are flagged): percent agreement and κ.
+5. Secondary: Spearman ρ for `SYNERGY_DELTA_XMID` (ΔIC50, log2 scale).
+6. Replicate-noise reference: within the original screen, units with ≥ 2 plates, split by
+   sorted barcode (first vs second plate); Spearman ρ and κ as in 1–2.
+7. Comparison with V5 and V7: the V8 κ and ρ (with CIs) are reported beside the V5/V7
+   point estimates.
+
+**Interpretation rule, fixed in advance.** If the lower 95 % bound of the V8 κ exceeds the
+V5 and V7 κ point estimates, the low cross-laboratory agreement is reported as mainly due to
+between-laboratory differences (assay, design, cell stocks, conditions) rather than to noise
+inherent in single-screen synergy calls. Otherwise, synergy calls are reported as noisy even
+within one laboratory.
+
+**Pre-stated caveats.**
+* Selection: the validation screen re-tested combinations chosen from the original screen,
+  probably for promising effects. Regression to the mean is therefore expected; the
+  replication rate of original synergy calls is biased downward and ρ may be reduced by
+  range restriction. This is reported, not corrected.
+* The glossary's descriptions of `SYNERGY_EXP_AUC` and `SYNERGY_OBS_AUC` appear swapped;
+  AUC-based metrics are not used.
+* The unit is the anchor concentration, not the combination; results for combinations
+  aggregate several correlated units (hence the cluster bootstrap).
+
+Script: `scripts/validate_within_lab.py`; outputs `validation/results/within_lab_*`.
