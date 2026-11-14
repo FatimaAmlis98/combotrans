@@ -34,6 +34,30 @@ datasets:
     publication: "Jaaks P et al. Nature 2022;603:166-173. doi:10.1038/s41586-022-04437-2"
     license: "See GDSC combinations portal terms."
     adapter: combotrans.ingestion.sanger_anchor
+  sanger_jaaks_original:
+    name: Sanger anchored screens, original screen, per-plate fits (all tissues)
+    provider: Wellcome Sanger Institute
+    official_url: https://figshare.com/projects/Effective_drug_combinations_in_breast_colon_and_pancreatic_cancer_cells/117084
+    download_url: https://ndownloader.figshare.com/files/34006655
+    filename: original_fitted.csv
+    version: "figshare 16843597 v1 (2022-02-18)"
+    access: automatic
+    expected_sha256: 1188968ce7fdcfb66d03791cf266515b7c7a2794e1fc73c966dba40266ffa278
+    publication: "Jaaks P, Coker EA et al. Nature 2022;603:166-173. doi:10.1038/s41586-022-04437-2"
+    license: "CC BY 4.0 with provider terms: internal research and educational use; no resale or commercial services."
+    adapter: scripts/validate_within_lab.py
+  sanger_jaaks_validation:
+    name: Sanger anchored screens, validation screen, per-plate fits (all tissues)
+    provider: Wellcome Sanger Institute
+    official_url: https://figshare.com/projects/Effective_drug_combinations_in_breast_colon_and_pancreatic_cancer_cells/117084
+    download_url: https://ndownloader.figshare.com/files/34007258
+    filename: validation_fitted.csv
+    version: "figshare 16843600 v1 (2022-02-18)"
+    access: automatic
+    expected_sha256: dcbd4c3108d212fa771c52ae977c8e1c01a421162a2232cdc4273faf257b2775
+    publication: "Jaaks P, Coker EA et al. Nature 2022;603:166-173. doi:10.1038/s41586-022-04437-2"
+    license: "CC BY 4.0 with provider terms: internal research and educational use; no resale or commercial services."
+    adapter: scripts/validate_within_lab.py
   drugcomb:
     name: DrugComb
     provider: FIMM, University of Helsinki

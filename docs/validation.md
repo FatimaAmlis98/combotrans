@@ -157,6 +157,49 @@ same metric in both sources — show that single-screen synergy calls are a weak
 prioritisation, supporting hypothesis H3's premise. The caveats of V5 (different designs,
 concentrations, readouts and durations) apply here too.
 
+## 2d. Within-laboratory replication (V8; pre-specified in Addendum C)
+
+Sanger original vs validation anchored screens (Jaaks et al. 2022, figshare project 117084).
+Unit: combination (anchor:library) × cell line × anchor concentration in both screens with the
+same library concentration; effect = mean ΔEmax (pp) over plates. 9,154 units, 129
+combinations, 96 cell lines (5,685 rows with two-drug anchors and 112 units with differing
+library concentrations excluded). CIs are cluster bootstraps over combinations (2000
+resamples, seed 20261114).
+
+| Comparison | Spearman ρ (95 % CI) | Cohen's κ, ±10 pp (95 % CI) | Synergy replicated |
+|---|---|---|---|
+| **V8** original vs validation screen (same laboratory) | **0.66** (0.62–0.70) | **0.45** (0.41–0.48) | 60 % of original calls (55–64 %); 75 % of validation calls (72–78 %) |
+| Replicate plates within the original screen (31,019 units with ≥ 2 plates) | 0.66 (0.65–0.67) | 0.44 (0.43–0.46) | 53 % (51–56 %) |
+| V5 ALMANAC vs Sanger (different laboratories) | 0.21 | 0.02 | 2 / 82 |
+| V7 ALMANAC vs O'Neil (different laboratories) | 0.12 | −0.006 | 1 / 12 |
+
+Direction table (rows original, columns validation; antagonism/additive/synergy): antagonism
+179/264/7, additive 257/4,374/675, synergy 29/1,344/2,025. Secondary endpoints: Sanger's own
+`Synergy` flag, κ = 0.49 (86 % agreement); ΔIC50, ρ = 0.68.
+
+**Pre-specified rule.** The lower 95 % bound of the V8 κ (0.41) exceeds the V5 and V7 κ, so
+the low cross-laboratory agreement is reported as mainly due to **between-laboratory
+differences** (assay, design, cell stocks, conditions) rather than to noise inherent in
+single-screen synergy calls.
+
+**Interpretation.**
+* Re-screening within one laboratory agrees as well as replicate plates of the same screen
+  (κ 0.45 vs 0.44): the second screen adds almost no discordance beyond plate-to-plate noise.
+* Even so, single-measurement synergy calls are only moderately reliable: about half of the
+  plate-level synergy calls (53 %) recur on a replicate plate. Replicates matter.
+* Cross-laboratory agreement (κ ≈ 0) is far below this within-laboratory level, which is what
+  ComboTrans' independence rules and reproducibility dimension are designed to expose.
+* Caveats stated in advance: the validation combinations were selected from the original
+  screen, so replication of original calls is biased downward (regression to the mean) and
+  ρ may be reduced by range restriction; the two screens share laboratory, assay and design,
+  so V8 is an approximate upper bound, not a cross-laboratory estimate.
+
+Script: `scripts/validate_within_lab.py` (inputs: `combotrans datasets download
+sanger_jaaks_original` and `sanger_jaaks_validation`, SHA-256 verified). Output committed:
+`validation/results/within_lab_validation.json`. The per-unit table `within_lab_units.csv` is
+written locally but not committed, because it reproduces a substantial part of the provider's
+data; it is regenerated exactly from the checksummed inputs.
+
 ## 3. Workflow validation on synthetic scenarios
 
 Six deterministic synthetic scenarios (`data/demo`, labelled synthetic) exercise every

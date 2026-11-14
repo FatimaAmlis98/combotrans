@@ -32,3 +32,7 @@ data/reports/*
 # Notebooks
 .ipynb_checkpoints/
 !data/reference/*.template.csv
+
+# V8 per-unit table: derived from Sanger figshare data (provider terms); regenerate with
+# scripts/validate_within_lab.py from the checksummed inputs
+validation/results/within_lab_units.csv

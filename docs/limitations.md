@@ -12,8 +12,12 @@
   *insufficient* — this reflects the evidence base, not a software default. A search for
   public normal-cell combination matrices found none accessible (see data sources).
 
-* The cross-screen comparison (V5) relies on curve-level Sanger summaries; Sanger raw
-  well-level data (figshare) have not been imported.
+* The cross-screen comparison (V5) relies on curve-level Sanger summaries. The Sanger
+  per-plate fits (figshare) are used for the within-laboratory baseline (V8) but not yet
+  re-analysed with ComboTrans' own curve fitting, and raw well intensities are not imported.
+* Synergy calls from a single plate are only moderately reliable even within one laboratory
+  (V8: about half recur on a replicate plate); conclusions from one replicate should be
+  treated as provisional.
 
 * DrugCombDB `Response` is treated as percent of control after a per-source vehicle check;
   sources processed differently by DrugCombDB could still differ in normalisation.

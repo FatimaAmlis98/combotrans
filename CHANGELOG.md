@@ -12,6 +12,11 @@
 * PostgreSQL is now tested (CI job with a PostgreSQL 16 service); driver in the optional
   `postgres` extra. `COMBOTRANS_AUTO_MIGRATE=0` leaves schema changes to `combotrans db upgrade`.
 * PK label curation: DailyMed fallback; special-population and non-standard-dose flags.
+* Validation V8 (pre-specified, Addendum C): within-laboratory replication of the Sanger
+  anchored screens (original vs validation screen, 9,154 units): ρ 0.66, κ 0.45, the same as
+  replicate plates (κ 0.44) and far above cross-laboratory agreement (V5/V7, κ ≈ 0).
+* Registry: Sanger figshare per-plate files (`sanger_jaaks_original`, `sanger_jaaks_validation`)
+  with SHA-256; optional `filename` for downloads whose URL ends in an opaque id.
 
 ## 0.1.0 — 2026-11-03 (first release)
 * Core models, harmonisation, provenance, manifests, SQLite/PostgreSQL storage.
