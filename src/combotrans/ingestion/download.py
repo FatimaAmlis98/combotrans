@@ -34,7 +34,8 @@ def download_dataset(key: str, force: bool = False, timeout: float = 600.0) -> P
     url = info["download_url"]
     dest_dir = data_dir() / "raw" / key
     dest_dir.mkdir(parents=True, exist_ok=True)
-    dest = dest_dir / url.rsplit("/", 1)[-1]
+    # registry `filename` names files whose URL ends in an opaque id (e.g. figshare downloads)
+    dest = dest_dir / info.get("filename", url.rsplit("/", 1)[-1])
     if not dest.exists() or force:
         tmp = dest.with_suffix(dest.suffix + ".part")
         try:

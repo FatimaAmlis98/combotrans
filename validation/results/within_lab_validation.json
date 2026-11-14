@@ -1,0 +1,190 @@
+{
+  "protocol": "docs/validation_protocol.md#addendum-c",
+  "software_version": "0.1.0",
+  "python": "3.12.3",
+  "run_at": "2026-11-14T16:17:50.779525+00:00",
+  "inputs": {
+    "original_fitted.csv": "1188968ce7fdcfb66d03791cf266515b7c7a2794e1fc73c966dba40266ffa278",
+    "validation_fitted.csv": "dcbd4c3108d212fa771c52ae977c8e1c01a421162a2232cdc4273faf257b2775"
+  },
+  "seed": 20261114,
+  "bootstrap_resamples": 2000,
+  "threshold_pp": 10.0,
+  "rows": {
+    "original": {
+      "rows": 296707,
+      "excluded_multi_drug": 5527,
+      "excluded_missing_delta_emax": 0,
+      "rows_used": 291180
+    },
+    "validation": {
+      "rows": 23505,
+      "excluded_multi_drug": 158,
+      "excluded_missing_delta_emax": 0,
+      "rows_used": 23347
+    }
+  },
+  "units": {
+    "original": 211504,
+    "validation": 9649,
+    "matched": 9266,
+    "excluded_library_conc_differs": 112,
+    "analysed": 9154
+  },
+  "primary_delta_emax": {
+    "n_units": 9154,
+    "n_combinations": 129,
+    "n_cell_lines": 96,
+    "spearman": 0.6587372668921568,
+    "direction_table": {
+      "antagonism": {
+        "antagonism": 179,
+        "additive": 264,
+        "synergy": 7
+      },
+      "additive": {
+        "antagonism": 257,
+        "additive": 4374,
+        "synergy": 675
+      },
+      "synergy": {
+        "antagonism": 29,
+        "additive": 1344,
+        "synergy": 2025
+      }
+    },
+    "percent_agreement": 0.7185929648241206,
+    "cohen_kappa": 0.4470800083699927,
+    "replication_first_in_second": {
+      "k": 2025,
+      "n": 3398,
+      "rate": 0.5959387875220719,
+      "wilson95": [
+        0.5793402917496349,
+        0.6123206095242335
+      ],
+      "ci95_cluster": [
+        0.55239339478319,
+        0.6352366608269466
+      ]
+    },
+    "replication_second_in_first": {
+      "k": 2025,
+      "n": 2707,
+      "rate": 0.7480605836719616,
+      "wilson95": [
+        0.7313630099898774,
+        0.7640551176914907
+      ],
+      "ci95_cluster": [
+        0.7159390841019175,
+        0.7781731028887888
+      ]
+    },
+    "spearman_ci95_cluster": [
+      0.618223064365715,
+      0.6958606595419078
+    ],
+    "kappa_ci95_cluster": [
+      0.41302235990981073,
+      0.4790565710230296
+    ]
+  },
+  "secondary_sanger_flag": {
+    "percent_agreement": 0.8611535940572428,
+    "cohen_kappa": 0.4889790441919595,
+    "flagged_original": 1781,
+    "flagged_validation": 1156,
+    "flagged_both": 833
+  },
+  "secondary_delta_ic50": {
+    "n_units": 9154,
+    "spearman": 0.6801591663654535
+  },
+  "replicate_noise_original_split_plates": {
+    "n_units": 31019,
+    "n_combinations": 1975,
+    "n_cell_lines": 46,
+    "spearman": 0.6626738153999512,
+    "direction_table": {
+      "antagonism": {
+        "antagonism": 1663,
+        "additive": 1594,
+        "synergy": 25
+      },
+      "additive": {
+        "antagonism": 1551,
+        "additive": 21581,
+        "synergy": 1373
+      },
+      "synergy": {
+        "antagonism": 26,
+        "additive": 1486,
+        "synergy": 1720
+      }
+    },
+    "percent_agreement": 0.8047970598665334,
+    "cohen_kappa": 0.44291762259769035,
+    "replication_first_in_second": {
+      "k": 1720,
+      "n": 3232,
+      "rate": 0.5321782178217822,
+      "wilson95": [
+        0.5149480997513323,
+        0.5493319345590972
+      ],
+      "ci95_cluster": [
+        0.5072091673874858,
+        0.5553840304110804
+      ]
+    },
+    "replication_second_in_first": {
+      "k": 1720,
+      "n": 3118,
+      "rate": 0.5516356638871072,
+      "wilson95": [
+        0.534126471803397,
+        0.5690177795114625
+      ],
+      "ci95_cluster": [
+        0.5254954734031791,
+        0.5747333468538248
+      ]
+    },
+    "spearman_ci95_cluster": [
+      0.6507735343961636,
+      0.6749141837065984
+    ],
+    "kappa_ci95_cluster": [
+      0.4269947113052955,
+      0.4588975180821803
+    ]
+  },
+  "comparison": {
+    "V5_almanac_vs_sanger": {
+      "spearman": 0.21297536550440385,
+      "cohen_kappa": 0.02222475063526376
+    },
+    "V7_almanac_vs_oneil": {
+      "spearman": 0.12363918637105817,
+      "cohen_kappa": -0.0062923523717327585
+    },
+    "V8_within_lab": {
+      "spearman": 0.6587372668921568,
+      "spearman_ci95": [
+        0.618223064365715,
+        0.6958606595419078
+      ],
+      "cohen_kappa": 0.4470800083699927,
+      "kappa_ci95": [
+        0.41302235990981073,
+        0.4790565710230296
+      ]
+    }
+  },
+  "interpretation_rule_outcome": "lower 95% bound of V8 kappa exceeds the V5 and V7 kappa point estimates: low cross-laboratory agreement reported as mainly due to between-laboratory differences",
+  "caveats": [
+    "validation combinations were selected from the original screen (regression to the mean; replication of original synergy biased down)",
+    "AUC metrics unused: glossary descriptions of EXP/OBS AUC appear swapped"
+  ]
+}

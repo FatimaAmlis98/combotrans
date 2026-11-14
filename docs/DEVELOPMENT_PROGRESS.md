@@ -16,7 +16,7 @@ reference or real data, not just unit-tested.
 | 8 Biological context | ✅ | ✅ (mocked) | ⚠️ | ✅ | Live API tests optional (`COMBOTRANS_LIVE_TESTS=1`) |
 | 9 Evidence integration & gaps | ✅ | ✅ | ❌ vs clinical outcomes | ✅ | Rules versioned (1.0.0) |
 | 10 Dashboard & API | ✅ | ✅ (AppTest, TestClient) | — | ✅ | Screenshots checked manually |
-| 11 Independent validation | ⚠️ | ✅ | V1/V2 met; V5–V7 done | ✅ | H3 examined descriptively (κ = 0.02 ALMANAC vs Sanger; κ ≈ 0 ALMANAC vs O'Neil, dose level); H1, H2, H4 need PK / normal-model data |
+| 11 Independent validation | ⚠️ | ✅ | V1/V2 met; V5–V8 done | ✅ | H3 examined descriptively: cross-laboratory κ ≈ 0 (V5 ALMANAC vs Sanger 0.02; V7 ALMANAC vs O'Neil −0.006) against a within-laboratory κ of 0.45 (V8, Sanger original vs validation screen); H1, H2, H4 need PK / normal-model data |
 | 12 Release | ✅ | ✅ | — | ✅ | Docker image built and API smoke-tested in GitHub Actions (no Docker daemon in the dev container); clean non-editable install verified |
 
 ## Acceptance checklist
