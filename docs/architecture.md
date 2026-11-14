@@ -54,6 +54,21 @@ assessment takes seconds (bootstrap size is a parameter), so no job queue was ad
 batch processing uses `combotrans translational assess --all`.
 
 ## Database
-Tables: `datasets`, `measurements`, `analyses` (JSON results), `reports`, `schema_info`.
-Schema created idempotently by `init_db()` (no Alembic migrations yet; schema version 1.0
-is recorded for future migrations).
+Tables: `datasets`, `measurements`, `analyses` (JSON results), `reports`, `schema_info`
+(plus Alembic's `alembic_version`). SQLite by default; PostgreSQL via
+`COMBOTRANS_DATABASE_URL=postgresql+psycopg://…` with `pip install "combotrans[postgres]"`.
+
+The schema is managed by Alembic migrations in `database/migrations/versions/`
+(current schema 1.1, revision 0002):
+
+| Revision | Schema | Change |
+|---|---|---|
+| 0001 | 1.0 | Baseline: the tables exactly as `create_all` built them before migrations |
+| 0002 | 1.1 | Names, labels and free text become unbounded `TEXT` (PostgreSQL rejected DrugCombDB drug names over 128 characters) |
+
+`init_db()` checks the schema once per URL per process: an empty database is migrated to
+the latest revision; a pre-migration 1.0 database is stamped at 0001 and then migrated; a
+database migrated by a newer ComboTrans is refused rather than downgraded. Set
+`COMBOTRANS_AUTO_MIGRATE=0` on shared servers so only `combotrans db upgrade` changes the
+schema. `load_measurements` returns rows in insertion order (`ORDER BY id`) with boolean
+flags as `bool` and timestamps in UTC on both backends.
