@@ -30,11 +30,13 @@ trans_app = typer.Typer(help="Translational evidence assessment.", no_args_is_he
 report_app = typer.Typer(help="Research reports.", no_args_is_help=True)
 demo_app = typer.Typer(help="Synthetic demonstration data.", no_args_is_help=True)
 pk_app = typer.Typer(help="Pharmacokinetic evidence curation aids.", no_args_is_help=True)
+db_app = typer.Typer(help="Database schema migrations (SQLite or PostgreSQL).",
+                     no_args_is_help=True)
 for name, sub in (("datasets", datasets_app), ("data", data_app), ("quality", quality_app),
                   ("efficacy", efficacy_app), ("exposure", exposure_app),
                   ("selectivity", selectivity_app), ("reproducibility", repro_app),
                   ("translational", trans_app), ("report", report_app), ("demo", demo_app),
-                  ("pk", pk_app)):
+                  ("pk", pk_app), ("db", db_app)):
     app.add_typer(sub, name=name)
 
 DemoOpt = typer.Option(False, "--demo", help="Use the synthetic demonstration dataset.")
@@ -352,6 +354,46 @@ def pk_review_package(drugs: str = typer.Option(..., "--drugs", help="Comma-sepa
     res = build_review_package(names, out or data_dir() / "reference" / "pk_review")
     typer.echo(f"{res['n_draft_rows']} draft rows for {res['n_drugs']} drug(s) in {res['outdir']}"
                " (status: draft_unreviewed; see REVIEW.md).")
+
+
+# ------------------------------------------------------------------ database
+def _db_label(url: str) -> str:
+    from sqlalchemy.engine import make_url
+    return make_url(url).render_as_string(hide_password=True)
+
+
+@db_app.command("current")
+def db_current() -> None:
+    """Show the database's schema revision and the latest one this version provides."""
+    from combotrans.config import database_url
+    from combotrans.database.connection import get_engine
+    from combotrans.database.migrate import current_revision, head_revision
+    url = database_url()
+    cur = current_revision(get_engine(url))
+    head = head_revision()
+    state = "up to date" if cur == head else "needs `combotrans db upgrade`"
+    typer.echo(f"{_db_label(url)}: revision {cur or 'none'} (latest {head}) - {state}")
+
+
+@db_app.command("upgrade")
+def db_upgrade(revision: str = typer.Argument("head", help="Target revision.")) -> None:
+    """Create or migrate the schema (stamps pre-migration 1.0 databases first)."""
+    from combotrans.config import database_url
+    from combotrans.database.connection import get_engine
+    from combotrans.database.migrate import current_revision, upgrade
+    url = database_url()
+    engine = get_engine(url)
+    before = current_revision(engine)
+    upgrade(engine, revision)
+    typer.echo(f"{_db_label(url)}: {before or 'none'} -> {current_revision(engine)}")
+
+
+@db_app.command("history")
+def db_history() -> None:
+    """List the schema revisions, oldest first."""
+    from combotrans.database.migrate import history
+    for rev, doc in history():
+        typer.echo(f"{rev}  {doc}")
 
 
 @app.command("combinations")

@@ -6,7 +6,7 @@ reference or real data, not just unit-tested.
 | Phase / module | Implemented | Tested | Validated | Documented | Notes |
 |---|---|---|---|---|---|
 | 0 Repository & environment | ✅ | ✅ | — | ✅ | Built in `combo-trans/` of the existing repo: creating a new repository was not permitted in this session |
-| 1 Core models, harmonisation, provenance, database | ✅ | ✅ | ✅ (via ALMANAC V1/V2) | ✅ | SQLite tested; PostgreSQL supported via URL, not tested |
+| 1 Core models, harmonisation, provenance, database | ✅ | ✅ | ✅ (via ALMANAC V1/V2) | ✅ | SQLite and PostgreSQL 16 tested (CI service container); Alembic migrations (schema 1.1) |
 | 2 Public dataset integration | ⚠️ | ✅ | ✅ NCI-ALMANAC; Sanger anchored summaries; DrugCombDB (dose level) | ✅ | DrugComb: manual-import adapter with unverified default mapping (hosts unreachable) |
 | 3 QC engine | ✅ | ✅ | ⚠️ | ✅ | Thresholds are heuristics |
 | 4 Efficacy engine | ✅ | ✅ | ✅ analytic references; Bliss vs NCI; cross-checked vs `synergy` package | ✅ | SynergyFinder (R) itself not run; Loewe 1e-6 criterion missed due to reference-solver tolerance (documented) |

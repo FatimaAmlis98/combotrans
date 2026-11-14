@@ -2,15 +2,24 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Any
 
 import pandas as pd
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, text
 
 from combotrans import __version__
 from combotrans.core.models import MEASUREMENT_COLUMNS, DatasetManifestEntry
 from combotrans.database.connection import init_db, session
 from combotrans.database.schema import AnalysisRow, DatasetRow, MeasurementRow, ReportRow
+
+BOOL_COLUMNS = ("is_synthetic", "is_duplicate")
+
+
+def _iso(dt: datetime) -> str:
+    """ISO timestamp in UTC. SQLite returns naive datetimes for timezone-aware columns; the
+    values were written in UTC (``schema._now``), so the zone is restored rather than lost."""
+    return (dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt.astimezone(UTC)).isoformat()
 
 
 def save_dataset(manifest: DatasetManifestEntry, data: pd.DataFrame, replace: bool = True,
@@ -40,12 +49,15 @@ def list_datasets(url: str | None = None) -> list[dict]:
     with session(url) as s:
         return [dict(dataset_id=r.dataset_id, name=r.name, provider=r.provider,
                      is_synthetic=r.is_synthetic, manifest=r.manifest,
-                     created_at=r.created_at.isoformat())
+                     created_at=_iso(r.created_at))
                 for r in s.scalars(select(DatasetRow).order_by(DatasetRow.dataset_id))]
 
 
 def load_measurements(dataset_ids: list[str] | None = None, url: str | None = None
                       ) -> pd.DataFrame:
+    """Measurements in insertion order. ``ORDER BY id`` matters: PostgreSQL does not return
+    rows in insertion order, and analyses must not depend on backend row order. Boolean flags
+    are returned as bool (SQLite stores them as 0/1)."""
     q = "SELECT * FROM measurements"
     params: dict[str, Any] = {}
     engine = init_db(url)
@@ -53,10 +65,13 @@ def load_measurements(dataset_ids: list[str] | None = None, url: str | None = No
         names = ",".join(f":d{i}" for i in range(len(dataset_ids)))
         q += f" WHERE dataset_id IN ({names})"
         params = {f"d{i}": d for i, d in enumerate(dataset_ids)}
-    from sqlalchemy import text
+    q += " ORDER BY id"
     with engine.connect() as c:
         df = pd.read_sql(text(q), c, params=params)
-    return df.drop(columns=["id"], errors="ignore")
+    for col in BOOL_COLUMNS:
+        if col in df:
+            df[col] = df[col].astype(bool)
+    return df.drop(columns=["id"], errors="ignore").reset_index(drop=True)
 
 
 def save_analysis(analysis_type: str, combination_id: str, drug_a: str, drug_b: str,
@@ -78,7 +93,7 @@ def recent_analyses(limit: int = 10, url: str | None = None) -> list[dict]:
         return [dict(id=r.id, analysis_type=r.analysis_type, combination_id=r.combination_id,
                      drug_a=r.drug_a, drug_b=r.drug_b, cell_line=r.cell_line,
                      summary=r.summary, is_synthetic=r.is_synthetic,
-                     created_at=r.created_at.isoformat()) for r in rows]
+                     created_at=_iso(r.created_at)) for r in rows]
 
 
 def save_report(report_id: str, combination_id: str, paths: dict, is_synthetic: bool,
@@ -95,4 +110,4 @@ def get_report(report_id: str, url: str | None = None) -> dict | None:
         if r is None:
             return None
         return dict(report_id=r.report_id, combination_id=r.combination_id, paths=r.paths,
-                    is_synthetic=r.is_synthetic, created_at=r.created_at.isoformat())
+                    is_synthetic=r.is_synthetic, created_at=_iso(r.created_at))

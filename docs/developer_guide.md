@@ -31,6 +31,18 @@ Live web-service tests are marked `live` and run only with `COMBOTRANS_LIVE_TEST
 `mypy` runs on `src/combotrans` with Optional-narrowing codes disabled (pandas/numpy
 dynamic types); it checks undefined names, attributes, signatures and imports.
 
+## Database schema changes
+1. Change the models in `database/schema.py` and bump `SCHEMA_VERSION`.
+2. Add a revision in `database/migrations/versions/` (next number, `down_revision` = the
+   previous one) that makes the same change and updates `schema_info`. Use
+   `op.batch_alter_table` so it also works on SQLite. Never edit a released revision.
+3. `pytest tests/integration/test_database.py` checks that a migrated database matches the
+   models, that pre-migration databases are upgraded with their data, and that downgrade and
+   upgrade round-trip. Run it against PostgreSQL too:
+   `COMBOTRANS_TEST_POSTGRES_URL=postgresql+psycopg://user:pw@localhost/combotrans_test`
+   (a disposable database: the tests drop every table in it). CI does this with a
+   PostgreSQL 16 service container.
+
 ## Adding a source adapter
 1. Add an entry to `configs/datasets.yaml` (access, URL, licence, publication).
 2. Implement `ingestion/<source>.py` returning the canonical schema (reuse

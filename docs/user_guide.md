@@ -57,6 +57,7 @@ Add reference information in `data/reference/`: `drugs.csv` (identifiers, MW),
 | `combotrans translational assess -c ID \| --all` | full assessment with gaps |
 | `combotrans report generate -c ID [--formats pdf,csv,json]` | reports |
 | `combotrans demo generate` | regenerate synthetic dataset |
+| `combotrans db current` / `upgrade` / `history` | database schema revision, migration (SQLite or PostgreSQL), revision list |
 | `combotrans pk review-package --drugs A,B,C` | draft PK rows (FDA labels) and PubChem molecular weights in `data/reference/pk_review/` for curator review; never read by analyses |
 | `combotrans pk label-candidates --drug NAME` | candidate PK values from FDA labels for curator review (never written to pk_curated.csv) |
 
