@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra api --extra dashboard --extra dev
+      - name: Lint (ruff)
+        run: uv run ruff check .
+      - name: Type check (mypy)
+        run: uv run mypy
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra api --extra dashboard --extra dev
+      - name: Unit, integration, scientific-validation and regression tests
+        run: uv run pytest -q --cov=combotrans --cov-report=term
+
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          # throwaway credentials for a service container that exists only for this job
+          POSTGRES_USER: combotrans
+          POSTGRES_PASSWORD: combotrans
+          POSTGRES_DB: combotrans_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U combotrans"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      COMBOTRANS_TEST_POSTGRES_URL: postgresql+psycopg://combotrans:combotrans@localhost:5432/combotrans_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked --extra dev --extra postgres
+      # the SQLite cases run in the `tests` job; fail here if the PostgreSQL cases were skipped
+      - name: Migrations and repositories on PostgreSQL
+        run: uv run pytest -q tests/integration/test_database.py -k postgresql -rs | tee pg.log && ! grep -q "skipped" pg.log
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t combotrans:ci .
+      - name: Smoke-test API in container
+        run: |
+          docker run -d --name ct -p 8000:8000 combotrans:ci
+          for i in $(seq 1 30); do curl -sf localhost:8000/api/v1/health && break; sleep 2; done
+          curl -sf -X POST localhost:8000/api/v1/analysis/translational \
+            -H 'content-type: application/json' \
+            -d '{"combination":"DEMO-11+DEMO-12","source":"demo","n_resamples":0}' | grep -q promising_but_incomplete_evidence
+          docker logs ct

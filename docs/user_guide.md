@@ -3,11 +3,13 @@
 ## Installation
 
 ```bash
-cd combo-trans
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -e ".[api,dashboard]"        # add ",dev" for tests
-combotrans init
+git clone https://github.com/FatimaAmlis98/combotrans.git
+cd combotrans
+uv sync --extra api --extra dashboard     # add "--extra dev" for tests
+uv run combotrans init
 ```
+
+Without uv: `python3.12 -m venv .venv && source .venv/bin/activate && pip install -e ".[api,dashboard]"`.
 
 Docker:
 
@@ -88,6 +90,6 @@ Assessment (main result with reasons and gaps), Research Reports (downloads).
 | DrugComb download fails | use the manual import workflow (see data sources) |
 
 ## Non-editable installs
-Configuration YAML files live in `combo-trans/configs/`. With a non-editable install, set
+Configuration YAML files live in `configs/`. With a non-editable install, set
 `COMBOTRANS_HOME` to the project directory (the Docker image sets `COMBOTRANS_HOME=/app`)
 and optionally `COMBOTRANS_DATA_DIR` for data.

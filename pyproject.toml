@@ -9,7 +9,7 @@ description = "An evidence-based bioinformatics framework for assessing the tran
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12"
-authors = [{ name = "ComboTrans contributors" }]
+authors = [{ name = "FatimaAmlis98" }]
 keywords = ["bioinformatics", "drug combinations", "synergy", "pharmacokinetics", "translational oncology"]
 classifiers = [
   "Programming Language :: Python :: 3.12",
@@ -49,6 +49,11 @@ docs = ["mkdocs>=1.6", "mkdocs-material>=9.5"]
 postgres = ["psycopg[binary]>=3.1,<4"]
 notebooks = ["nbformat>=5.9", "nbclient>=0.10", "ipykernel>=6.29"]
 all = ["combotrans[api,dashboard,dev,docs]"]
+
+[project.urls]
+Repository = "https://github.com/FatimaAmlis98/combotrans"
+Documentation = "https://github.com/FatimaAmlis98/combotrans/tree/main/docs"
+Issues = "https://github.com/FatimaAmlis98/combotrans/issues"
 
 [project.scripts]
 combotrans = "combotrans.cli:app"

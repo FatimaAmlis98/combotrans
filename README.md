@@ -1,5 +1,10 @@
 # ComboTrans
 
+[![CI](https://github.com/FatimaAmlis98/combotrans/actions/workflows/ci.yml/badge.svg)](https://github.com/FatimaAmlis98/combotrans/actions/workflows/ci.yml)
+[![Docs](https://github.com/FatimaAmlis98/combotrans/actions/workflows/docs.yml/badge.svg)](https://github.com/FatimaAmlis98/combotrans/actions/workflows/docs.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
+
 **An evidence-based bioinformatics framework for assessing the translational potential of
 preclinical cancer drug combinations through efficacy, pharmacokinetic exposure
 compatibility, cancer selectivity, reproducibility, and uncertainty-aware evidence
@@ -36,15 +41,18 @@ resolve it. There is no universal score; missing evidence is never treated as fa
 ## Quick start
 
 ```bash
-cd combo-trans
-python3.12 -m venv .venv && source .venv/bin/activate
-pip install -e ".[api,dashboard,dev]"
-combotrans init
-combotrans translational assess --all --demo --n-resamples 50
-streamlit run app/Home.py                         # dashboard
-uvicorn combotrans.api.main:app --port 8000       # API, docs at /docs
-pytest -q                                         # test suite
+git clone https://github.com/FatimaAmlis98/combotrans.git
+cd combotrans
+uv sync --extra api --extra dashboard --extra dev  # pinned environment from uv.lock (Python 3.12)
+uv run combotrans init
+uv run combotrans translational assess --all --demo --n-resamples 50
+uv run streamlit run app/Home.py                   # dashboard
+uv run uvicorn combotrans.api.main:app --port 8000 # API, docs at /docs
+uv run pytest -q                                   # test suite
 ```
+
+Without [uv](https://docs.astral.sh/uv/): `python3.12 -m venv .venv && source .venv/bin/activate && pip install -e ".[api,dashboard,dev]"`
+(unpinned versions).
 
 Docker: `docker compose up --build` (API :8000, dashboard :8501).
 
@@ -79,4 +87,9 @@ second study). See [docs/validation.md](docs/validation.md).
 ## Licence and citation
 
 MIT licence (see `LICENSE`). Data sources keep their own terms. Citation metadata:
-`CITATION.cff`.
+`CITATION.cff` (GitHub shows a "Cite this repository" button); tagged releases are archived
+on Zenodo with a DOI.
+
+ComboTrans was first developed in the `combo-trans/` folder of a multi-project repository
+(DrugResponse-Omics-bioinformatics-pipeline) and moved to its own repository on 2026-11-15
+with its full commit history.

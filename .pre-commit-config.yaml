@@ -1,15 +1,23 @@
+# Install once with:  uv run pre-commit install
+# Data, results and generated reports are never rewritten by hooks.
+exclude: '^(data|results|reports|validation|manuscript)/|\.(csv|tsv|json|ipynb|bib)(\.gz)?$'
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.9
-    hooks:
-      - id: ruff
-        args: [--fix]
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v5.0.0
     hooks:
       - id: end-of-file-fixer
       - id: trailing-whitespace
       - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
       - id: check-added-large-files
-        args: [--maxkb=2000]
+        args: [--maxkb=5000]
       - id: detect-private-key
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff (lint)
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+        require_serial: true

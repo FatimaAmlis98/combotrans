@@ -7,7 +7,7 @@ import nbformat as nbf
 from nbclient import NotebookClient
 
 HEAD = ("> **SYNTHETIC DEMONSTRATION DATA — NOT EXPERIMENTAL EVIDENCE** unless stated "
-        "otherwise. Run from the `combo-trans` directory.")
+        "otherwise. Run from the repository root.")
 
 NB = {
     "01_data_exploration": [

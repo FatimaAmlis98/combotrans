@@ -1,19 +1,23 @@
-PY ?= python
+# Commands run inside the uv-managed environment (uv.lock). Use `make RUN=` to run
+# them in an already-activated virtual environment instead.
+RUN ?= uv run
+PY ?= $(RUN) python
 .PHONY: install test lint docs demo api dashboard validate docker
 install:
-	$(PY) -m pip install -e ".[all]"
+	uv sync --all-extras
+	$(RUN) pre-commit install
 test:
 	$(PY) -m pytest -q
 lint:
-	ruff check src tests app scripts && mypy
+	$(RUN) ruff check . && $(RUN) mypy
 docs:
-	mkdocs build --strict
+	$(RUN) mkdocs build --strict
 demo:
-	combotrans demo generate && $(PY) scripts/run_analysis.py --demo --out results/demo_run
+	$(RUN) combotrans demo generate && $(PY) scripts/run_analysis.py --demo --out results/demo_run
 api:
-	uvicorn combotrans.api.main:app --reload --port 8000
+	$(RUN) uvicorn combotrans.api.main:app --reload --port 8000
 dashboard:
-	streamlit run app/Home.py
+	$(RUN) streamlit run app/Home.py
 validate:
 	$(PY) scripts/validate_almanac.py --file data/raw/nci_almanac/ComboDrugGrowth_Nov2017.csv --out validation/results
 docker:

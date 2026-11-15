@@ -1,8 +1,8 @@
 # Developer guide
 
 ```bash
-pip install -e ".[all]"
-pre-commit install
+uv sync --all-extras          # pinned environment from uv.lock
+uv run pre-commit install
 make test        # pytest (unit, integration, scientific_validation, regression)
 make lint        # ruff + mypy
 make docs        # mkdocs build --strict

@@ -1,6 +1,9 @@
 site_name: ComboTrans
 site_description: Translational evidence assessment for preclinical cancer drug combinations
 docs_dir: docs
+repo_url: https://github.com/FatimaAmlis98/combotrans
+repo_name: FatimaAmlis98/combotrans
+edit_uri: edit/main/docs/
 theme:
   name: material
 nav:

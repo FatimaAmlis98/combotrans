@@ -1,0 +1,20 @@
+{
+  "title": "ComboTrans: an evidence-based framework for assessing the translational potential of preclinical cancer drug combinations",
+  "description": "ComboTrans assesses the translational potential of preclinical cancer drug combinations through efficacy, pharmacokinetic exposure compatibility, cancer selectivity, reproducibility and uncertainty-aware evidence integration. It assesses preclinical evidence only and does not recommend treatment.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "FatimaAmlis98"
+    }
+  ],
+  "keywords": [
+    "drug combinations",
+    "synergy",
+    "pharmacokinetics",
+    "translational oncology",
+    "bioinformatics",
+    "evidence integration"
+  ],
+  "access_right": "open"
+}
