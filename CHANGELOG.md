@@ -15,6 +15,13 @@
 * Validation V8 (pre-specified, Addendum C): within-laboratory replication of the Sanger
   anchored screens (original vs validation screen, 9,154 units): ρ 0.66, κ 0.45, the same as
   replicate plates (κ 0.44) and far above cross-laboratory agreement (V5/V7, κ ≈ 0).
+* Validation V9/V10 (pre-specified, Addendum D): the 10 pp synergy threshold is consistent
+  with an independent re-screen (91 % of calls keep their direction; no alternative threshold
+  met the pre-set rule); averaging two replicate plates improves synergy-call agreement with
+  a held-out plate (κ +0.07, 95 % CI 0.06–0.08). Rules unchanged; requiring ≥ 2 replicates
+  for "strong" is left to the user.
+* `combotrans.reproducibility.agreement`: κ, Wilson, Spearman, replication rate and a cluster
+  bootstrap with paired resamples (used by V8–V10).
 * Registry: Sanger figshare per-plate files (`sanger_jaaks_original`, `sanger_jaaks_validation`)
   with SHA-256; optional `filename` for downloads whose URL ends in an opaque id.
 

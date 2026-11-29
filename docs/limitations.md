@@ -37,7 +37,9 @@
 * Selectivity in 2D normal-cell cultures does not capture organ, immune or cumulative
   toxicity.
 * Thresholds (activity 0.5, synergy 10 pp, exposure ratios 1/10, Δ 0.10/0.20, I² 0.75) are
-  documented heuristics, not validated cut-points; they are configurable and versioned.
+  documented heuristics; they are configurable and versioned. Only the synergy threshold has
+  been checked against data (V9: consistent with an independent re-screen); the others are
+  not calibrated.
 * Independence detection relies on metadata (study, publication, parent dataset,
   measurement fingerprints); unrecorded re-use of data cannot be detected.
 

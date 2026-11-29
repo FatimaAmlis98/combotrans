@@ -200,6 +200,52 @@ sanger_jaaks_original` and `sanger_jaaks_validation`, SHA-256 verified). Output 
 written locally but not committed, because it reproduces a substantial part of the provider's
 data; it is regenerated exactly from the checksummed inputs.
 
+## 2e. Threshold calibration (V9) and replicates (V10); pre-specified in Addendum D
+
+Same Sanger data and units as V8; cluster bootstrap over combinations (2000 resamples, seed
+20261129).
+
+### V9 — Synergy threshold against an independent re-screen (9,154 units)
+
+| Threshold (pp) | Synergy calls (original) | Call repeated (> t) | Same direction (> 0) | κ (3 classes) |
+|---|---|---|---|---|
+| 5 | 4,907 | 0.69 (0.65–0.72) | 0.87 (0.84–0.89) | 0.38 (0.35–0.42) |
+| 7.5 | 4,107 | 0.64 (0.60–0.68) | 0.89 (0.87–0.91) | 0.41 (0.38–0.44) |
+| **10 (default)** | **3,398** | **0.60 (0.55–0.63)** | **0.91 (0.88–0.93)** | **0.45 (0.41–0.48)** |
+| 12.5 | 2,713 | 0.56 (0.51–0.60) | 0.93 (0.91–0.95) | 0.46 (0.43–0.50) |
+| 15 | 2,194 | 0.52 (0.47–0.57) | 0.94 (0.92–0.96) | 0.47 (0.44–0.51) |
+| 20 | 1,397 | 0.47 (0.41–0.52) | 0.96 (0.94–0.97) | 0.47 (0.42–0.52) |
+| 25 | 831 | 0.40 (0.32–0.46) | 0.96 (0.94–0.97) | 0.42 (0.36–0.48) |
+| 30 | 475 | 0.33 (0.25–0.40) | 0.97 (0.95–0.99) | 0.38 (0.30–0.44) |
+
+**Pre-specified decision.** No threshold meets the rule (direction replication clearly above
+10 pp's while keeping ≥ 50 % of its calls: 20 pp and above improve direction replication but
+keep ≤ 41 % of calls). The **10 pp default is consistent with the data** and is unchanged.
+
+**Interpretation.** At 10 pp, 91 % of synergy calls point the same way on re-screening, but
+only 60 % exceed 10 pp again: effect sizes shrink on re-measurement (regression to the
+mean). Raising the threshold buys direction certainty at the cost of most calls; κ is flat
+between 10 and 20 pp. Users needing high confidence in direction can raise
+`synergy_threshold` knowing this trade-off.
+
+### V10 — Do replicates improve synergy calls? (20,079 units with ≥ 3 plates, 1,867 combinations)
+
+The third plate (by barcode) is held out; A = first plate alone, B = mean of the first two.
+
+| Predictor | κ vs held-out plate | Synergy call repeated | Spearman ρ |
+|---|---|---|---|
+| A: one plate | 0.41 (0.38–0.43) | 0.50 (0.47–0.53) | 0.63 (0.61–0.64) |
+| B: mean of two plates | 0.48 (0.46–0.50) | 0.61 (0.58–0.64) | 0.69 (0.68–0.70) |
+| **B − A (paired)** | **+0.07 (0.06–0.08)** | **+0.11 (0.09–0.13)** | **+0.06 (0.06–0.07)** |
+
+**Pre-specified interpretation.** The CI of the κ difference excludes 0: averaging two
+replicates measurably improves the reliability of synergy calls. This is offered as
+evidence for requiring ≥ 2 biological replicates for the "strong" category. That is a
+rule-set change and has **not** been made; it is left to the user. Caveat: plates of one unit
+may share a batch, so this is plate-to-plate rather than fully independent reliability.
+
+Script: `scripts/validate_thresholds.py`; output `validation/results/thresholds_validation.json`.
+
 ## 3. Workflow validation on synthetic scenarios
 
 Six deterministic synthetic scenarios (`data/demo`, labelled synthetic) exercise every

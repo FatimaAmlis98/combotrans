@@ -8,6 +8,9 @@ efficacy:
   active_max_inhibition: 0.50
   # Mean synergy (percentage points of inhibition) considered meaningful. SynergyFinder
   # documentation suggests scores > 10 likely synergistic, < -10 likely antagonistic.
+  # Checked against an independent re-screen (V9, docs/validation.md#2e): at 10 pp, 91 % of
+  # synergy calls keep their direction but only 60 % exceed 10 pp again; higher values trade
+  # most calls for direction certainty.
   synergy_threshold: 10.0
   antagonism_threshold: -10.0
   # Cells where metrics disagree in sign by more than this (percentage points) are flagged.
