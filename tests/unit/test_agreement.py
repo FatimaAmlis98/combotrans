@@ -3,8 +3,13 @@
 import numpy as np
 import pytest
 
-from combotrans.reproducibility.agreement import (cluster_bootstrap, cohen_kappa,
-                                                  replication_rate, spearman, wilson)
+from combotrans.reproducibility.agreement import (
+    cluster_bootstrap,
+    cohen_kappa,
+    replication_rate,
+    spearman,
+    wilson,
+)
 
 
 def test_kappa_matches_hand_calculation():

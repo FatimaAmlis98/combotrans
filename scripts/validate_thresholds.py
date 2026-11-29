@@ -21,8 +21,7 @@ import pandas as pd
 
 from combotrans import __version__
 from combotrans.core.provenance import sha256_file
-from combotrans.reproducibility.agreement import (cluster_bootstrap, cohen_kappa,
-                                                  replication_rate, spearman)
+from combotrans.reproducibility.agreement import cluster_bootstrap, cohen_kappa, replication_rate, spearman
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from validate_within_lab import UNIT, load, units  # noqa: E402
