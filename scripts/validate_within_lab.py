@@ -18,10 +18,13 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
 
 from combotrans import __version__
 from combotrans.core.provenance import sha256_file
+from combotrans.reproducibility.agreement import cluster_bootstrap as _cluster_bootstrap
+from combotrans.reproducibility.agreement import cohen_kappa, wilson
+from combotrans.reproducibility.agreement import replication_rate as replication
+from combotrans.reproducibility.agreement import spearman as rho
 from combotrans.reproducibility.heterogeneity import direction
 
 SEED = 20261114
@@ -36,56 +39,12 @@ OUT = Path(__file__).resolve().parents[1] / "validation" / "results"
 
 
 # ----------------------------------------------------------------------- statistics
-def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float | None, float | None]:
-    if n == 0:
-        return None, None
-    p = k / n
-    den = 1 + z ** 2 / n
-    centre = (p + z ** 2 / (2 * n)) / den
-    half = z * np.sqrt(p * (1 - p) / n + z ** 2 / (4 * n ** 2)) / den
-    return float(centre - half), float(centre + half)
-
-
 def kappa(a: np.ndarray, b: np.ndarray, cats: tuple = CATS) -> float | None:
-    n = len(a)
-    if n == 0:
-        return None
-    po = float(np.mean(a == b))
-    pe = float(sum(np.mean(a == c) * np.mean(b == c) for c in cats))
-    return None if pe == 1 else (po - pe) / (1 - pe)
+    return cohen_kappa(a, b, cats)
 
 
-def rho(x: np.ndarray, y: np.ndarray) -> float | None:
-    if len(x) < 3:
-        return None
-    r = spearmanr(x, y).statistic
-    return None if not np.isfinite(r) else float(r)
-
-
-def replication(a: np.ndarray, b: np.ndarray) -> float | None:
-    """Among units synergistic in a, the share synergistic in b."""
-    m = a == "synergy"
-    return float(np.mean(b[m] == "synergy")) if m.any() else None
-
-
-def cluster_bootstrap(clusters: np.ndarray, stat, n: int = N_BOOT,
-                      seed: int = SEED) -> list[float | None]:
-    """Percentile 95 % CI of stat(row_index) resampling whole clusters with replacement.
-
-    ``clusters`` labels each row (here: COMBI_ID); ``stat`` takes an integer index array.
-    """
-    rng = np.random.default_rng(seed)
-    _, inverse = np.unique(clusters, return_inverse=True)
-    members = [np.flatnonzero(inverse == g) for g in range(inverse.max() + 1)]
-    vals = []
-    for _ in range(n):
-        pick = rng.integers(0, len(members), len(members))
-        v = stat(np.concatenate([members[i] for i in pick]))
-        if v is not None and np.isfinite(v):
-            vals.append(v)
-    if len(vals) < n * 0.9:
-        return [None, None]
-    return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+def cluster_bootstrap(clusters: np.ndarray, stat) -> list[float | None]:
+    return _cluster_bootstrap(clusters, stat, seed=SEED, n=N_BOOT)  # type: ignore[return-value]
 
 
 def agreement(df: pd.DataFrame, x: str, y: str, boot: bool = True) -> dict:
