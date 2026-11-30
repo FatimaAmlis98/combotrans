@@ -63,6 +63,7 @@ class Workspace:
     targets: pd.DataFrame = field(default_factory=pd.DataFrame)
     pathways: pd.DataFrame | None = None
     gene_effects: pd.DataFrame | None = None
+    cell_line_identity: pd.DataFrame | None = None
     external_evidence: list[ExternalEvidence] = field(default_factory=list)
     trials: dict[str, list[ClinicalTrialRecord]] = field(default_factory=dict)
     source: str = "processed"
@@ -91,6 +92,8 @@ class Workspace:
         targets = load_targets(reference / "drug_targets.csv")
         pw = pd.read_csv(opt("pathways.csv"), dtype=str) if opt("pathways.csv") else None
         ge = pd.read_csv(opt("gene_effects.csv")) if opt("gene_effects.csv") else None
+        ident = (pd.read_csv(opt("cell_line_identity.csv"), dtype=str, keep_default_na=False)
+                 if opt("cell_line_identity.csv") else None)
         ext = []
         if opt("external_evidence.csv"):
             for r in pd.read_csv(opt("external_evidence.csv"), dtype=str,
@@ -101,7 +104,9 @@ class Workspace:
         if opt("clinical_trials.json"):
             raw = json.loads(opt("clinical_trials.json").read_text())
             trials = {k: [ClinicalTrialRecord(**t) for t in v] for k, v in raw.items()}
-        return cls(df, drugs, cls_, pk, prof, targets, pw, ge, ext, trials, source)
+        return cls(data=df, drugs=drugs, cell_lines=cls_, pk_records=pk, pk_profiles=prof,
+                   targets=targets, pathways=pw, gene_effects=ge, cell_line_identity=ident,
+                   external_evidence=ext, trials=trials, source=source)
 
     @classmethod
     def load(cls, datasets: list[str] | None = None) -> Workspace:
@@ -185,7 +190,7 @@ def assess_combination(ws: Workspace, drug_a: str, drug_b: str, cell_line: str |
     sel = assess_selectivity(ws.data, eff)
     rep = assess_reproducibility(ws.data, a, b, n_resamples=min(n_resamples or 300, 300))
     bio = build_context(a, b, cell_line, ws.targets, ws.gene_effects,
-                        pathway_table=ws.pathways)
+                        pathway_table=ws.pathways, cell_line_identity=ws.cell_line_identity)
     key = f"{a}|{b}"
     trials = ws.trials.get(key, [])
     ext = [e for e in ws.external_evidence if {e.drug_a, e.drug_b} == {a, b}]

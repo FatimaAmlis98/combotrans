@@ -13,7 +13,8 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | ChEMBL REST | API (cached) | `biology/chembl.py` | Reachable; tested with mocks; live test optional |
 | Reactome ContentService | API (cached) | `biology/pathways.py` | Reachable; tested with mocks |
 | ClinicalTrials.gov API v2 | API (cached) | `biology/clinical_trials.py` | Reachable; tested with mocks |
-| DepMap CRISPRGeneEffect / Model | manual download | `biology/depmap.py` | File-based import; release must be recorded |
+| DepMap CRISPRGeneEffect / Model (24Q4 Public registered; any release can be imported) | automatic (figshare, SHA-256) or manual | `biology/depmap.py`, `combotrans biology depmap-import` | **Working** on 24Q4: 41 of the 60 NCI-60 lines have CRISPR data (16 in DepMap without CRISPR, 3 not in DepMap). Release and checksums recorded in `gene_effects_provenance.json` |
+| Cellosaurus | API (cached) | `biology/cellosaurus.py` | Resolves cell-line names to RRIDs (exact name/synonym matches only); flags problematic (misidentified/contaminated) lines |
 | PubChem | API | (molecular weights) | Reachable; MW must be recorded with source in drugs.csv |
 | openFDA drug labels | API (cached) | `pharmacokinetics/label_curation.py` | **Curation aid only**: lists candidate PK values with label provenance for review; never writes PK values |
 | DailyMed SPL documents | API (cached) | `pharmacokinetics/label_curation.py` | Fallback when openFDA has no label for a name (e.g. crizotinib); pharmacokinetics section read by its LOINC code (43682-4) |

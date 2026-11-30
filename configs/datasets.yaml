@@ -120,8 +120,38 @@ datasets:
     license: CC BY 4.0
     manual_instructions: >
       Download CRISPRGeneEffect.csv and Model.csv from the DepMap portal (choose and record
-      the release) and pass the paths to `combotrans biology depmap-import`.
+      the release), or use the registered 24Q4 files (depmap_24q4_gene_effect,
+      depmap_24q4_model), and pass the paths to `combotrans biology depmap-import`.
     adapter: combotrans.biology.depmap
+  depmap_24q4_gene_effect:
+    name: DepMap 24Q4 Public, CRISPRGeneEffect.csv
+    provider: Broad Institute
+    official_url: https://doi.org/10.25452/figshare.plus.27993248.v1
+    download_url: https://ndownloader.figshare.com/files/51064667
+    filename: CRISPRGeneEffect.csv
+    version: DepMap 24Q4 Public
+    access: automatic
+    expected_sha256: 3d8f3ec6dbf2db7ff834b79b508622ec0b226f3518003fe96ecf5a4fcf167e3b
+    license: CC BY 4.0
+    adapter: combotrans.biology.depmap
+  depmap_24q4_model:
+    name: DepMap 24Q4 Public, Model.csv
+    provider: Broad Institute
+    official_url: https://doi.org/10.25452/figshare.plus.27993248.v1
+    download_url: https://ndownloader.figshare.com/files/51065297
+    filename: Model.csv
+    version: DepMap 24Q4 Public
+    access: automatic
+    expected_sha256: b7a0c1385e6cef30132b56aff61f1261d11e3f490490b355c430d32ee0dbdcfa
+    license: CC BY 4.0
+    adapter: combotrans.biology.depmap
+  cellosaurus:
+    name: Cellosaurus cell-line knowledge resource
+    provider: SIB Swiss Institute of Bioinformatics
+    official_url: https://www.cellosaurus.org/
+    access: api
+    license: CC BY 4.0
+    adapter: combotrans.biology.cellosaurus
   clinicaltrials:
     name: ClinicalTrials.gov
     provider: U.S. National Library of Medicine

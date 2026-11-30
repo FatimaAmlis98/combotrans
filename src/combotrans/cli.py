@@ -32,11 +32,13 @@ demo_app = typer.Typer(help="Synthetic demonstration data.", no_args_is_help=Tru
 pk_app = typer.Typer(help="Pharmacokinetic evidence curation aids.", no_args_is_help=True)
 db_app = typer.Typer(help="Database schema migrations (SQLite or PostgreSQL).",
                      no_args_is_help=True)
+biology_app = typer.Typer(help="Biological context sources (DepMap, Cellosaurus).",
+                          no_args_is_help=True)
 for name, sub in (("datasets", datasets_app), ("data", data_app), ("quality", quality_app),
                   ("efficacy", efficacy_app), ("exposure", exposure_app),
                   ("selectivity", selectivity_app), ("reproducibility", repro_app),
                   ("translational", trans_app), ("report", report_app), ("demo", demo_app),
-                  ("pk", pk_app), ("db", db_app)):
+                  ("pk", pk_app), ("db", db_app), ("biology", biology_app)):
     app.add_typer(sub, name=name)
 
 DemoOpt = typer.Option(False, "--demo", help="Use the synthetic demonstration dataset.")
@@ -354,6 +356,70 @@ def pk_review_package(drugs: str = typer.Option(..., "--drugs", help="Comma-sepa
     res = build_review_package(names, out or data_dir() / "reference" / "pk_review")
     typer.echo(f"{res['n_draft_rows']} draft rows for {res['n_drugs']} drug(s) in {res['outdir']}"
                " (status: draft_unreviewed; see REVIEW.md).")
+
+
+# ------------------------------------------------------------------ biology
+@biology_app.command("depmap-import")
+def biology_depmap_import(
+    gene_effect: Path = typer.Option(..., "--gene-effect", exists=True,
+                                     help="DepMap CRISPRGeneEffect.csv"),
+    model: Path = typer.Option(..., "--model", exists=True, help="DepMap Model.csv"),
+    release: str = typer.Option(..., "--release", help="Release name, e.g. 'DepMap 24Q4 Public'"),
+    genes: str = typer.Option("", "--genes",
+                              help="Comma-separated gene symbols (default: genes in "
+                                   "data/reference/drug_targets.csv)"),
+    cell_lines: str = typer.Option("", "--cell-lines",
+                                   help="Comma-separated names (default: cell lines in "
+                                        "data/processed)"),
+    cellosaurus: bool = typer.Option(True, "--cellosaurus/--no-cellosaurus",
+                                     help="Resolve cell lines to RRIDs via Cellosaurus"),
+) -> None:
+    """Write data/reference/gene_effects.csv for the analysed cell lines, with a coverage
+    report, Cellosaurus identities and the release provenance."""
+    import json as _json
+    from datetime import UTC, datetime
+
+    import pandas as pd
+
+    from combotrans.biology.cellosaurus import resolve_cell_lines
+    from combotrans.biology.depmap import depmap_coverage, load_gene_effects
+    from combotrans.biology.targets import load_targets
+    from combotrans.core.provenance import sha256_file
+
+    ref = data_dir() / "reference"
+    ref.mkdir(parents=True, exist_ok=True)
+    gene_list = [g.strip() for g in genes.split(",") if g.strip()]
+    if not gene_list:
+        t = load_targets(ref / "drug_targets.csv")
+        gene_list = sorted({g for x in t.get("gene_symbol", []) for g in str(x).split("|") if g})
+    if not gene_list:
+        raise typer.BadParameter("No genes: pass --genes or curate data/reference/drug_targets.csv")
+    names = [c.strip() for c in cell_lines.split(",") if c.strip()]
+    if not names:
+        frames = [pd.read_csv(f, usecols=["cell_line"])
+                  for f in sorted((data_dir() / "processed").glob("*.csv"))]
+        names = sorted(set(pd.concat(frames)["cell_line"].dropna())) if frames else []
+    if not names:
+        raise typer.BadParameter("No cell lines: pass --cell-lines or import a dataset first")
+    ids = resolve_cell_lines(names) if cellosaurus else None
+    ge = load_gene_effects(gene_effect, model, gene_list, names, ids)
+    cov = depmap_coverage(names, gene_effect, model, ids)
+    ge.to_csv(ref / "gene_effects.csv", index=False)
+    cov.to_csv(ref / "depmap_coverage.csv", index=False)
+    if ids is not None:
+        ids.to_csv(ref / "cell_line_identity.csv", index=False)
+    prov = {"release": release, "imported_at": datetime.now(UTC).isoformat(),
+            "files": {gene_effect.name: sha256_file(gene_effect), model.name: sha256_file(model)},
+            "genes_requested": gene_list, "genes_found": sorted(set(ge["gene"])),
+            "cell_lines": len(names), "coverage": cov["status"].value_counts().to_dict(),
+            "cellosaurus": None if ids is None else ids["status"].value_counts().to_dict()}
+    (ref / "gene_effects_provenance.json").write_text(_json.dumps(prov, indent=2))
+    typer.echo(f"{release}: {len(ge)} gene-effect values for {len(prov['genes_found'])} of "
+               f"{len(gene_list)} genes; coverage {prov['coverage']}. "
+               f"Written to {ref}/gene_effects.csv (see depmap_coverage.csv).")
+    if ids is not None and ids["problematic"].any():
+        typer.echo("Cellosaurus flags problematic lines: "
+                   + ", ".join(ids.loc[ids["problematic"], "name"]))
 
 
 # ------------------------------------------------------------------ database

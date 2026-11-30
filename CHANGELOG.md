@@ -20,6 +20,16 @@
   met the pre-set rule); averaging two replicate plates improves synergy-call agreement with
   a held-out plate (κ +0.07, 95 % CI 0.06–0.08). Rules unchanged; requiring ≥ 2 replicates
   for "strong" is left to the user.
+* DepMap: `combotrans biology depmap-import` (gene effects for the analysed cell lines,
+  coverage report, release provenance); DepMap 24Q4 registered with SHA-256. Cell lines are
+  matched by Cellosaurus RRID (new `biology/cellosaurus.py`, exact matches only, sublines kept
+  apart), which raises NCI-60 coverage from 35 to 41 lines with no mismatches; the adapter no
+  longer drops input names that share a key.
+* Assessments note when Cellosaurus flags the cell line as problematic (e.g. MDA-MB-435,
+  a melanoma M14 derivative).
+* Harmonization strips control and zero-width characters from cell-line and drug names (raw
+  text kept in `*_original`): NCI-ALMANAC's single `"SF-539\x1a"` row had formed a separate
+  one-row cell line.
 * `combotrans.reproducibility.agreement`: κ, Wilson, Spearman, replication rate and a cluster
   bootstrap with paired resamples (used by V8–V10).
 * Registry: Sanger figshare per-plate files (`sanger_jaaks_original`, `sanger_jaaks_validation`)

@@ -35,6 +35,7 @@ from combotrans.config import data_dir
 from combotrans.core.models import MEASUREMENT_COLUMNS
 from combotrans.core.provenance import ProcessingStep, sha256_file
 from combotrans.harmonization.deduplication import find_exact_duplicates, orient_pairs
+from combotrans.harmonization.text import clean_identifiers
 from combotrans.harmonization.units import to_micromolar
 
 USECOLS = ["COMBODRUGSEQ", "SCREENER", "STUDY", "TESTDATE", "PLATE", "NSC1", "CONC1",
@@ -104,7 +105,7 @@ def harmonize_almanac(raw: pd.DataFrame, duration_h: float | None = None
         "plate": r["PLATE"].astype(str),
         "batch": r["TESTDATE"].astype(str),
         "assay": "NCI-60 growth (screening centre " + r["SCREENER"].astype(str) + ")",
-        "cell_line": r["CELLNAME"].astype(str),
+        "cell_line": clean_identifiers(r["CELLNAME"].astype(str))[0],
         "cell_line_original": r["CELLNAME"].astype(str),
         "model_type": "cancer",
         "tissue": r["PANEL"].astype(str),

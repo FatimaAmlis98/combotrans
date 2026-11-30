@@ -35,6 +35,7 @@ from combotrans.harmonization.concentration import (
 from combotrans.harmonization.deduplication import find_exact_duplicates, orient_pairs
 from combotrans.harmonization.drug_normalization import DrugRegistry, map_drug_column
 from combotrans.harmonization.schedules import normalize_schedule
+from combotrans.harmonization.text import clean_identifiers
 
 #: Columns of the ComboTrans *input template* (what users upload).
 TEMPLATE_COLUMNS = [
@@ -114,6 +115,16 @@ def harmonize(
     missing = [c for c in TEMPLATE_REQUIRED if c not in df.columns]
     if missing:
         raise SchemaValidationError(f"Required columns missing after mapping: {missing}")
+    raw_names = {c: df[c].copy() for c in ("cell_line", "drug_a", "drug_b") if c in df}
+    n_cleaned = {}
+    for c, col in raw_names.items():
+        df[c], n_cleaned[c] = clean_identifiers(col)
+    steps.append(ProcessingStep(
+        step="identifier_cleaning",
+        description="Removed control/zero-width characters and surrounding whitespace from "
+                    "cell-line and drug identifiers (raw text kept in *_original)",
+        parameters={"values_with_invisible_characters": n_cleaned},
+        records_in=len(df), records_out=len(df)))
     if "response_type" not in df.columns:
         if default_response_type is None:
             raise SchemaValidationError(
@@ -185,7 +196,7 @@ def harmonize(
               "plate", "batch", "assay", "tissue", "cancer_type"):
         out[c] = df[c].astype("string").fillna("") if c in df else ""
     out["cell_line"] = cl_c.fillna("")
-    out["cell_line_original"] = df["cell_line"].astype(str)
+    out["cell_line_original"] = raw_names["cell_line"].astype(str)
     if cell_registry is not None:
         mt = []
         for name, given in zip(out["cell_line"], df["model_type"], strict=True):
@@ -200,9 +211,10 @@ def harmonize(
         out["model_type"] = df["model_type"].astype("string").fillna("unknown").str.lower()
     out.loc[~out["model_type"].isin([m.value for m in ModelType]), "model_type"] = "unknown"
     out["drug_a"] = drug_a_c.fillna("")
-    out["drug_a_original"] = df["drug_a"].astype("string").fillna("")
+    out["drug_a_original"] = raw_names["drug_a"].astype("string").fillna("")
     out["drug_b"] = drug_b_c.fillna("")
-    out["drug_b_original"] = df["drug_b"].astype("string").fillna("")
+    out["drug_b_original"] = (raw_names["drug_b"] if "drug_b" in raw_names else df["drug_b"]
+                              ).astype("string").fillna("")
     out["conc_a_um"] = ca
     out["conc_b_um"] = cb
     out["conc_a_original"] = (conc_a_raw.astype(str) + " " + unit_a.fillna("").astype(str))

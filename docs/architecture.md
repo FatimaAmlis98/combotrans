@@ -32,7 +32,7 @@ Streamlit page or route.
 | `pharmacokinetics` | PK normalisation, unbound derivation, exposure ratios, duration models, compatibility rules |
 | `selectivity` | normal-model discovery, SI, combination comparison, missing-evidence statements |
 | `reproducibility` | study matching, independence graph, meta-analysis, heterogeneity, sensitivity |
-| `biology` | cached HTTP, ChEMBL, Reactome, ClinicalTrials.gov, DepMap, molecular context |
+| `biology` | cached HTTP, ChEMBL, Reactome, ClinicalTrials.gov, DepMap, Cellosaurus (cell-line identity), molecular context |
 | `evidence` | dimension assessments, decision rules, grading, gaps, recommendations, provenance graph |
 | `reporting` | JSON/CSV/PDF writers and report registry |
 | `database` | schema, engine/session, repositories (SQLite default, PostgreSQL via URL) |

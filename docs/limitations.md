@@ -22,6 +22,12 @@
 * DrugCombDB `Response` is treated as percent of control after a per-source vehicle check;
   sources processed differently by DrugCombDB could still differ in normalisation.
 
+* Cell-line identity: DepMap matching uses Cellosaurus RRIDs when a name resolves to exactly
+  one human entry, otherwise the name. Names Cellosaurus finds ambiguous (NCI-60 M14, PC-3,
+  TK-10) fall back to name matching. Five NCI-60 lines are flagged problematic by Cellosaurus
+  (MDA-MB-435, NCI/ADR-RES, OVCAR-5, SF-268, SNB-19); assessments note this, but
+  ComboTrans does not merge or exclude them.
+
 ## Methods
 * The 4PL model assumes monotone sigmoidal responses.
 * Loewe is undefined above the lower monotherapy Emax; such cells are reported, not imputed.

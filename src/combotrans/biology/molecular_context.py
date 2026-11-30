@@ -56,6 +56,7 @@ def build_context(
     gene_effects: pd.DataFrame | None = None,
     reactome: ReactomeClient | None = None,
     pathway_table: pd.DataFrame | None = None,
+    cell_line_identity: pd.DataFrame | None = None,
 ) -> BiologicalContext:
     """Assemble context. ``pathway_table`` (columns uniprot, stId, name) can replace online
     Reactome queries for offline use."""
@@ -68,6 +69,14 @@ def build_context(
     for d in (drug_a, drug_b):
         if t[t["drug"] == d].empty:
             notes.append(f"No target annotation available for {d}.")
+    if cell_line_identity is not None and not cell_line_identity.empty:
+        hit = cell_line_identity[(cell_line_identity["name"] == cell_line) &
+                                 cell_line_identity["problematic"].astype(str).str.lower()
+                                 .isin({"true", "1"})]
+        for _, r in hit.iterrows():
+            notes.append(f"Cellosaurus flags {cell_line} ({r['accession']}) as a problematic "
+                         f"cell line: {r['problem_note']} Results in this line may not "
+                         "represent the stated tissue of origin.")
     deps: list[dict] = []
     if gene_effects is not None and not gene_effects.empty and not t.empty:
         genes = {g.upper() for x in t["gene_symbol"] for g in str(x).split("|")} - {""}
