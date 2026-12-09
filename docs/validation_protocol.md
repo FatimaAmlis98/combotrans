@@ -217,3 +217,56 @@ within one laboratory.
   aggregate several correlated units (hence the cluster bootstrap).
 
 Script: `scripts/validate_within_lab.py`; outputs `validation/results/within_lab_*`.
+
+---
+
+# Addendum D (pre-specified 2026-11-29, before the analyses below were run)
+
+Already seen at this point: the V8 results at the ±10 pp threshold (Addendum C), including
+the plate-split comparison within the original screen at ±10 pp, and the number of units by
+plate count (20,079 units with ≥ 3 plates, 1,867 combinations). No result at any other
+threshold and no comparison of averaged replicates had been computed.
+
+**Data and units.** As in Addendum C (same files, exclusions and effect: mean ΔEmax × 100 per
+unit). V9 uses the 9,154 V8 units; V10 uses units of the original screen with ≥ 3 plates.
+Cluster bootstrap over `COMBI_ID`, 2000 resamples, seed 20261129.
+
+## V9 — Synergy threshold calibration against an independent re-screen
+
+For thresholds t ∈ {5, 7.5, 10, 12.5, 15, 20, 25, 30} pp (antagonism at −t):
+1. Number of original-screen synergy calls (ΔEmax > t).
+2. Replication rate: share of those calls with ΔEmax > t in the validation screen.
+3. Direction replication: share of those calls with ΔEmax > 0 in the validation screen
+   (the effect at least points the same way).
+4. Cohen's κ of the three-class calls.
+CIs by cluster bootstrap for 2–4.
+
+**Decision rule, fixed in advance.** The analysis is descriptive and does **not** change the
+default. A change to `synergy_threshold` is recommended to the user only if a threshold
+t ≠ 10 has a direction-replication rate (endpoint 3) whose lower 95 % bound exceeds the
+upper 95 % bound at t = 10, **and** keeps at least 50 % of the t = 10 synergy calls. If no
+threshold qualifies, the 10 pp default is reported as consistent with the data, and the
+curve is documented to help users choose. Any change would be a separate, versioned
+rule-set release decided by the user.
+
+## V10 — Do replicates improve single-screen synergy calls?
+
+Units of the original screen with ≥ 3 plates; plates ordered by barcode. The third plate is
+held out as the reference. Two predictors of its call (±10 pp):
+* A: the first plate alone;
+* B: the mean of the first two plates.
+Endpoints: replication rate of synergy calls (A or B synergistic → held-out plate
+synergistic), Cohen's κ against the held-out plate, and Spearman ρ, each with cluster-bootstrap
+95 % CIs, plus the paired difference B − A (same resamples).
+
+**Interpretation rule, fixed in advance.** If the 95 % CI of the B − A difference in κ
+excludes 0 in favour of B, the report states that averaging two replicates measurably
+improves the reliability of synergy calls, and the finding is offered as evidence for
+requiring ≥ 2 biological replicates for the "strong" category (a rule change for the user to
+decide). Otherwise, no such claim is made.
+
+**Pre-stated caveats.** Plates of one unit in the original screen may share a batch or run
+date, so V10 estimates plate-to-plate rather than fully independent reliability. V9 inherits
+the selection caveat of V8 (validation combinations chosen from the original screen).
+
+Script: `scripts/validate_thresholds.py`; outputs `validation/results/thresholds_*`.

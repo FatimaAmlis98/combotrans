@@ -1,0 +1,235 @@
+{
+  "protocol": "docs/validation_protocol.md#addendum-d",
+  "software_version": "0.1.0",
+  "python": "3.12.3",
+  "run_at": "2026-11-29T04:19:17.589725+00:00",
+  "inputs": {
+    "original_fitted.csv": "1188968ce7fdcfb66d03791cf266515b7c7a2794e1fc73c966dba40266ffa278",
+    "validation_fitted.csv": "dcbd4c3108d212fa771c52ae977c8e1c01a421162a2232cdc4273faf257b2775"
+  },
+  "seed": 20261129,
+  "bootstrap_resamples": 2000,
+  "V9_threshold_calibration": {
+    "n_units": 9154,
+    "n_combinations": 129,
+    "by_threshold": [
+      {
+        "threshold_pp": 5.0,
+        "n_synergy_calls_original": 4907,
+        "replication": 0.6896270633788465,
+        "replication_ci95": [
+          0.6512889761093231,
+          0.7243800327712002
+        ],
+        "direction_replication": 0.8697778683513349,
+        "direction_replication_ci95": [
+          0.8429631794287735,
+          0.8934894214418381
+        ],
+        "kappa": 0.384718917157462,
+        "kappa_ci95": [
+          0.3513068761298741,
+          0.4169748148542897
+        ]
+      },
+      {
+        "threshold_pp": 7.5,
+        "n_synergy_calls_original": 4107,
+        "replication": 0.6384222059897735,
+        "replication_ci95": [
+          0.5973682286811987,
+          0.6768771768582629
+        ],
+        "direction_replication": 0.8921353786218651,
+        "direction_replication_ci95": [
+          0.8670045592767283,
+          0.9148085900194155
+        ],
+        "kappa": 0.4119373069958079,
+        "kappa_ci95": [
+          0.37965119784790996,
+          0.4429101838638537
+        ]
+      },
+      {
+        "threshold_pp": 10.0,
+        "n_synergy_calls_original": 3398,
+        "replication": 0.5959387875220719,
+        "replication_ci95": [
+          0.5517935000394093,
+          0.6345014990403037
+        ],
+        "direction_replication": 0.90759270158917,
+        "direction_replication_ci95": [
+          0.8828878345838099,
+          0.9296215010756271
+        ],
+        "kappa": 0.4470800083699927,
+        "kappa_ci95": [
+          0.41203920073698996,
+          0.47914316136555274
+        ]
+      },
+      {
+        "threshold_pp": 12.5,
+        "n_synergy_calls_original": 2713,
+        "replication": 0.5606339845189827,
+        "replication_ci95": [
+          0.5128947619388218,
+          0.6025554699674175
+        ],
+        "direction_replication": 0.9273866568374494,
+        "direction_replication_ci95": [
+          0.9050906652980047,
+          0.9460863800215825
+        ],
+        "kappa": 0.4634645124531988,
+        "kappa_ci95": [
+          0.4257414546785732,
+          0.49702819210766586
+        ]
+      },
+      {
+        "threshold_pp": 15.0,
+        "n_synergy_calls_original": 2194,
+        "replication": 0.5232452142206017,
+        "replication_ci95": [
+          0.47411422025240385,
+          0.565242604089131
+        ],
+        "direction_replication": 0.9412032816773017,
+        "direction_replication_ci95": [
+          0.9202090860351366,
+          0.9582095546364563
+        ],
+        "kappa": 0.4720791947756454,
+        "kappa_ci95": [
+          0.4350250954395021,
+          0.5052767585866856
+        ]
+      },
+      {
+        "threshold_pp": 20.0,
+        "n_synergy_calls_original": 1397,
+        "replication": 0.47172512526843235,
+        "replication_ci95": [
+          0.4061549925936718,
+          0.5235936301642696
+        ],
+        "direction_replication": 0.9556191839656406,
+        "direction_replication_ci95": [
+          0.937146673606146,
+          0.9711865193637808
+        ],
+        "kappa": 0.4720887533512052,
+        "kappa_ci95": [
+          0.41708716740363605,
+          0.5156368406861915
+        ]
+      },
+      {
+        "threshold_pp": 25.0,
+        "n_synergy_calls_original": 831,
+        "replication": 0.39590854392298436,
+        "replication_ci95": [
+          0.32394127638459486,
+          0.45866153832217854
+        ],
+        "direction_replication": 0.9590854392298436,
+        "direction_replication_ci95": [
+          0.9396495780231022,
+          0.974577206570135
+        ],
+        "kappa": 0.4230344149261814,
+        "kappa_ci95": [
+          0.36214022410413804,
+          0.47607461684861874
+        ]
+      },
+      {
+        "threshold_pp": 30.0,
+        "n_synergy_calls_original": 475,
+        "replication": 0.33263157894736844,
+        "replication_ci95": [
+          0.2538888537520837,
+          0.4040975061913264
+        ],
+        "direction_replication": 0.968421052631579,
+        "direction_replication_ci95": [
+          0.9452372798434442,
+          0.9858872662754197
+        ],
+        "kappa": 0.37567302841851286,
+        "kappa_ci95": [
+          0.2997242972159222,
+          0.43864760773416683
+        ]
+      }
+    ],
+    "qualifying_thresholds": [],
+    "decision": "no threshold meets the pre-specified rule; the 10 pp default is consistent with the data"
+  },
+  "V10_replicates": {
+    "n_units": 20079,
+    "n_combinations": 1867,
+    "n_synergy_calls": {
+      "A_one_plate": 2105,
+      "B_mean_of_two": 1771,
+      "held_out_plate": 2074
+    },
+    "estimates": {
+      "kappa_A": 0.4057613445309353,
+      "kappa_B": 0.47730968795807494,
+      "replication_A": 0.5045130641330167,
+      "replication_B": 0.6120835686053078,
+      "spearman_A": 0.6268322897207731,
+      "spearman_B": 0.6893971272963779,
+      "kappa_B_minus_A": 0.07154834342713962,
+      "replication_B_minus_A": 0.1075705044722911,
+      "spearman_B_minus_A": 0.06256483757560483
+    },
+    "ci95_cluster": {
+      "kappa_A": [
+        0.3847661924834404,
+        0.42538496792264824
+      ],
+      "kappa_B": [
+        0.45588538458472444,
+        0.4972262837421719
+      ],
+      "kappa_B_minus_A": [
+        0.05935708891913305,
+        0.0825888818399184
+      ],
+      "replication_A": [
+        0.4749973603941811,
+        0.5343484338261667
+      ],
+      "replication_B": [
+        0.5820515484478188,
+        0.6398307727380745
+      ],
+      "replication_B_minus_A": [
+        0.09032888988703867,
+        0.1252225957491015
+      ],
+      "spearman_A": [
+        0.611634701026711,
+        0.6415408546893215
+      ],
+      "spearman_B": [
+        0.6759522721343585,
+        0.7028636278388998
+      ],
+      "spearman_B_minus_A": [
+        0.0559905801563355,
+        0.06884683094176217
+      ]
+    },
+    "interpretation": "averaging two replicates measurably improves the reliability of synergy calls (kappa B - A CI excludes 0)"
+  },
+  "caveats": [
+    "V9 inherits the V8 selection caveat (validation combinations chosen from the original screen)",
+    "V10 plates of one unit may share a batch or run date: plate-to-plate, not fully independent, reliability"
+  ]
+}
