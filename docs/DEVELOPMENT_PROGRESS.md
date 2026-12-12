@@ -10,7 +10,7 @@ reference or real data, not just unit-tested.
 | 2 Public dataset integration | ⚠️ | ✅ | ✅ NCI-ALMANAC; Sanger anchored summaries; DrugCombDB (dose level) | ✅ | DrugComb: manual-import adapter with unverified default mapping (hosts unreachable) |
 | 3 QC engine | ✅ | ✅ | ⚠️ | ✅ | Thresholds are heuristics; the synergy threshold (10 pp) was checked against a re-screen (V9) |
 | 4 Efficacy engine | ✅ | ✅ | ✅ analytic references; Bliss vs NCI; cross-checked vs `synergy` package | ✅ | SynergyFinder (R) itself not run; Loewe 1e-6 criterion missed due to reference-solver tolerance (documented) |
-| 5 PK compatibility | ✅ | ✅ | ⚠️ analytic only | ✅ | 0 real drugs with curated PK; openFDA label curation aid added (candidates for review only) |
+| 5 PK compatibility | ✅ | ✅ | ⚠️ analytic only | ✅ | 9 real drugs with curated, label-verified PK (Cmax for 6, unbound Cmax for 5); openFDA/DailyMed label curation aid |
 | 6 Selectivity | ✅ | ✅ | ⚠️ synthetic only | ✅ | No real normal-model data integrated |
 | 7 Reproducibility | ✅ | ✅ | ✅ meta-analysis vs statsmodels | ✅ | |
 | 8 Biological context | ✅ | ✅ (mocked) | ⚠️ DepMap 24Q4 imported for the NCI-60 panel (41/60 lines with CRISPR data) | ✅ | Live API tests optional (`COMBOTRANS_LIVE_TESTS=1`); cell lines matched by Cellosaurus RRID |

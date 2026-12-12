@@ -1,9 +1,12 @@
 # Limitations
 
 ## Data
-* **No real human PK values are shipped.** Exposure assessments on real data return
-  *insufficient PK evidence* until users curate `data/reference/pk_curated.csv` with
-  citations. This is deliberate (no unverified values).
+* **Curated human PK covers nine drugs only** (axitinib, bortezomib, cisplatin, crizotinib,
+  docetaxel, nilotinib, paclitaxel, temozolomide, vorinostat; FDA labels verified against
+  DailyMed). Cisplatin, crizotinib and docetaxel have no Cmax, and paclitaxel no protein
+  binding point estimate. Other drugs return *insufficient PK evidence* until curated in
+  `data/reference/pk_curated.csv` with citations. Label values are typical-patient means;
+  between-patient variability is recorded, not propagated.
 * DrugComb, DrugCombDB and the Sanger 2024 screen were not reachable from the development
   environment; their adapters use documented default column mappings that must be checked
   against the actual download.

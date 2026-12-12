@@ -1,0 +1,10 @@
+canonical_name,synonyms,chembl_id,pubchem_cid,drugbank_id,nsc_id,salt_form,parent_canonical_name,inchikey,molecular_weight,molecular_weight_source,is_synthetic
+axitinib,,,6450551,,,,,RITAVMQDGBJQJZ-FMIVXFBMSA-N,386.5,PubChem CID 6450551 (accessed 2026-11-09),false
+bortezomib,,,387447,,,,,GXJABQQUPOEUTA-RDJZCZTQSA-N,384.2,PubChem CID 387447 (accessed 2026-11-09),false
+cisplatin,,,5702198,,,,,LXZZYRPGZAFOLE-UHFFFAOYSA-L,300.05,PubChem CID 5702198 (accessed 2026-11-09),false
+crizotinib,,,11626560,,,,,KTEIFNKAUNYNJU-GFCCVEGCSA-N,450.3,PubChem CID 11626560 (accessed 2026-11-09),false
+docetaxel,,,148124,,,,,ZDZOTLJHXYCWBA-VCVYQWHSSA-N,807.9,PubChem CID 148124 (accessed 2026-11-09),false
+nilotinib,,,644241,,,,,HHZIURLSWUIHRB-UHFFFAOYSA-N,529.5,PubChem CID 644241 (accessed 2026-11-09),false
+paclitaxel,,,36314,,,,,RCINICONZNJXQF-MZXODVADSA-N,853.9,PubChem CID 36314 (accessed 2026-11-09),false
+temozolomide,,,5394,,,,,BPEGJWRSRHCHSN-UHFFFAOYSA-N,194.15,PubChem CID 5394 (accessed 2026-11-09),false
+vorinostat,,,5311,,,,,WAEXFXRVDQXREF-UHFFFAOYSA-N,264.32,PubChem CID 5311 (accessed 2026-11-09),false

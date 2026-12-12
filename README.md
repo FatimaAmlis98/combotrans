@@ -70,7 +70,8 @@ units; r > 0.99999). The same analysis showed that ALMANAC alone cannot test the
 translational hypotheses (3-dose grids, no normal models, no curated PK, no independent
 second study). See [docs/validation.md](docs/validation.md).
 
-**No real human PK values are shipped** — curate them with citations in
+**Curated human PK ships for nine drugs only** (FDA labels, verified against DailyMed;
+see `data/reference/pk_review/VERIFICATION.md`). Add others with citations in
 `data/reference/pk_curated.csv`.
 
 ## Documentation

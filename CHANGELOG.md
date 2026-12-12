@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-* PK review: the 22 draft label rows were checked against DailyMed (`data/reference/pk_review/VERIFICATION.md`, `pk_curated_VERIFIED.csv`). Cisplatin binding (platinum, not parent) and paclitaxel binding (nab-paclitaxel label) rejected; conventional paclitaxel label added; axitinib AUC0–24 excluded; dose, regimen and matrix fields corrected. Nothing copied to `pk_curated.csv` yet (awaiting curator sign-off).
+* PK review: the 22 draft label rows were checked against DailyMed (`data/reference/pk_review/VERIFICATION.md`, `pk_curated_VERIFIED.csv`). Cisplatin binding (platinum, not parent) and paclitaxel binding (nab-paclitaxel label) rejected; conventional paclitaxel label added; axitinib AUC0–24 excluded; dose, regimen and matrix fields corrected. After curator sign-off (2026-12-12) the 24 accepted rows were copied to `data/reference/pk_curated.csv` and the nine drugs (PubChem CIDs, molecular weights) to `data/reference/drugs.csv`: the first real, cited human PK shipped with ComboTrans.
 * Database: Alembic migrations (`combotrans db current|upgrade|history`). Revision 0001 is
   the schema 1.0 baseline; existing databases are stamped and upgraded with their data.
   Revision 0002 (schema 1.1) makes names, labels and free-text columns unbounded `TEXT`:
