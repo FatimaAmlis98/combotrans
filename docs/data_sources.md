@@ -18,7 +18,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | PubChem | API | (molecular weights) | Reachable; MW must be recorded with source in drugs.csv |
 | openFDA drug labels | API (cached) | `pharmacokinetics/label_curation.py` | **Curation aid only**: lists candidate PK values with label provenance for review; never writes PK values |
 | DailyMed SPL documents | API (cached) | `pharmacokinetics/label_curation.py` | Fallback when openFDA has no label for a name (e.g. crizotinib); pharmacokinetics section read by its LOINC code (43682-4) |
-| Human PK (labels, regulatory reviews, PK papers, NCATS Inxight) | manual curation | `ingestion/pharmacokinetics.py` | **No real records shipped** |
+| Human PK (labels, regulatory reviews, PK papers, NCATS Inxight) | manual curation | `ingestion/pharmacokinetics.py` | 9 drugs from FDA labels, verified 2026-12-12 (`pk_review/VERIFICATION.md`) |
 
 ## NCI-ALMANAC
 * URL: https://wiki.nci.nih.gov/download/attachments/338237347/ComboDrugGrowth_Nov2017.zip
