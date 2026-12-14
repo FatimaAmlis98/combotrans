@@ -72,3 +72,18 @@ def test_gap_counterfactual_and_ranking():
     g_bio = make_gap(GapCategory.MISSING_BIOLOGICAL_CONTEXT, "y", d)
     assert g_sel.could_change_conclusion and not g_bio.could_change_conclusion
     assert prioritise([g_bio, g_sel])[0].category == GapCategory.MISSING_NORMAL_CELL
+
+
+def test_efficacy_dimension_handles_metric_with_no_scored_cells():
+    """A metric can be available yet score no dose cell (e.g. Loewe on a 3x3 ALMANAC grid)."""
+    from combotrans.efficacy.engine import run_efficacy
+    from combotrans.evidence.dimensions import efficacy_dimension
+    from combotrans.workflow import Workspace
+
+    ws = Workspace.load_demo()
+    r = ws.combinations().iloc[0]
+    eff = run_efficacy(ws.data, r.drug_a, r.drug_b, r.cell_line, bootstrap=False)
+    eff.synergy_summary["loewe"] = {"available": True, "mean": None, "n_cells_scored": 0,
+                                    "bootstrap": {"estimable": False, "warnings": []}}
+    d = efficacy_dimension(eff)
+    assert any(u.startswith("loewe: not estimable") for u in d.uncertainty)
