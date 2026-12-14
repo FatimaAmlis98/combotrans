@@ -29,4 +29,6 @@ Changes require a new rule-set version and are reported as deviations.
 
 ## Current status
 The infrastructure is implemented and validated for data handling (NCI-ALMANAC V1/V2).
-H1–H4 have **not** been tested on real data; see [validation](validation.md).
+H1 was run on NCI-ALMANAC on 2026-12-14 (15/201 synergistic matrices with limiting ratio
+> 10, 7.5 %, Wilson 95 % CI 4.6–11.9 %; see [validation §2f](validation.md), including the
+operational choices reported as a deviation). H2–H4 have **not** been tested on real data.

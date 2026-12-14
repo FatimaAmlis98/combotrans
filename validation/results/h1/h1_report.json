@@ -1,0 +1,82 @@
+{
+  "hypothesis": "H1",
+  "definition": "Proportion of combination dose matrices with mean Bliss or ZIP > 10.0 pp and curated Cmax for both drugs whose limiting ratio (most favourable cell with inhibition >= 50 %) exceeds 10.0; unbound Cmax where available, total otherwise.",
+  "dataset": "nci_almanac",
+  "software_version": "0.1.0",
+  "rule_set_version": "1.0.0",
+  "run_timestamp": "2026-12-14T04:54:13.199503+00:00",
+  "counts": {
+    "matrices_total": 2058,
+    "pairs_total": 36,
+    "matrices_with_pk_both": 836,
+    "pairs_with_pk_both": 15,
+    "matrices_synergistic": 454,
+    "matrices_synergistic_by_bliss": 454,
+    "matrices_synergistic_by_zip": 96,
+    "matrices_in_population": 201,
+    "population_without_effective_cell": 0,
+    "zip_unavailable_in_pk_matrices": 645
+  },
+  "primary": {
+    "k": 15,
+    "n": 201,
+    "proportion": 0.07462686567164178,
+    "wilson95": [
+      0.045743524234268466,
+      0.11946453016114011
+    ]
+  },
+  "limiting_ratio_distribution": {
+    "count": 201.0,
+    "mean": 10.90690191027211,
+    "std": 97.8560231478597,
+    "min": 0.06053571428571427,
+    "10%": 0.07018356164383562,
+    "25%": 0.11714601769911495,
+    "50%": 6.053571428571427,
+    "75%": 6.053571428571427,
+    "90%": 6.053571428571427,
+    "max": 1390.2877697841716
+  },
+  "comparison_basis_counts": {
+    "unbound_cmax/unbound_cmax": 113,
+    "unbound_cmax/total_cmax": 82,
+    "total_cmax/unbound_cmax": 6
+  },
+  "sensitivity": {
+    "S1_pair_level_all_matrices_gt10": {
+      "k": 5,
+      "n": 14,
+      "proportion": 0.35714285714285715,
+      "wilson95": [
+        0.16344731650094954,
+        0.6123557707570447
+      ]
+    },
+    "S2_efficacy_supported_only": {
+      "k": 15,
+      "n": 201,
+      "proportion": 0.07462686567164178,
+      "wilson95": [
+        0.045743524234268466,
+        0.11946453016114011
+      ]
+    },
+    "S3_synergistic_effective_cell": {
+      "k": 15,
+      "n": 201,
+      "proportion": 0.07462686567164178,
+      "wilson95": [
+        0.045743524234268466,
+        0.11946453016114011
+      ]
+    }
+  },
+  "limitations": [
+    "Matrices of the same drug pair across NCI-60 lines are not independent; the Wilson CI treats them as independent (S1 gives the pair-level view).",
+    "ALMANAC dose matrices are 3x3 (4x4 with monotherapy); the most favourable effective cell is limited to tested concentrations.",
+    "ZIP needs acceptable monotherapy fits; where unavailable, selection is by Bliss.",
+    "Plasma Cmax vs nominal in-vitro concentration; tumour exposure, media protein binding and exposure duration are not accounted for.",
+    "Exposure duration is not stored per row in the ALMANAC file."
+  ]
+}

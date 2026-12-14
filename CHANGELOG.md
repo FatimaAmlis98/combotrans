@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+* H1 run on NCI-ALMANAC (`scripts/run_h1.py`, results in `validation/results/h1/`, docs/validation.md §2f): 15/201 matrices with mean Bliss/ZIP > 10 pp and curated Cmax for both drugs have a limiting ratio > 10 (7.5 %, Wilson 95 % CI 4.6–11.9 %); all 15 contain axitinib. Pair level: 5/14.
 * Fix: drugs in processed files are now renamed to registry canonical names when a workspace loads (`workflow.canonicalize_drugs`, pairs re-oriented). NCI-ALMANAC rows keep `NSC<id>` identifiers while PK, targets and molecular weights are keyed by name, so before this no ALMANAC combination could meet its curated PK. `data/reference/drugs.csv` now carries the NSC ids of the nine PK drugs (checked against NCI ComboCompoundNames and PubChem).
 * PK review: the 22 draft label rows were checked against DailyMed (`data/reference/pk_review/VERIFICATION.md`, `pk_curated_VERIFIED.csv`). Cisplatin binding (platinum, not parent) and paclitaxel binding (nab-paclitaxel label) rejected; conventional paclitaxel label added; axitinib AUC0–24 excluded; dose, regimen and matrix fields corrected. After curator sign-off (2026-12-12) the 24 accepted rows were copied to `data/reference/pk_curated.csv` and the nine drugs (PubChem CIDs, molecular weights) to `data/reference/drugs.csv`: the first real, cited human PK shipped with ComboTrans.
 * Database: Alembic migrations (`combotrans db current|upgrade|history`). Revision 0001 is
