@@ -246,6 +246,47 @@ may share a batch, so this is plate-to-plate rather than fully independent relia
 
 Script: `scripts/validate_thresholds.py`; output `validation/results/thresholds_validation.json`.
 
+## 2f. H1 on NCI-ALMANAC: synergy vs human exposure (2026-12-14)
+
+`scripts/run_h1.py --dataset nci_almanac --out validation/results/h1`; inputs are the
+checksummed ALMANAC file filtered to the nine drugs with curated PK (NSC ids in
+`data/reference/drugs.csv`), rule set 1.0.0, curated PK as of 2026-12-12.
+
+**Operational choices made at analysis time** (the protocol table names population, outcome
+and CI only; these were fixed before results were seen but not in a dated addendum, so
+they are reported as a deviation): the unit is one dose matrix (drug pair × cell line);
+"Bliss/ZIP > 10 pp" is the matrix mean; the limiting ratio is that of the most favourable
+cell with mean inhibition ≥ 50 % (the exposure engine's definition), against unbound Cmax
+where available and total Cmax otherwise.
+
+| | k / n | proportion | Wilson 95 % CI |
+|---|---|---|---|
+| **Primary**: matrices with limiting ratio > 10 | 15 / 201 | 7.5 % | 4.6–11.9 % |
+| S1 pair level (all qualifying matrices > 10) | 5 / 14 | 36 % | 16–61 % |
+| S2 efficacy status `supported` only | 15 / 201 | 7.5 % | 4.6–11.9 % |
+| S3 most favourable *synergistic* effective cell | 15 / 201 | 7.5 % | 4.6–11.9 % |
+| S4 total Cmax for both drugs (no binding correction) | 1 / 201 | 0.5 % | 0.1–2.8 % |
+
+Flow: 2,058 matrices (36 pairs) → 836 with Cmax for both drugs (15 pairs; cisplatin,
+crizotinib and docetaxel have no curated Cmax) → 201 with mean synergy > 10 pp (all by
+Bliss; ZIP was unavailable in 645 of 836 matrices because a monotherapy fit was not
+acceptable, and never added a matrix Bliss had not). Every matrix in the population had an
+effective cell. All 201 comparisons use unbound Cmax for at least one drug; 113 for both.
+
+Reading: the result is driven by the tested concentration ranges rather than by synergy.
+All 15 matrices > 10 contain axitinib, whose lowest ALMANAC concentration (0.01 µM) is
+already 13.9× its unbound Cmax (0.00072 µM, 99 % bound); no other pair exceeded 10 in any
+cell line. 158/201 qualifying matrices contain bortezomib. Matrices of one pair across
+NCI-60 lines are not independent, so the primary CI is too narrow; S1 (14 pairs) gives the
+pair-level view. Where total Cmax was used, the true unbound ratio is larger, so 7.5 % is
+a lower bound with respect to that choice. S2 is identical by construction (`supported`
+requires synergy); S3 changed the limiting ratio in 23 % of matrices but no classification.
+S4 shows how much rests on protein binding: axitinib's fu of 0.01 comes from the label's
+"> 99 %" binding, so its unbound Cmax is an upper bound and the 13.9× ratio a lower bound.
+Against total Cmax (0.072 µM) its lowest tested dose is 0.14×, and only one matrix stays
+above 10 (axitinib + bortezomib, where the only effective cell needs 1 µM axitinib).
+Outputs: `validation/results/h1/h1_report.json`, `h1_matrices.csv`, `h1_pairs.csv`.
+
 ## 3. Workflow validation on synthetic scenarios
 
 Six deterministic synthetic scenarios (`data/demo`, labelled synthetic) exercise every
