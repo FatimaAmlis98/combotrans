@@ -1,0 +1,3784 @@
+{
+  "hypothesis": "H4",
+  "pre_specification": "docs/validation_protocol.md Addendum E",
+  "dataset": "nci_almanac",
+  "software_version": "0.1.0",
+  "rule_set_version": "1.0.0",
+  "run_timestamp": "2026-12-14T05:50:29.019143+00:00",
+  "primary_pk_both": {
+    "n_matrices": 836,
+    "n_pairs": 15,
+    "kendall_tau_b": 0.39856636418176716,
+    "p_value_naive": 1.753685260930197e-45,
+    "tau_cluster_bootstrap95": [
+      0.147647113901225,
+      0.5478967578429577
+    ],
+    "n_bootstrap_estimable": 2000,
+    "interpretation_rule_met_upper_bound_below_0_5": false,
+    "top_third": {
+      "k_demoted": 50,
+      "n": 278,
+      "proportion": 0.17985611510791366,
+      "wilson95": [
+        0.13916908334506453,
+        0.229270177839115
+      ],
+      "bliss_cutoff": 2.2791428888888925
+    },
+    "category_counts": {
+      "limited_or_conflicting_evidence": 482,
+      "context_dependent_evidence": 347,
+      "promising_but_incomplete_evidence": 7
+    },
+    "category_by_dimension_status": [
+      {
+        "category": "context_dependent_evidence",
+        "efficacy_status": "active_not_synergistic",
+        "exposure_status": "context_dependent",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 166
+      },
+      {
+        "category": "context_dependent_evidence",
+        "efficacy_status": "active_not_synergistic",
+        "exposure_status": "supports_compatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 1
+      },
+      {
+        "category": "context_dependent_evidence",
+        "efficacy_status": "supported",
+        "exposure_status": "context_dependent",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 180
+      },
+      {
+        "category": "limited_or_conflicting_evidence",
+        "efficacy_status": "active_not_synergistic",
+        "exposure_status": "suggests_incompatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 84
+      },
+      {
+        "category": "limited_or_conflicting_evidence",
+        "efficacy_status": "not_supported",
+        "exposure_status": "context_dependent",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 383
+      },
+      {
+        "category": "limited_or_conflicting_evidence",
+        "efficacy_status": "supported",
+        "exposure_status": "suggests_incompatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 15
+      },
+      {
+        "category": "promising_but_incomplete_evidence",
+        "efficacy_status": "supported",
+        "exposure_status": "supports_compatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 7
+      }
+    ],
+    "demoted": [
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 47.5591111111111,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SR",
+        "bliss_mean": 47.22511138888889,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 40.434218664444444,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 34.36011111111112,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "vorinostat",
+        "cell_line": "SR",
+        "bliss_mean": 33.52076540555555,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 30.350095114444443,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "K-562",
+        "bliss_mean": 26.86007872777778,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 25.501128400000002,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HS 578T",
+        "bliss_mean": 21.572877573333333,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 18.00589630666667,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "temozolomide",
+        "cell_line": "SR",
+        "bliss_mean": 17.615424750000003,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 17.151069155555554,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 16.559988611111116,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 15.019555555555558,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "DU-145",
+        "bliss_mean": 10.644666666666673,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "temozolomide",
+        "cell_line": "HOP-62",
+        "bliss_mean": 9.802533555555556,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "temozolomide",
+        "cell_line": "K-562",
+        "bliss_mean": 9.382973555555557,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 9.081555555555553,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SN12C",
+        "bliss_mean": 8.406125621111109,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HCT-15",
+        "bliss_mean": 7.828954594444444,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "vorinostat",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 7.766231867777773,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 7.606288781111116,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "RXF 393",
+        "bliss_mean": 7.326542415555559,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "COLO 205",
+        "bliss_mean": 6.768111111111116,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 6.423300365555556,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 5.31116513777778,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 5.290920005555552,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "IGROV1",
+        "bliss_mean": 5.251111111111113,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "U251",
+        "bliss_mean": 5.182136871111114,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "UO-31",
+        "bliss_mean": 4.22844238888889,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "UACC-62",
+        "bliss_mean": 4.183499125555554,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "MCF7",
+        "bliss_mean": 4.171567499999999,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "COLO 205",
+        "bliss_mean": 4.0505092222222245,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 3.9628888888888887,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "A498",
+        "bliss_mean": 3.8272719777777757,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 3.5893333333333337,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 3.572765872222222,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "vorinostat",
+        "cell_line": "MCF7",
+        "bliss_mean": 3.5311780555555567,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 3.471866077777773,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-MEL-28",
+        "bliss_mean": 3.2433333333333376,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "SR",
+        "bliss_mean": 3.23492592777778,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HT29",
+        "bliss_mean": 3.139670822222223,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 3.1270055822222176,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H226",
+        "bliss_mean": 3.1057302133333313,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 2.972539542222216,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 2.9038623466666724,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "786-0",
+        "bliss_mean": 2.7341111111111145,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "vorinostat",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 2.679429663333335,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 2.30015915555555,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "temozolomide",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 2.2791428888888925,
+        "category": "limited_or_conflicting_evidence"
+      }
+    ]
+  },
+  "secondary_all": {
+    "n_matrices": 2058,
+    "n_pairs": 36,
+    "kendall_tau_b": 0.0119125233272001,
+    "p_value_naive": 0.4888486404433101,
+    "tau_cluster_bootstrap95": [
+      -0.18518002905728995,
+      0.21226556911750188
+    ],
+    "n_bootstrap_estimable": 2000,
+    "interpretation_rule_met_upper_bound_below_0_5": true,
+    "top_third": {
+      "k_demoted": 461,
+      "n": 686,
+      "proportion": 0.6720116618075802,
+      "wilson95": [
+        0.6360065964816863,
+        0.7061009949969661
+      ],
+      "bliss_cutoff": 2.6811111111111083
+    },
+    "category_counts": {
+      "insufficient_evidence": 1222,
+      "limited_or_conflicting_evidence": 482,
+      "context_dependent_evidence": 347,
+      "promising_but_incomplete_evidence": 7
+    },
+    "category_by_dimension_status": [
+      {
+        "category": "context_dependent_evidence",
+        "efficacy_status": "active_not_synergistic",
+        "exposure_status": "context_dependent",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 166
+      },
+      {
+        "category": "context_dependent_evidence",
+        "efficacy_status": "active_not_synergistic",
+        "exposure_status": "supports_compatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 1
+      },
+      {
+        "category": "context_dependent_evidence",
+        "efficacy_status": "supported",
+        "exposure_status": "context_dependent",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 180
+      },
+      {
+        "category": "insufficient_evidence",
+        "efficacy_status": "active_not_synergistic",
+        "exposure_status": "insufficient_pk_evidence",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 484
+      },
+      {
+        "category": "insufficient_evidence",
+        "efficacy_status": "not_supported",
+        "exposure_status": "insufficient_pk_evidence",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 484
+      },
+      {
+        "category": "insufficient_evidence",
+        "efficacy_status": "supported",
+        "exposure_status": "insufficient_pk_evidence",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 254
+      },
+      {
+        "category": "limited_or_conflicting_evidence",
+        "efficacy_status": "active_not_synergistic",
+        "exposure_status": "suggests_incompatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 84
+      },
+      {
+        "category": "limited_or_conflicting_evidence",
+        "efficacy_status": "not_supported",
+        "exposure_status": "context_dependent",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 383
+      },
+      {
+        "category": "limited_or_conflicting_evidence",
+        "efficacy_status": "supported",
+        "exposure_status": "suggests_incompatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 15
+      },
+      {
+        "category": "promising_but_incomplete_evidence",
+        "efficacy_status": "supported",
+        "exposure_status": "supports_compatibility",
+        "selectivity_status": "insufficient_evidence",
+        "reproducibility_status": "single_study",
+        "n": 7
+      }
+    ],
+    "demoted": [
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SR",
+        "bliss_mean": 59.812444444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SR",
+        "bliss_mean": 57.85763933333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 57.56731777777779,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 53.65241355555557,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 53.03820944444443,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 52.62,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 52.08304466666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 52.03847211111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SR",
+        "bliss_mean": 51.952299555555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 51.84225777777777,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 51.22358222222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 50.97222222222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 50.66791666666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 49.73979111111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "SR",
+        "bliss_mean": 48.74333333333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 48.655036222222215,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SR",
+        "bliss_mean": 48.317668912222224,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 47.5591111111111,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "786-0",
+        "bliss_mean": 47.37591733333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SR",
+        "bliss_mean": 47.22511138888889,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 45.81683511111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 44.92508337777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 44.847047777777775,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "IGROV1",
+        "bliss_mean": 44.62534499999999,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "vorinostat",
+        "cell_line": "SR",
+        "bliss_mean": 44.08536024777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "SR",
+        "bliss_mean": 43.641484000000005,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "temozolomide",
+        "cell_line": "SR",
+        "bliss_mean": 43.50189133888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "SR",
+        "bliss_mean": 43.33432988888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 42.71670055555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 42.67922906888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 42.46264677777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "ACHN",
+        "bliss_mean": 42.364854333333334,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SF-268",
+        "bliss_mean": 40.48789466666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 40.434218664444444,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HOP-92",
+        "bliss_mean": 40.296711111111115,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "RXF 393",
+        "bliss_mean": 39.76754444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 39.316480000000006,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 38.39802222222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 38.362222222222215,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 37.81196533333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 37.44536044444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 37.29364933333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 36.63665177777777,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 36.50666666666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "NCI-H226",
+        "bliss_mean": 36.147359111111115,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 35.994666666666674,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "UACC-62",
+        "bliss_mean": 35.69931266666666,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 35.37873777777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SR",
+        "bliss_mean": 35.013333333333335,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "U251",
+        "bliss_mean": 34.68353144444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 34.60653163333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 34.36011111111112,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "DU-145",
+        "bliss_mean": 34.23294466666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "vorinostat",
+        "cell_line": "SR",
+        "bliss_mean": 33.52076540555555,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SF-295",
+        "bliss_mean": 33.317991111111105,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "SR",
+        "bliss_mean": 32.83253562000001,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 32.81788022222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SF-539",
+        "bliss_mean": 32.57,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 32.55790699999999,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "UO-31",
+        "bliss_mean": 32.360035666666676,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "IGROV1",
+        "bliss_mean": 32.08718155555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 31.77036444444444,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "MDA-MB-231/ATCC",
+        "bliss_mean": 31.63977777777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 31.516051555555563,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "SR",
+        "bliss_mean": 31.388937523333336,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 31.305972222222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "SR",
+        "bliss_mean": 31.258210222222218,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 31.222895555555553,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SR",
+        "bliss_mean": 31.170821505555562,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 31.117,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 30.923169333333338,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HS 578T",
+        "bliss_mean": 30.420784444444443,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 30.350095114444443,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HCC-2998",
+        "bliss_mean": 30.345779111111117,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 30.343048000000003,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 29.840933666666658,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SN12C",
+        "bliss_mean": 29.831445555555547,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 29.748587777777768,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 29.645608888888887,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 29.567170544444448,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "HCC-2998",
+        "bliss_mean": 29.534444444444446,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "BT-549",
+        "bliss_mean": 29.509137555555565,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "T-47D",
+        "bliss_mean": 29.415416888888885,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "K-562",
+        "bliss_mean": 29.405205016666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 29.207726222222234,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SW-620",
+        "bliss_mean": 29.158753777777772,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 28.932222222222233,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SNB-75",
+        "bliss_mean": 28.91556266666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 28.879122666666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 28.785693777777787,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 28.567348,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "A549/ATCC",
+        "bliss_mean": 28.445555555555554,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "TK-10",
+        "bliss_mean": 28.419852555555558,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 28.395844222222227,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "UACC-257",
+        "bliss_mean": 28.33227133333334,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 28.300666666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 28.287130222222224,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 28.12222222222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HOP-62",
+        "bliss_mean": 27.911283333333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "KM12",
+        "bliss_mean": 27.744144333333338,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 27.737386111111125,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 27.542756222222227,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 27.386527777777783,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HCT-116",
+        "bliss_mean": 27.371867333333327,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "SF-539",
+        "bliss_mean": 27.19064833333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 27.123444444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SF-268",
+        "bliss_mean": 26.923893444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "K-562",
+        "bliss_mean": 26.86007872777778,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "U251",
+        "bliss_mean": 26.557560666666664,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "DU-145",
+        "bliss_mean": 26.552607111111108,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 26.51222222222221,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "DU-145",
+        "bliss_mean": 26.49409822222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 26.493626666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SK-MEL-28",
+        "bliss_mean": 26.42720344444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 26.387755000000002,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 26.379999999999995,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "OVCAR-5",
+        "bliss_mean": 25.914547111111116,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 25.82547755555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 25.810519999999997,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "M14",
+        "bliss_mean": 25.68900422222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 25.65555555555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 25.544320000000003,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 25.501128400000002,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 25.03719622222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "crizotinib",
+        "cell_line": "SR",
+        "bliss_mean": 24.95534024111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "HOP-92",
+        "bliss_mean": 24.84057777777777,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 24.606823222222218,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "UACC-257",
+        "bliss_mean": 24.52027022222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "ACHN",
+        "bliss_mean": 24.05295955555556,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 24.032932111111112,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 24.00935822222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 23.967276000000005,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "ACHN",
+        "bliss_mean": 23.873352333333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "RXF 393",
+        "bliss_mean": 23.826748444444448,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "K-562",
+        "bliss_mean": 23.65155444444444,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "RXF 393",
+        "bliss_mean": 23.61756088888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 23.456,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 23.401855111111118,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 23.15888888888888,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 23.014466888888894,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 22.829817111111108,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 22.648607111111115,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 22.63888888888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SK-MEL-28",
+        "bliss_mean": 22.594122666666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "COLO 205",
+        "bliss_mean": 22.538119999999992,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "EKVX",
+        "bliss_mean": 22.332929777777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 22.18015955555556,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "HS 578T",
+        "bliss_mean": 21.843013666666664,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 21.816666666666663,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "PC-3",
+        "bliss_mean": 21.809222222222218,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "UO-31",
+        "bliss_mean": 21.64988133333334,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 21.633621111111115,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 21.60053333333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HS 578T",
+        "bliss_mean": 21.572877573333333,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 21.42640622222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 21.284519444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "crizotinib",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 20.97522222222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SF-295",
+        "bliss_mean": 20.622396,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-268",
+        "bliss_mean": 20.377142222222226,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "786-0",
+        "bliss_mean": 20.36922944444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "HT29",
+        "bliss_mean": 20.345555555555553,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "K-562",
+        "bliss_mean": 20.246666666666666,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "IGROV1",
+        "bliss_mean": 20.202885555555557,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-268",
+        "bliss_mean": 20.063656888888886,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 20.04235702222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "K-562",
+        "bliss_mean": 20.00838490333334,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "786-0",
+        "bliss_mean": 19.969091111111123,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 19.61182222222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 19.002692222222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "UACC-62",
+        "bliss_mean": 18.773463666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 18.682142000000002,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 18.280657414444438,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 18.25486111111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "786-0",
+        "bliss_mean": 18.21827311111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "HCC-2998",
+        "bliss_mean": 18.206228888888887,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "A498",
+        "bliss_mean": 18.18875911111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "KM12",
+        "bliss_mean": 18.166424111111105,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 18.00589630666667,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "vorinostat",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 17.976888888888887,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 17.829143333333338,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "786-0",
+        "bliss_mean": 17.66621155555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 17.630257777777782,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "temozolomide",
+        "cell_line": "SR",
+        "bliss_mean": 17.615424750000003,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 17.578586777777772,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 17.520333333333326,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 17.482404666666664,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HCT-15",
+        "bliss_mean": 17.44501188888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 17.296666666666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 17.151069155555554,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 17.15,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 17.11141993333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 16.986888888888885,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "A549/ATCC",
+        "bliss_mean": 16.64621922222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 16.559988611111116,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "M14",
+        "bliss_mean": 16.40536355555556,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "IGROV1",
+        "bliss_mean": 16.346647777777783,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 16.288246,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "IGROV1",
+        "bliss_mean": 16.27609866666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SNB-19",
+        "bliss_mean": 16.18621444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 16.10111111111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 15.297405999999999,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 15.256470988888882,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "ACHN",
+        "bliss_mean": 15.24064066666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 15.237767111111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "HT29",
+        "bliss_mean": 15.090753222222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 15.019555555555558,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HS 578T",
+        "bliss_mean": 15.003260135555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 14.623720846666664,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "SK-OV-3",
+        "bliss_mean": 14.538888888888891,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "KM12",
+        "bliss_mean": 14.519438222222224,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "COLO 205",
+        "bliss_mean": 14.490288,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 14.468138666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "U251",
+        "bliss_mean": 14.29803144444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "DU-145",
+        "bliss_mean": 14.25555555555556,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 14.191111111111105,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "SF-268",
+        "bliss_mean": 14.149213555555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 14.100148888888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "HT29",
+        "bliss_mean": 13.935730999999995,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 13.859615999999995,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "HCC-2998",
+        "bliss_mean": 13.800753777777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "temozolomide",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 13.77988888888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "K-562",
+        "bliss_mean": 13.75216722222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "MDA-MB-435",
+        "bliss_mean": 13.705587555555553,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 13.663333333333334,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "RXF 393",
+        "bliss_mean": 13.637930555555553,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "DU-145",
+        "bliss_mean": 13.56416988888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 13.437777777777782,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-231/ATCC",
+        "bliss_mean": 13.421532777777779,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SW-620",
+        "bliss_mean": 13.320034444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SN12C",
+        "bliss_mean": 13.291889444444447,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SK-OV-3",
+        "bliss_mean": 13.240606999999999,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "ACHN",
+        "bliss_mean": 13.148888888888894,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-268",
+        "bliss_mean": 13.020085555555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "786-0",
+        "bliss_mean": 12.96998833333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 12.931238666666673,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 12.906966000000004,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "HOP-92",
+        "bliss_mean": 12.865064888888881,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "MCF7",
+        "bliss_mean": 12.861212444444442,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "SF-268",
+        "bliss_mean": 12.736666666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "HOP-62",
+        "bliss_mean": 12.731400888888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "ACHN",
+        "bliss_mean": 12.555555555555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "HS 578T",
+        "bliss_mean": 12.465406666666674,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "DU-145",
+        "bliss_mean": 12.42283366666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "UACC-62",
+        "bliss_mean": 12.412298444444442,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "PC-3",
+        "bliss_mean": 12.320182222222225,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HS 578T",
+        "bliss_mean": 12.280354324444444,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 12.102222222222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 12.072374000000005,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 11.61289333333334,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "vorinostat",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 11.533555555555559,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "UACC-62",
+        "bliss_mean": 11.230572111111114,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-5",
+        "bliss_mean": 11.181164444444443,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "HS 578T",
+        "bliss_mean": 11.029227222222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "SR",
+        "bliss_mean": 10.746505333333337,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 10.719811111111104,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "U251",
+        "bliss_mean": 10.705357777777781,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "BT-549",
+        "bliss_mean": 10.65666666666666,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "DU-145",
+        "bliss_mean": 10.644666666666673,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "UACC-62",
+        "bliss_mean": 10.540000000000001,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "U251",
+        "bliss_mean": 10.512456000000002,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "DU-145",
+        "bliss_mean": 10.460666666666672,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-5",
+        "bliss_mean": 10.43819195555556,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 10.409087666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "cisplatin",
+        "cell_line": "CAKI-1",
+        "bliss_mean": 10.404260666666671,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "NCI/ADR-RES",
+        "bliss_mean": 10.234175555555558,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "ACHN",
+        "bliss_mean": 10.18297488888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "SF-295",
+        "bliss_mean": 10.022471111111116,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "vorinostat",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 10.008849615555558,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 9.962810444444449,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "DU-145",
+        "bliss_mean": 9.826524666666664,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "temozolomide",
+        "cell_line": "HOP-62",
+        "bliss_mean": 9.802533555555556,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "cisplatin",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 9.789222222222227,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "SNB-75",
+        "bliss_mean": 9.465555555555554,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "temozolomide",
+        "cell_line": "K-562",
+        "bliss_mean": 9.382973555555557,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "RXF 393",
+        "bliss_mean": 9.341982777777776,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 9.316666666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "UACC-62",
+        "bliss_mean": 9.302061000000002,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 9.132718151111106,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 9.081555555555553,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 8.912275111111109,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 8.857777777777782,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 8.855555555555554,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "HS 578T",
+        "bliss_mean": 8.774692222222221,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "K-562",
+        "bliss_mean": 8.665710142222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "MDA-MB-231/ATCC",
+        "bliss_mean": 8.630066999999999,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "HS 578T",
+        "bliss_mean": 8.601888888888888,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "HT29",
+        "bliss_mean": 8.51686622222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SN12C",
+        "bliss_mean": 8.406125621111109,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 8.355555555555553,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "786-0",
+        "bliss_mean": 8.249065777777778,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SN12C",
+        "bliss_mean": 8.244806635555552,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "TK-10",
+        "bliss_mean": 8.13832491666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 8.136571111111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 8.112222222222224,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 7.971349915555558,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HCT-15",
+        "bliss_mean": 7.828954594444444,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "IGROV1",
+        "bliss_mean": 7.78828722222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "vorinostat",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 7.766231867777773,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "SW-620",
+        "bliss_mean": 7.717777777777775,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "SR",
+        "bliss_mean": 7.6572237777777765,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 7.606288781111116,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "RXF 393",
+        "bliss_mean": 7.5454927233333375,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 7.540369228888886,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-5",
+        "bliss_mean": 7.3781889888888905,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SNB-19",
+        "bliss_mean": 7.338169035555554,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "RXF 393",
+        "bliss_mean": 7.326542415555559,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "HOP-92",
+        "bliss_mean": 7.2844805555555565,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 7.238740444444446,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "M14",
+        "bliss_mean": 7.180111111111112,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 7.0315311111111045,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "TK-10",
+        "bliss_mean": 6.982449138888898,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "T-47D",
+        "bliss_mean": 6.934664888888887,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "T-47D",
+        "bliss_mean": 6.839011111111116,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "COLO 205",
+        "bliss_mean": 6.768111111111116,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 6.758734322222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 6.742449137777772,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "COLO 205",
+        "bliss_mean": 6.662816073333335,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HCT-15",
+        "bliss_mean": 6.621471671111107,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "M14",
+        "bliss_mean": 6.6176666666666675,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "IGROV1",
+        "bliss_mean": 6.4752968888888915,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SNB-19",
+        "bliss_mean": 6.424439777777781,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-4",
+        "bliss_mean": 6.423300365555556,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HCC-2998",
+        "bliss_mean": 6.379385474444444,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "UO-31",
+        "bliss_mean": 6.357047911111096,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "COLO 205",
+        "bliss_mean": 6.332444444444435,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SNB-75",
+        "bliss_mean": 6.25330488888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "HL-60(TB)",
+        "bliss_mean": 6.138233861111112,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "HCT-15",
+        "bliss_mean": 6.108066666666669,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "BT-549",
+        "bliss_mean": 6.060448111111118,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "A498",
+        "bliss_mean": 6.02,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "T-47D",
+        "bliss_mean": 5.910866977777774,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "SN12C",
+        "bliss_mean": 5.835555555555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "HT29",
+        "bliss_mean": 5.813759333333331,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 5.758222222222224,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "OVCAR-5",
+        "bliss_mean": 5.694558666666669,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "COLO 205",
+        "bliss_mean": 5.66932090222222,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 5.660390151111113,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 5.645538444444441,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "SR",
+        "bliss_mean": 5.613333333333328,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "U251",
+        "bliss_mean": 5.5712755555555535,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "MCF7",
+        "bliss_mean": 5.507326666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "RXF 393",
+        "bliss_mean": 5.463894444444448,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "A498",
+        "bliss_mean": 5.456200176666669,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 5.400720224444441,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HCT-15",
+        "bliss_mean": 5.392500983333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "CAKI-1",
+        "bliss_mean": 5.341333333333334,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 5.336955656666662,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "HCT-116",
+        "bliss_mean": 5.316724111111109,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 5.31116513777778,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 5.290920005555552,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 5.255398268888881,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "IGROV1",
+        "bliss_mean": 5.2544598666666715,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "IGROV1",
+        "bliss_mean": 5.251111111111113,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "U251",
+        "bliss_mean": 5.182136871111114,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "HS 578T",
+        "bliss_mean": 5.107233333333331,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SK-MEL-28",
+        "bliss_mean": 5.102666666666664,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HT29",
+        "bliss_mean": 5.079037106666664,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "A549/ATCC",
+        "bliss_mean": 4.974134555555558,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HCT-15",
+        "bliss_mean": 4.952359155555557,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SK-MEL-28",
+        "bliss_mean": 4.906113888888886,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 4.848750555555563,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 4.82620228888889,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "CAKI-1",
+        "bliss_mean": 4.769475555555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "DU-145",
+        "bliss_mean": 4.731493704444449,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "T-47D",
+        "bliss_mean": 4.714131111111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "KM12",
+        "bliss_mean": 4.695832666666671,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H460",
+        "bliss_mean": 4.675924666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "crizotinib",
+        "cell_line": "T-47D",
+        "bliss_mean": 4.58398462333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 4.57393511333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SNB-19",
+        "bliss_mean": 4.44066355555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 4.430944111111115,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HCT-116",
+        "bliss_mean": 4.423771751111109,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-OV-3",
+        "bliss_mean": 4.397772555555559,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "UACC-257",
+        "bliss_mean": 4.387568555555551,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "K-562",
+        "bliss_mean": 4.3766666666666625,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "COLO 205",
+        "bliss_mean": 4.362098999999999,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HS 578T",
+        "bliss_mean": 4.341222222222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "HS 578T",
+        "bliss_mean": 4.338512444444447,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "786-0",
+        "bliss_mean": 4.31044504555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "CAKI-1",
+        "bliss_mean": 4.295479928888887,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 4.259680052222225,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "HOP-62",
+        "bliss_mean": 4.2362079999999995,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "UO-31",
+        "bliss_mean": 4.22844238888889,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 4.20794221111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "UACC-62",
+        "bliss_mean": 4.183499125555554,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "MCF7",
+        "bliss_mean": 4.171567499999999,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 4.171210001111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "IGROV1",
+        "bliss_mean": 4.106166666666668,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "OVCAR-5",
+        "bliss_mean": 4.100129379999999,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "SNB-75",
+        "bliss_mean": 4.082925895555558,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "paclitaxel",
+        "cell_line": "MDA-MB-468",
+        "bliss_mean": 4.078107777777781,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "TK-10",
+        "bliss_mean": 4.075030722222217,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "nilotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "COLO 205",
+        "bliss_mean": 4.0505092222222245,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "OVCAR-3",
+        "bliss_mean": 4.043846984444446,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "A498",
+        "bliss_mean": 4.030685302222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "OVCAR-8",
+        "bliss_mean": 3.9628888888888887,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "U251",
+        "bliss_mean": 3.958825111111113,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "NCI-H322M",
+        "bliss_mean": 3.911444444444447,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "A498",
+        "bliss_mean": 3.899033066666661,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "U251",
+        "bliss_mean": 3.8459910077777755,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "A498",
+        "bliss_mean": 3.8272719777777757,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "HCT-116",
+        "bliss_mean": 3.7855555555555562,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "UACC-62",
+        "bliss_mean": 3.7063387711111084,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "CCRF-CEM",
+        "bliss_mean": 3.698808978888885,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "A498",
+        "bliss_mean": 3.6523693333333327,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SNB-75",
+        "bliss_mean": 3.6076086611111173,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-MEL-5",
+        "bliss_mean": 3.5893333333333337,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 3.5828507777777725,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "nilotinib",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 3.572765872222222,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 3.553875111111104,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "vorinostat",
+        "cell_line": "MCF7",
+        "bliss_mean": 3.5311780555555567,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "PC-3",
+        "bliss_mean": 3.517158666666667,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "SF-268",
+        "bliss_mean": 3.490480077777774,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 3.4864351422222195,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 3.471866077777773,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "SF-539",
+        "bliss_mean": 3.4427996666666676,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 3.4287345422222186,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SK-OV-3",
+        "bliss_mean": 3.4219999999999993,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HT29",
+        "bliss_mean": 3.391538065555554,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 3.3854073622222227,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "MALME-3M",
+        "bliss_mean": 3.3850786666666743,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "UACC-257",
+        "bliss_mean": 3.3595817777777786,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "nilotinib",
+        "cell_line": "RPMI-8226",
+        "bliss_mean": 3.3370066666666673,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "HOP-62",
+        "bliss_mean": 3.3075555555555542,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "786-0",
+        "bliss_mean": 3.2565136022222214,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SK-MEL-28",
+        "bliss_mean": 3.2433333333333376,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "SK-MEL-2",
+        "bliss_mean": 3.2351434444444394,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "SR",
+        "bliss_mean": 3.23492592777778,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "vorinostat",
+        "cell_line": "M14",
+        "bliss_mean": 3.231421666666671,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "OVCAR-5",
+        "bliss_mean": 3.208611111111111,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "BT-549",
+        "bliss_mean": 3.2081111111111094,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "SW-620",
+        "bliss_mean": 3.1911426933333296,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 3.1767355555555534,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "HT29",
+        "bliss_mean": 3.139670822222223,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 3.130952682222223,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-295",
+        "bliss_mean": 3.1270055822222176,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "A498",
+        "bliss_mean": 3.1097048888888863,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "SNB-19",
+        "bliss_mean": 3.1066982222222226,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "NCI-H226",
+        "bliss_mean": 3.1057302133333313,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "MCF7",
+        "bliss_mean": 3.0845771288888937,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "NCI-H23",
+        "bliss_mean": 3.081825115555559,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "crizotinib",
+        "cell_line": "K-562",
+        "bliss_mean": 3.021281595555555,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "A549/ATCC",
+        "bliss_mean": 2.995316864444443,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "crizotinib",
+        "cell_line": "ACHN",
+        "bliss_mean": 2.9783951388888923,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "NCI-H522",
+        "bliss_mean": 2.972539542222216,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "MOLT-4",
+        "bliss_mean": 2.9623333333333375,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "vorinostat",
+        "cell_line": "SK-OV-3",
+        "bliss_mean": 2.9328120000000055,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "paclitaxel",
+        "cell_line": "SF-539",
+        "bliss_mean": 2.931130777777772,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "docetaxel",
+        "cell_line": "IGROV1",
+        "bliss_mean": 2.919000000000003,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "temozolomide",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 2.9114218888888894,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "vorinostat",
+        "cell_line": "DU-145",
+        "bliss_mean": 2.9074248277777825,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "bortezomib",
+        "cell_line": "LOX IMVI",
+        "bliss_mean": 2.9038623466666724,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "nilotinib",
+        "cell_line": "EKVX",
+        "bliss_mean": 2.8948888888888913,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "ACHN",
+        "bliss_mean": 2.8062415122222193,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "cisplatin",
+        "drug_b": "docetaxel",
+        "cell_line": "HOP-92",
+        "bliss_mean": 2.795013333333333,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "docetaxel",
+        "drug_b": "nilotinib",
+        "cell_line": "IGROV1",
+        "bliss_mean": 2.7900000000000014,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "docetaxel",
+        "cell_line": "SN12C",
+        "bliss_mean": 2.7844444444444445,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "bortezomib",
+        "drug_b": "crizotinib",
+        "cell_line": "786-0",
+        "bliss_mean": 2.7723973722222217,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "axitinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "786-0",
+        "bliss_mean": 2.7341111111111145,
+        "category": "limited_or_conflicting_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "docetaxel",
+        "cell_line": "MDA-MB-231/ATCC",
+        "bliss_mean": 2.709373333333336,
+        "category": "insufficient_evidence"
+      },
+      {
+        "drug_a": "crizotinib",
+        "drug_b": "paclitaxel",
+        "cell_line": "RXF 393",
+        "bliss_mean": 2.7081812155555602,
+        "category": "insufficient_evidence"
+      }
+    ]
+  }
+}
