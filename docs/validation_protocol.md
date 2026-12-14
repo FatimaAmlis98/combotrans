@@ -270,3 +270,45 @@ date, so V10 estimates plate-to-plate rather than fully independent reliability.
 the selection caveat of V8 (validation combinations chosen from the original screen).
 
 Script: `scripts/validate_thresholds.py`; outputs `validation/results/thresholds_*`.
+
+# Addendum E (pre-specified 2026-12-14, before H4 was run)
+
+Already seen at this point: the H1 results (docs/validation.md §2f), i.e. per-matrix mean
+Bliss/ZIP, efficacy status, exposure limiting ratios and status for the 2,058 ALMANAC
+matrices of the nine PK drugs. No translational category of any real combination has been
+computed. Seen earlier: V5/V7/V8 cross- and within-laboratory replication.
+
+## H4 — Does translational assessment re-prioritise synergy-only rankings?
+
+**Data and units.** NCI-ALMANAC (checksummed, filtered to the nine drugs with curated PK as
+for H1); unit = one dose matrix (drug pair × cell line, cancer model). Rule set 1.0.0,
+curated PK as of 2026-12-12; no normal-model data, external evidence or trials are present,
+so selectivity is insufficient by construction for every unit.
+
+**Populations.** Primary: the 836 matrices whose two drugs both have curated Cmax (otherwise
+the exposure dimension is insufficient by construction and the category is uninformative).
+Secondary: all 2,058 matrices.
+
+**Category.** `workflow.assess_combination(ws, drug_a, drug_b, cell_line)` (bootstrap off;
+ALMANAC units have one biological replicate), mapped to the ordinal score of
+`evidence.prioritization.CATEGORY_ORDER` (strong 5 … unclassified 0).
+
+**Endpoints.**
+1. Kendall τ-b between mean Bliss and category score, with a cluster bootstrap 95 % CI
+   (resampling drug pairs, 2,000 resamples, seed 20261214).
+2. Re-prioritisation: of the top third by mean Bliss, the number and proportion (Wilson 95 %
+   CI) with category score ≤ 2 (limited/conflicting or insufficient), listed.
+3. Descriptive: category distribution, and the dimension statuses driving each category.
+
+**Interpretation rule, fixed in advance.** If the upper 95 % bound of τ-b is below 0.5, the
+report states that the translational category is not a monotone function of synergy, i.e.
+the assessment re-prioritises synergy-only rankings. Because selectivity and reproducibility
+are insufficient for every ALMANAC unit, the category range is restricted; the report must
+say so and must not present the result as evidence about clinical value.
+
+## H2 and H3 status at this date
+H2 needs matched normal-model dose matrices; none of the integrated sources (ALMANAC,
+Sanger, O'Neil via DrugCombDB) contain any, so H2 is not run. H3's question is answered
+descriptively by V5, V7 and V8; a formal H3 (held-out concordance with random-effects I²)
+needs per-unit standard errors, which the committed V7 unit table does not hold, and is
+deferred until DrugCombDB can be downloaded again.

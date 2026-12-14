@@ -287,6 +287,45 @@ Against total Cmax (0.072 µM) its lowest tested dose is 0.14×, and only one ma
 above 10 (axitinib + bortezomib, where the only effective cell needs 1 µM axitinib).
 Outputs: `validation/results/h1/h1_report.json`, `h1_matrices.csv`, `h1_pairs.csv`.
 
+## 2g. H4 on NCI-ALMANAC: synergy-only vs translational ranking (2026-12-14; Addendum E)
+
+`scripts/run_h4.py --dataset nci_almanac --out validation/results/h4`; same input as H1.
+Running the full workflow on all 2,058 ALMANAC matrices first exposed a crash when a metric
+is available but scores no cell (Loewe on some 3×3 grids); fixed in
+`evidence/dimensions.py` with a regression test before the analysis was run to completion.
+
+| Population | n (pairs) | Kendall τ-b, Bliss vs category | cluster-bootstrap 95 % CI | top third demoted (score ≤ 2) |
+|---|---|---|---|---|
+| **Primary**: Cmax for both drugs | 836 (15) | **0.40** | 0.15–0.55 | 50 / 278, 18 % (Wilson 14–23 %) |
+| Secondary: all matrices | 2,058 (36) | 0.01 | −0.19–0.21 | 461 / 686, 67 % (64–71 %) |
+
+**Pre-specified rule: not met.** The upper bound of τ-b (0.55) is not below 0.5, so the
+report does not claim that the assessment re-prioritises synergy-only rankings. Synergy and
+category are moderately concordant, with clear exceptions.
+
+Categories in the primary population: context dependent 347, limited/conflicting 482,
+promising but incomplete 7, none strong (selectivity is insufficient and reproducibility is
+single-study for every unit, as stated in the addendum). What drives them:
+* limited/conflicting 383 from efficacy `not_supported` (mostly monotherapy fits below
+  R² 0.8 on 3-dose curves), 99 from exposure `suggests_incompatibility`;
+* the 50 demoted top-third matrices are all exposure-driven: 45 contain axitinib (30
+  axitinib + paclitaxel, Bliss up to 48 pp), whose incompatibility rests on its "> 99 %"
+  binding (H1 S4), and 5 nilotinib + paclitaxel/temozolomide;
+* the 7 "promising but incomplete" matrices are bortezomib + temozolomide (5 cell lines),
+  bortezomib + nilotinib (SK-MEL-2) and nilotinib + temozolomide (MOLT-4), Bliss 19–35 pp,
+  with exposure supporting compatibility.
+
+Caveats: the top third starts at a mean Bliss of only 2.3 pp (201 of 836 matrices exceed
+10 pp), so "top synergy" includes near-additive matrices; the secondary τ ≈ 0 is mostly
+mechanical (1,222 matrices are insufficient because a drug lacks PK); categories here vary
+only through efficacy and exposure. Outputs: `validation/results/h4/h4_report.json`,
+`h4_matrices.csv`.
+
+**H2 and H3.** H2 is not run: none of the integrated sources has normal-model matrices.
+H3 is addressed descriptively by V5, V7 and V8 (§2b–2d); the formal held-out analysis with
+random-effects I² is deferred until DrugCombDB per-unit data with standard errors can be
+downloaded again (Addendum E).
+
 ## 3. Workflow validation on synthetic scenarios
 
 Six deterministic synthetic scenarios (`data/demo`, labelled synthetic) exercise every

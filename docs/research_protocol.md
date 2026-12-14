@@ -31,4 +31,8 @@ Changes require a new rule-set version and are reported as deviations.
 The infrastructure is implemented and validated for data handling (NCI-ALMANAC V1/V2).
 H1 was run on NCI-ALMANAC on 2026-12-14 (15/201 synergistic matrices with limiting ratio
 > 10, 7.5 %, Wilson 95 % CI 4.6–11.9 %; 1/201 against total Cmax; see [validation §2f](validation.md), including the
-operational choices reported as a deviation). H2–H4 have **not** been tested on real data.
+operational choices reported as a deviation). H4 was run on 2026-12-14 as pre-specified in
+Addendum E of the validation protocol: τ-b 0.40 (cluster-bootstrap 95 % CI 0.15–0.55)
+between Bliss and category among 836 matrices with PK; 18 % of the top third demoted; the
+pre-specified re-prioritisation rule was not met (validation §2g). H2 is not testable
+(no normal-model data); H3 is covered descriptively by V5/V7/V8, formal analysis deferred.

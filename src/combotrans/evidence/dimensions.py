@@ -32,7 +32,10 @@ def efficacy_dimension(eff: EfficacyResult) -> DimensionAssessment:
     unc = []
     for k, s in eff.synergy_summary.items():
         b = s.get("bootstrap") or {}
-        if b.get("estimable"):
+        if s.get("available") and s.get("mean") is None:
+            unc.append(f"{k}: not estimable — no dose cell could be scored "
+                       f"({s.get('n_cells_scored', 0)} cells)")
+        elif b.get("estimable"):
             unc.append(f"{k}: mean {s['mean']:+.1f} (95% CI {b['ci_low']:+.1f} to "
                        f"{b['ci_high']:+.1f})")
         elif s.get("available"):
