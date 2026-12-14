@@ -13,7 +13,10 @@ Pre-specified sensitivity analyses (reported, not used to change the primary res
   > 10 only if every qualifying matrix does (the pair's most favourable cell line);
 * S2 QC: population restricted to matrices with efficacy status ``supported``;
 * S3 synergistic cell: limiting ratio of the most favourable effective cell that is itself
-  Bliss-synergistic (> 10 pp) instead of any effective cell.
+  Bliss-synergistic (> 10 pp) instead of any effective cell;
+* S4 total exposure: limiting ratio against total Cmax for both drugs (no protein-binding
+  correction), since unbound Cmax rests on label binding values that can be bounds
+  (e.g. axitinib "> 99 %").
 
     python scripts/run_h1.py --dataset nci_almanac --out validation/results/h1
 """
@@ -23,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -31,9 +35,12 @@ import pandas as pd
 
 from combotrans import __version__
 from combotrans.config import analysis_defaults, evidence_rules
+from combotrans.config import analysis_defaults as _defaults
 from combotrans.core.enums import ExposureStatus
 from combotrans.efficacy.engine import run_efficacy
-from combotrans.pharmacokinetics.compatibility import assess_exposure
+from combotrans.pharmacokinetics.compatibility import _mw, assess_exposure
+from combotrans.pharmacokinetics.concentration_comparison import compare_matrix_to_pk
+from combotrans.pharmacokinetics.exposure import summarize_drug_pk
 from combotrans.reproducibility.agreement import wilson
 from combotrans.workflow import Workspace
 
@@ -55,6 +62,15 @@ def _block(args: tuple[str, str, str]) -> dict:
     assert ws is not None
     eff = run_efficacy(ws.data, a, b, cell, bootstrap=False, methods=("bliss", "zip"))
     exp = assess_exposure(eff, ws.pk_records, ws.drugs, ws.pk_profiles)
+    lr_total = None
+    if exp.status != ExposureStatus.INSUFFICIENT_PK_EVIDENCE:
+        tot = [replace(summarize_drug_pk(d, ws.pk_records, _mw(ws.drugs, d)),
+                       cmax_unbound_um=None) for d in (a, b)]
+        if all(t.cmax_total_um for t in tot):
+            ct = compare_matrix_to_pk(eff.matrix, tot[0], tot[1], eff.synergy.get("bliss"),
+                                      _defaults()["exposure"]["target_inhibition"],
+                                      _defaults()["efficacy"]["synergy_threshold"])
+            lr_total = ct.best_cell.limiting_ratio if ct.best_cell else None
     bl = eff.synergy_summary.get("bliss") or {}
     zp = eff.synergy_summary.get("zip") or {}
     comp = exp.comparison or {}
@@ -74,6 +90,7 @@ def _block(args: tuple[str, str, str]) -> dict:
         "basis_a": best and best.get("basis_a"), "basis_b": best and best.get("basis_b"),
         "ratio_a": best and best.get("ratio_a"), "ratio_b": best and best.get("ratio_b"),
         "limiting_ratio_synergistic_cell": best_syn and best_syn.get("limiting_ratio"),
+        "limiting_ratio_total_cmax": lr_total,
     }
 
 
@@ -121,6 +138,7 @@ def main() -> None:
     pairs.to_csv(out / "h1_pairs.csv", index=False)
     s2 = est[est["efficacy_status"] == "supported"]
     s3 = pop[pop["limiting_ratio_synergistic_cell"].notna()]
+    s4 = est[est["limiting_ratio_total_cmax"].notna()]
     basis = (est["basis_a"].fillna("") + "/" + est["basis_b"].fillna("")).value_counts()
 
     report = {
@@ -154,6 +172,8 @@ def main() -> None:
             "S2_efficacy_supported_only": _prop(int(s2["outcome_gt10"].sum()), len(s2)),
             "S3_synergistic_effective_cell": _prop(
                 int((s3["limiting_ratio_synergistic_cell"] > lr_thr).sum()), len(s3)),
+            "S4_total_cmax_both_drugs": _prop(
+                int((s4["limiting_ratio_total_cmax"] > lr_thr).sum()), len(s4)),
         },
         "limitations": [
             "Matrices of the same drug pair across NCI-60 lines are not independent; the "

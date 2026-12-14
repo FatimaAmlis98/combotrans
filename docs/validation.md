@@ -265,6 +265,7 @@ where available and total Cmax otherwise.
 | S1 pair level (all qualifying matrices > 10) | 5 / 14 | 36 % | 16–61 % |
 | S2 efficacy status `supported` only | 15 / 201 | 7.5 % | 4.6–11.9 % |
 | S3 most favourable *synergistic* effective cell | 15 / 201 | 7.5 % | 4.6–11.9 % |
+| S4 total Cmax for both drugs (no binding correction) | 1 / 201 | 0.5 % | 0.1–2.8 % |
 
 Flow: 2,058 matrices (36 pairs) → 836 with Cmax for both drugs (15 pairs; cisplatin,
 crizotinib and docetaxel have no curated Cmax) → 201 with mean synergy > 10 pp (all by
@@ -280,6 +281,10 @@ NCI-60 lines are not independent, so the primary CI is too narrow; S1 (14 pairs)
 pair-level view. Where total Cmax was used, the true unbound ratio is larger, so 7.5 % is
 a lower bound with respect to that choice. S2 is identical by construction (`supported`
 requires synergy); S3 changed the limiting ratio in 23 % of matrices but no classification.
+S4 shows how much rests on protein binding: axitinib's fu of 0.01 comes from the label's
+"> 99 %" binding, so its unbound Cmax is an upper bound and the 13.9× ratio a lower bound.
+Against total Cmax (0.072 µM) its lowest tested dose is 0.14×, and only one matrix stays
+above 10 (axitinib + bortezomib, where the only effective cell needs 1 µM axitinib).
 Outputs: `validation/results/h1/h1_report.json`, `h1_matrices.csv`, `h1_pairs.csv`.
 
 ## 3. Workflow validation on synthetic scenarios

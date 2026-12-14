@@ -4,7 +4,7 @@
   "dataset": "nci_almanac",
   "software_version": "0.1.0",
   "rule_set_version": "1.0.0",
-  "run_timestamp": "2026-12-14T04:54:13.199503+00:00",
+  "run_timestamp": "2026-12-14T05:01:44.831567+00:00",
   "counts": {
     "matrices_total": 2058,
     "pairs_total": 36,
@@ -69,6 +69,15 @@
       "wilson95": [
         0.045743524234268466,
         0.11946453016114011
+      ]
+    },
+    "S4_total_cmax_both_drugs": {
+      "k": 1,
+      "n": 201,
+      "proportion": 0.004975124378109453,
+      "wilson95": [
+        0.0008787721256936411,
+        0.027638203457267224
       ]
     }
   },
