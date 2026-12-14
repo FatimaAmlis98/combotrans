@@ -40,8 +40,8 @@ from combotrans.evidence.models import ExternalEvidence, TranslationalAssessment
 from combotrans.evidence.recommendations import attach_recommendations
 from combotrans.evidence.uncertainty import overall_completeness
 from combotrans.harmonization.cell_line_normalization import CellLineRegistry
-from combotrans.harmonization.deduplication import combination_id
-from combotrans.harmonization.drug_normalization import DrugRegistry
+from combotrans.harmonization.deduplication import combination_id, orient_pairs
+from combotrans.harmonization.drug_normalization import DrugRegistry, map_drug_column
 from combotrans.ingestion.generic_upload import read_processed_csv
 from combotrans.ingestion.pharmacokinetics import load_pk_file, load_pk_profiles
 from combotrans.pharmacokinetics.compatibility import ExposureAssessment, assess_exposure
@@ -51,6 +51,29 @@ from combotrans.selectivity.engine import SelectivityAssessment, assess_selectiv
 
 def demo_dir() -> Path:
     return project_root() / "data" / "demo"
+
+
+def canonicalize_drugs(df: pd.DataFrame, registry: DrugRegistry | None
+                       ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rename ``drug_a``/``drug_b`` to registry canonical names and re-orient the pairs.
+
+    Processed files keep source identifiers (e.g. NCI-ALMANAC ``NSC125973``), while PK
+    records, targets and molecular weights are keyed by canonical name, so without this
+    step a registered drug never meets its PK. Unmapped and ambiguous identifiers are left
+    unchanged (and listed in the returned report); ``*_original`` columns are untouched.
+    """
+    empty = pd.DataFrame(columns=["original", "canonical", "status", "candidates"])
+    if registry is None or df.empty or "drug_a" not in df or "drug_b" not in df:
+        return df, empty
+    df = df.copy()
+    reports = []
+    for col in ("drug_a", "drug_b"):
+        src = df[col].fillna("").astype(str)
+        mapped, rep = map_drug_column(src, registry)
+        df[col] = mapped.fillna(src).astype(str)
+        reports.append(rep)
+    report = pd.concat(reports).drop_duplicates("original").reset_index(drop=True)
+    return orient_pairs(df), report
 
 
 @dataclass
@@ -67,6 +90,7 @@ class Workspace:
     external_evidence: list[ExternalEvidence] = field(default_factory=list)
     trials: dict[str, list[ClinicalTrialRecord]] = field(default_factory=dict)
     source: str = "processed"
+    drug_mapping: pd.DataFrame = field(default_factory=pd.DataFrame)
 
     @property
     def is_synthetic(self) -> bool:
@@ -86,6 +110,7 @@ class Workspace:
             return p if p.exists() else None
 
         drugs = DrugRegistry.from_csv(opt("drugs.csv")) if opt("drugs.csv") else None
+        df, drug_mapping = canonicalize_drugs(df, drugs)
         cls_ = CellLineRegistry.from_csv(opt("cell_lines.csv")) if opt("cell_lines.csv") else None
         pk = load_pk_file(opt("pk_curated.csv"))[0] if opt("pk_curated.csv") else []
         prof = load_pk_profiles(opt("pk_profiles.csv")) if opt("pk_profiles.csv") else None
@@ -106,7 +131,8 @@ class Workspace:
             trials = {k: [ClinicalTrialRecord(**t) for t in v] for k, v in raw.items()}
         return cls(data=df, drugs=drugs, cell_lines=cls_, pk_records=pk, pk_profiles=prof,
                    targets=targets, pathways=pw, gene_effects=ge, cell_line_identity=ident,
-                   external_evidence=ext, trials=trials, source=source)
+                   external_evidence=ext, trials=trials, source=source,
+                   drug_mapping=drug_mapping)
 
     @classmethod
     def load(cls, datasets: list[str] | None = None) -> Workspace:
