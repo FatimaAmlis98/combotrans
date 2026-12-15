@@ -306,6 +306,81 @@ the assessment re-prioritises synergy-only rankings. Because selectivity and rep
 are insufficient for every ALMANAC unit, the category range is restricted; the report must
 say so and must not present the result as evidence about clinical value.
 
+# Addendum F (pre-specified 2026-12-15, before any H3 effect value was computed)
+
+Already seen at this point: V5, V7 and V8 (cross- and within-laboratory replication), so the
+low ALMANAC vs O'Neil agreement on ComboTrans-recomputed Bliss is known (V7, 594 units).
+Inspected in the newly supplied files before writing this addendum: the header of
+`drugcombs_scored.csv`, and its `ID`, drug and cell-line columns only (no score column).
+The file's SHA-256 (`e821d366…0b7302`) is identical to the one used for V6/V7.
+
+**Data and deviation from the plan in §"H2 and H3 status".** The formal H3 was deferred
+until DrugCombDB per-unit data with standard errors could be downloaded again. The user
+supplied `drugcombs_scored.csv` (block level: one row per dose block with DrugCombDB's
+published ZIP, Bliss, Loewe, HSA), but **not** the dose-level `drugcombs_response.csv`.
+H3 is therefore run on DrugCombDB's published block Bliss (pp) rather than on ComboTrans'
+own recomputed Bliss. V6 showed the two agree closely (Spearman 0.97, mean offset −0.9 pp,
+500 O'Neil blocks); this is reported as a deviation. The other supplied files
+(`ThreeDrugCombs.csv`, `drug_chemical_info.csv`, `cell_Line.csv`, `drug_protein_links`)
+carry no two-drug effect values and are not used.
+
+**Sources.** The scored file has no source column. Sources are assigned by contiguous `ID`
+ranges, checked against the block counts of the checksummed dose-level run (Addendum B):
+O'Neil = IDs 1–92,208 (exactly the 92,208 O'Neil blocks; every V6 O'Neil BlockID lies in
+it); CLOUD = 92,209–132,368 (exactly the 40,160 CLOUD blocks, all KBM-7); NCI-ALMANAC =
+132,369–443,972 (311,604 blocks, all NCI-60 lines; more than the 227,324 ALMANAC blocks with
+dose-level data); IDs ≥ 443,973 = other DrugCombDB studies, source unlabelled, treated as
+one group "OTHER" whose internal independence is unknown.
+
+**Unit and independence.** Unit = drug pair (`normalize_name`) × cell line
+(`cell_line_key`), exact keys as in V7. Independent evidence unit = source (laboratory).
+Blocks of one source for one unit are replicates within that source, never independent
+units. Structure (counts only): 612 units are tested by ≥ 2 sources, all ALMANAC + O'Neil;
+**no unit is tested by ≥ 3 sources**.
+
+**Effect and variance per source × unit.** Effect y = mean DrugCombDB Bliss over the
+source's blocks for the unit. Primary variance v = s²_source / n_blocks, where s²_source is
+the pooled within-unit replicate variance of that source (pooled over all its units with
+≥ 2 blocks in the whole file, weighted by degrees of freedom). Sensitivity: unit-specific
+replicate variance where the unit has ≥ 3 blocks in that source, pooled otherwise.
+
+**Endpoints.** Calls use `direction()` at ±10 pp (rule set 1.0.0). Cluster bootstrap over
+drug pairs, 2,000 resamples, seed 20261215.
+1. *Held-out direction concordance (primary).* Each source in turn is the discovery unit and
+   the other is held out. Among discovery synergy calls, the proportion also synergistic in
+   the held-out unit; the same for antagonism and for all non-additive calls pooled. Wilson
+   95 % CI and cluster-bootstrap CI.
+2. *Random-effects heterogeneity.* (a) Per unit, `random_effects([y_ALMANAC, y_ONEIL],
+   [v_ALMANAC, v_ONEIL])` (DerSimonian–Laird): distribution of I² (median, IQR) and the
+   proportion with I² ≥ `i2_high` (0.75). (b) Across units, `random_effects` on the paired
+   differences d = y_ONEIL − y_ALMANAC with variance v_ONEIL + v_ALMANAC: overall I², τ²,
+   and the mean difference with its HKSJ CI (systematic between-laboratory offset).
+3. *Single-unit vs independently replicated (H3's comparison).* Requires units with ≥ 3
+   independent sources (two to replicate, one held out). With none, it is reported as **not
+   estimable**; it is not replaced by a within-laboratory proxy.
+4. *Exploratory (not H3's sense of independence).* Discovery synergy calls whose 95 % CI
+   (y ± 1.96 √v) lies wholly above +10 pp ("precise") vs the remaining synergy calls
+   (point estimate only): held-out synergy concordance in each group, and their difference
+   with a cluster-bootstrap CI.
+5. *Check of the deviation.* Spearman ρ between these unit effects and V7's ComboTrans
+   effects for the units in both tables, per source.
+
+**Interpretation rule, fixed in advance.** If the upper 95 % (Wilson) bound of held-out
+synergy concordance is below 0.5 in both directions, the report states that single-unit
+synergy calls usually fail to replicate in an independent laboratory (H3's premise). If the
+across-unit I² (2b) is ≥ 0.75, between-laboratory differences, not within-laboratory
+sampling error, are reported as the main source of disagreement. H3 proper (replicated more
+reproducible than single-unit) is reported as untested on these data.
+
+**Pre-stated caveats.** ALMANAC and O'Neil differ in design (3×3/5×3 vs 4×4 matrices),
+concentrations, readout and duration; DrugCombDB's Bliss summary conventions apply to both.
+Source assignment by ID range is an inference, verified only by block counts and cell-line
+vocabulary. The ALMANAC blocks per unit (1–3) may come from different screening centres, and
+O'Neil's four blocks are technical replicates of one experiment, so the within-source
+variances may understate biological variability.
+
+Script: `scripts/run_h3.py`; outputs `validation/results/h3/`.
+
 ## H2 and H3 status at this date
 H2 needs matched normal-model dose matrices; none of the integrated sources (ALMANAC,
 Sanger, O'Neil via DrugCombDB) contain any, so H2 is not run. H3's question is answered
