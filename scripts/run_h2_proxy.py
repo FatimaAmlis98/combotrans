@@ -1,8 +1,8 @@
-"""H2-proxy (pre-specified in docs/validation_protocol.md Addendum F).
+"""H2-proxy (pre-specified in docs/validation_protocol.md Addendum G).
 
 H2 itself needs matched normal-model dose matrices and is NOT run: no public source screens
 drug pairs on non-malignant cells. This script runs the weaker substitute defined in
-Addendum F: single-drug potency on non-malignant human cell lines (ChEMBL snapshot in
+Addendum G: single-drug potency on non-malignant human cell lines (ChEMBL snapshot in
 ``data/reference/normal_cell_toxicity_proxy.csv``) against pooled NCI-ALMANAC monotherapy
 IC50s, i.e. a *monotherapy* window. It is a PROXY: it says nothing about combination
 selectivity and nothing about clinical safety.
@@ -173,7 +173,7 @@ def main() -> None:
     report = {
         "hypothesis": "H2-proxy (H2 itself not run: no normal-model combination matrices)",
         "proxy_warning": PROXY_LABEL,
-        "pre_specification": "docs/validation_protocol.md Addendum F",
+        "pre_specification": "docs/validation_protocol.md Addendum G",
         "dataset": a.dataset, "software_version": __version__,
         "rule_set_version": evidence_rules()["rule_set_version"],
         "synergy_threshold_pp": analysis_defaults()["efficacy"]["synergy_threshold"],

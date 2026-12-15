@@ -1,7 +1,7 @@
 {
   "hypothesis": "H2-proxy (H2 itself not run: no normal-model combination matrices)",
   "proxy_warning": "PROXY: single-drug potency on non-malignant cell lines from heterogeneous published assays; not a combination selectivity measurement",
-  "pre_specification": "docs/validation_protocol.md Addendum F",
+  "pre_specification": "docs/validation_protocol.md Addendum G",
   "dataset": "nci_almanac",
   "software_version": "0.1.0",
   "rule_set_version": "1.0.0",

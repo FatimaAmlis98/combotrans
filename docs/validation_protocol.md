@@ -315,7 +315,7 @@ deferred until DrugCombDB can be downloaded again.
 
 ---
 
-# Addendum F (pre-specified 2026-12-15, before any normal-cell value was retrieved)
+# Addendum G (pre-specified 2026-12-15, before any normal-cell value was retrieved)
 
 **Why this addendum exists.** H2 as written needs matched normal-model dose matrices. No
 public resource screens drug *pairs* on non-malignant cells at scale, so H2 cannot be tested

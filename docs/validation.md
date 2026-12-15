@@ -326,10 +326,10 @@ H3 is addressed descriptively by V5, V7 and V8 (§2b–2d); the formal held-out 
 random-effects I² is deferred until DrugCombDB per-unit data with standard errors can be
 downloaded again (Addendum E). H2 was reframed as a proxy on 2026-12-15 (§2h).
 
-## 2h. H2-proxy: monotherapy toxicity proxy instead of normal-cell matrices (2026-12-15; Addendum F)
+## 2h. H2-proxy: monotherapy toxicity proxy instead of normal-cell matrices (2026-12-15; Addendum G)
 
 **H2 itself is still not run.** No public resource screens drug *pairs* on non-malignant
-cells, so the matched normal-model matrices H2 asks for do not exist to download. Addendum F
+cells, so the matched normal-model matrices H2 asks for do not exist to download. Addendum G
 pre-specifies a weaker substitute, **H2-proxy**, which replaces the normal-cell *combination*
 matrix with *single-drug* potency on non-malignant human cell lines. Everything below is a
 proxy result: it measures a monotherapy window, not combination selectivity, and says nothing
@@ -360,7 +360,7 @@ monotherapy fits were acceptable (430 fell below R² 0.8 on three-point curves, 
 were censored). After intersecting with the four drugs that have proxy values, 26 drug × cell
 windows remain — 23 for bortezomib and 3 for vorinostat — and **no cell line has usable
 windows for both drugs of any pair**, so 0 of 2,058 matrices entered the analysis. Under the
-rule fixed in Addendum F (< 10 matrices, < 2 pairs) the Spearman endpoints are reported as not
+rule fixed in Addendum G (< 10 matrices, < 2 pairs) the Spearman endpoints are reported as not
 estimable and only the coverage description stands. No claim is made about synergy and
 monotherapy windows.
 

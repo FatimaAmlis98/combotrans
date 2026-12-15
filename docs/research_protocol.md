@@ -39,7 +39,7 @@ pre-specified re-prioritisation rule was not met (validation §2g). H2 is not te
 
 H2 as stated in the table above stays **not testable**: no public resource screens drug pairs
 on non-malignant cells, so matched normal-model matrices cannot be obtained. On 2026-12-15 it
-was reframed as **H2-proxy** (pre-specified in validation protocol Addendum F, run and
+was reframed as **H2-proxy** (pre-specified in validation protocol Addendum G, run and
 reported in [validation §2h](validation.md)): single-drug potency on non-malignant human cell
 lines (ChEMBL) against pooled ALMANAC monotherapy IC50s, i.e. a monotherapy window. This is a
 proxy for the toxicity side only — it is not evidence about combination selectivity — and it

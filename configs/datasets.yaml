@@ -116,7 +116,7 @@ datasets:
     notes: >
       PROXY DATA, NOT COMBINATION DATA. Single-drug IC50/GI50/CC50 values on five
       non-malignant human cell lines (MRC5, WI-38, IMR-90, HUVEC, HaCaT), used only for
-      H2-proxy (validation protocol Addendum F, docs/validation.md §2h). Rows come from
+      H2-proxy (validation protocol Addendum G, docs/validation.md §2h). Rows come from
       unrelated publications with different assays, readouts and exposure durations and are
       not matched to any combination screen; they do not measure combination selectivity.
     adapter: scripts/run_h2_proxy.py

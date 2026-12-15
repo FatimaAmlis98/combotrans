@@ -1,6 +1,6 @@
 #(Proxy data, not combination data.) Single-drug potency on non-malignant human cell lines,
 #retrieved from the ChEMBL REST API (release ChEMBL_37, 2026-05-01) on 2026-12-15 with the
-#pre-specified query of docs/validation_protocol.md Addendum F: standard_type in
+#pre-specified query of docs/validation_protocol.md Addendum G: standard_type in
 #(IC50, GI50, CC50), standard_units = nM, standard_relation '=' (censored values excluded),
 #target_chembl_id in the five non-malignant lines below. One row = one ChEMBL activity.
 #Cell lines: CHEMBL614181 MRC5 (lung fibroblast), CHEMBL614391 WI-38 (lung fibroblast),

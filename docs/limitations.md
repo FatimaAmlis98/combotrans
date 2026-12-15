@@ -20,7 +20,7 @@
   hypothesis H2 (combination selectivity) cannot be tested on public data at all. What it
   needs is a combination matrix plus both single agents on a normal model, run under the same
   conditions as the cancer screen; collecting that requires a screen nobody has published.
-* **The H2 substitute is a proxy, and a thin one.** H2-proxy (validation protocol Addendum F,
+* **The H2 substitute is a proxy, and a thin one.** H2-proxy (validation protocol Addendum G,
   validation §2h) replaces the missing normal-cell *combination* matrix with *single-drug*
   potency on five non-malignant human cell lines taken from ChEMBL. It measures a monotherapy
   window, not combination selectivity, and cannot support any statement about clinical safety.

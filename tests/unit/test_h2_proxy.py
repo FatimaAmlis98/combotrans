@@ -1,4 +1,4 @@
-"""The H2 toxicity proxy reference file and its aggregation (Addendum F)."""
+"""The H2 toxicity proxy reference file and its aggregation (Addendum G)."""
 
 from __future__ import annotations
 
