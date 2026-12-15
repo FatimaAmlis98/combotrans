@@ -78,3 +78,21 @@ public sources found none that are accessible from the development environment:
 
 Normal-cell data therefore have to come from users' own experiments or from collaborators;
 the selectivity module is ready for them (see the data dictionary, `model_type = normal`).
+
+### Re-checked 2026-12-15, and the proxy that replaced it
+
+The search was repeated on 2026-12-15 over DrugComb, SYNERGxDB and the sources above: still no
+public dose matrix of a drug pair on a non-malignant model with both monotherapies. No public
+dataset tests drug pairs on healthy cells at scale, so H2 is not testable on public data and
+the gap is recorded as a limitation.
+
+As a substitute, **single-drug** potency on non-malignant human cell lines was taken from
+ChEMBL (release ChEMBL_37, retrieved 2026-12-15) for the nine curated-PK drugs and committed to
+`data/reference/normal_cell_toxicity_proxy.csv` (one row per ChEMBL activity, with activity,
+assay and document ids). Query, fixed in validation protocol Addendum F before retrieval:
+`standard_type` ∈ {IC50, GI50, CC50}, `standard_units` = nM, `standard_relation` = '=', and
+`target_chembl_id` in MRC5, WI-38, IMR-90, HUVEC or HaCaT; HEK293 was excluded as a comparator.
+These literature values come from unrelated publications and are **not** matched to the
+ALMANAC protocol: they support a labelled proxy (validation §2h) and nothing stronger. Five of
+the nine drugs (axitinib, cisplatin, crizotinib, nilotinib, temozolomide) returned no
+qualifying value; they are reported as missing, never as non-toxic.

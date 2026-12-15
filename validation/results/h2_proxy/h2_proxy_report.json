@@ -1,0 +1,88 @@
+{
+  "hypothesis": "H2-proxy (H2 itself not run: no normal-model combination matrices)",
+  "proxy_warning": "PROXY: single-drug potency on non-malignant cell lines from heterogeneous published assays; not a combination selectivity measurement",
+  "pre_specification": "docs/validation_protocol.md Addendum F",
+  "dataset": "nci_almanac",
+  "software_version": "0.1.0",
+  "rule_set_version": "1.0.0",
+  "synergy_threshold_pp": 10.0,
+  "run_timestamp": "2026-12-15T02:14:51.767161+00:00",
+  "proxy_source": {
+    "file": "data/reference/normal_cell_toxicity_proxy.csv",
+    "n_activities": 44,
+    "drugs_with_proxy": [
+      "bortezomib",
+      "docetaxel",
+      "paclitaxel",
+      "vorinostat"
+    ],
+    "drugs_without_proxy": [
+      "axitinib",
+      "cisplatin",
+      "crizotinib",
+      "nilotinib",
+      "temozolomide"
+    ]
+  },
+  "coverage": {
+    "n_drug_cell_fits": 540,
+    "fit_status_counts": {
+      "poor_fit": 430,
+      "ok": 91,
+      "fit_failed": 10,
+      "censored_>": 9
+    },
+    "n_drug_cell_usable": 26,
+    "n_matrices_both_drugs": 0,
+    "n_pairs": 0
+  },
+  "per_drug_proxy": [
+    {
+      "drug": "bortezomib",
+      "proxy_ic50_um": 0.011199999999999996,
+      "n_activities": 1,
+      "min_um": 0.0112,
+      "max_um": 0.0112,
+      "n_cell_lines": 1,
+      "cell_lines": "HUVEC",
+      "n_documents": 1,
+      "standard_types": "IC50"
+    },
+    {
+      "drug": "docetaxel",
+      "proxy_ic50_um": 0.005324471804789656,
+      "n_activities": 2,
+      "min_um": 0.0005,
+      "max_um": 0.0567,
+      "n_cell_lines": 2,
+      "cell_lines": "HUVEC|MRC5",
+      "n_documents": 2,
+      "standard_types": "IC50"
+    },
+    {
+      "drug": "paclitaxel",
+      "proxy_ic50_um": 0.035248124254654914,
+      "n_activities": 25,
+      "min_um": 0.0005200000000000001,
+      "max_um": 25.0,
+      "n_cell_lines": 4,
+      "cell_lines": "HUVEC|HaCaT|MRC5|WI-38",
+      "n_documents": 23,
+      "standard_types": "CC50|GI50|IC50"
+    },
+    {
+      "drug": "vorinostat",
+      "proxy_ic50_um": 6.60062642261669,
+      "n_activities": 16,
+      "min_um": 1.6,
+      "max_um": 68.7,
+      "n_cell_lines": 4,
+      "cell_lines": "HUVEC|HaCaT|MRC5|WI-38",
+      "n_documents": 15,
+      "standard_types": "GI50|IC50"
+    }
+  ],
+  "endpoints_estimable": false,
+  "primary_min_window": null,
+  "secondary_mean_window": null
+}

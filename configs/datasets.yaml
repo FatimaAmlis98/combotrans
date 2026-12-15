@@ -105,6 +105,21 @@ datasets:
     access: api
     license: CC BY-SA 3.0
     adapter: combotrans.biology.chembl
+  chembl_normal_cell_toxicity_proxy:
+    name: ChEMBL non-malignant cell-line potency (H2 toxicity PROXY)
+    provider: EMBL-EBI
+    official_url: https://www.ebi.ac.uk/chembl/
+    version: ChEMBL_37 (released 2026-05-01), retrieved 2026-12-15
+    access: api
+    license: CC BY-SA 3.0
+    file: data/reference/normal_cell_toxicity_proxy.csv
+    notes: >
+      PROXY DATA, NOT COMBINATION DATA. Single-drug IC50/GI50/CC50 values on five
+      non-malignant human cell lines (MRC5, WI-38, IMR-90, HUVEC, HaCaT), used only for
+      H2-proxy (validation protocol Addendum F, docs/validation.md §2h). Rows come from
+      unrelated publications with different assays, readouts and exposure durations and are
+      not matched to any combination screen; they do not measure combination selectivity.
+    adapter: scripts/run_h2_proxy.py
   reactome:
     name: Reactome
     provider: Reactome consortium
