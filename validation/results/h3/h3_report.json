@@ -1,0 +1,295 @@
+{
+  "protocol": "docs/validation_protocol.md#addendum-f",
+  "software_version": "0.1.0",
+  "python": "3.12.3",
+  "run_at": "2026-12-15T02:08:01.576139+00:00",
+  "inputs": {
+    "drugcombs_scored.csv": "e821d3662703c931852d77f237e1ad914659ff2f8b2515f032666271ee0b7302"
+  },
+  "effect": "DrugCombDB published block Bliss (pp), mean over a source's blocks",
+  "threshold_pp": 10.0,
+  "seed": 20261215,
+  "n_boot": 2000,
+  "source_blocks": {
+    "ALMANAC": 311604,
+    "ONEIL": 92208,
+    "OTHER": 54893,
+    "CLOUD": 40160
+  },
+  "pooled_replicate_variance": {
+    "ALMANAC": {
+      "pooled_var": 29.275698631386863,
+      "df": 12056,
+      "n_units_with_replicates": 11945
+    },
+    "CLOUD": {
+      "pooled_var": 591.3774512411346,
+      "df": 282,
+      "n_units_with_replicates": 282
+    },
+    "ONEIL": {
+      "pooled_var": 13.597129699263002,
+      "df": 69471,
+      "n_units_with_replicates": 22737
+    },
+    "OTHER": {
+      "pooled_var": 55896.9566394502,
+      "df": 10821,
+      "n_units_with_replicates": 7350
+    }
+  },
+  "units_with_ge2_sources": 612,
+  "source_combinations": {
+    "ALMANAC+ONEIL": 612
+  },
+  "units_with_ge3_sources": 0,
+  "n_units_analysed": 612,
+  "direction_table": {
+    "additive": {
+      "additive": 499,
+      "antagonism": 15,
+      "synergy": 51
+    },
+    "antagonism": {
+      "additive": 20,
+      "antagonism": 2,
+      "synergy": 0
+    },
+    "synergy": {
+      "additive": 21,
+      "antagonism": 0,
+      "synergy": 4
+    }
+  },
+  "E1_heldout_concordance": {
+    "ALMANAC_to_ONEIL": {
+      "synergy": {
+        "k": 4,
+        "n": 25,
+        "proportion": 0.16,
+        "wilson95": [
+          0.06403451412098321,
+          0.3465362177560826
+        ],
+        "cluster_bootstrap95": [
+          0.029411764705882353,
+          0.4166666666666667
+        ]
+      },
+      "antagonism": {
+        "k": 2,
+        "n": 22,
+        "proportion": 0.09090909090909091,
+        "wilson95": [
+          0.025295428762322658,
+          0.278149470278251
+        ],
+        "cluster_bootstrap95": [
+          0.0,
+          0.23529411764705882
+        ]
+      },
+      "non_additive": {
+        "k": 6,
+        "n": 47,
+        "proportion": 0.1276595744680851,
+        "wilson95": [
+          0.059846041631937644,
+          0.25173940909799597
+        ],
+        "cluster_bootstrap95": [
+          0.041666666666666664,
+          0.25813464235624084
+        ]
+      }
+    },
+    "ONEIL_to_ALMANAC": {
+      "synergy": {
+        "k": 4,
+        "n": 55,
+        "proportion": 0.07272727272727272,
+        "wilson95": [
+          0.028644060033978777,
+          0.17259940174327598
+        ],
+        "cluster_bootstrap95": [
+          0.017543859649122806,
+          0.1282051282051282
+        ]
+      },
+      "antagonism": {
+        "k": 2,
+        "n": 17,
+        "proportion": 0.11764705882352941,
+        "wilson95": [
+          0.032879773465990136,
+          0.3433635080603935
+        ],
+        "cluster_bootstrap95": [
+          0.0,
+          0.5019230769230751
+        ]
+      },
+      "non_additive": {
+        "k": 6,
+        "n": 72,
+        "proportion": 0.08333333333333333,
+        "wilson95": [
+          0.038752424730373825,
+          0.17012355306549654
+        ],
+        "cluster_bootstrap95": [
+          0.02939762443438914,
+          0.15069139312483842
+        ]
+      }
+    }
+  },
+  "E2_heterogeneity": {
+    "primary_pooled_variance": {
+      "per_unit_i2": {
+        "median": 0.0,
+        "q25": 0.0,
+        "q75": 0.5884723409093701,
+        "n_ge_i2_high": 88,
+        "proportion_ge_i2_high": 0.1437908496732026,
+        "i2_high": 0.75
+      },
+      "across_units_difference": {
+        "definition": "ONEIL - ALMANAC",
+        "k": 612,
+        "mu_fixed": 2.260232843137255,
+        "mu_random": 2.2602328431372554,
+        "se_random": 0.33242694508199716,
+        "ci_low": 1.6073948039506432,
+        "ci_high": 2.9130708823238676,
+        "ci_method": "HKSJ",
+        "tau2": 34.95571531952547,
+        "q": 1264.6481849367663,
+        "q_pvalue": 8.029768608537808e-48,
+        "i2": 0.5168616795741097,
+        "prediction_low": -9.369109122733473,
+        "prediction_high": 13.889574809007982
+      }
+    },
+    "sensitivity_unit_variance": {
+      "per_unit_i2": {
+        "median": 0.0,
+        "q25": 0.0,
+        "q75": 0.6047516227849689,
+        "n_ge_i2_high": 91,
+        "proportion_ge_i2_high": 0.14869281045751634,
+        "i2_high": 0.75
+      },
+      "across_units_difference": {
+        "definition": "ONEIL - ALMANAC",
+        "k": 612,
+        "mu_fixed": 2.195592623230105,
+        "mu_random": 2.227547450404216,
+        "se_random": 0.33208133492672387,
+        "ci_low": 1.5754862054334793,
+        "ci_high": 2.879608695374953,
+        "ci_method": "HKSJ",
+        "tau2": 36.00320510872539,
+        "q": 1312.0953879616968,
+        "q_pvalue": 2.871897191130681e-53,
+        "i2": 0.5343326364791425,
+        "prediction_low": -9.574173324060684,
+        "prediction_high": 14.029268224869117
+      }
+    }
+  },
+  "E3_single_vs_replicated": {
+    "status": "not estimable",
+    "reason": "0 units have >= 3 independent sources (two to replicate, one held out); not replaced by a within-laboratory proxy (Addendum F)"
+  },
+  "E4_exploratory_precise_vs_point": {
+    "ALMANAC_to_ONEIL": {
+      "precise": {
+        "k": 0,
+        "n": 1,
+        "proportion": 0.0,
+        "wilson95": [
+          0.0,
+          0.7934506882081973
+        ],
+        "cluster_bootstrap95": [
+          null,
+          null
+        ]
+      },
+      "point_only": {
+        "k": 4,
+        "n": 24,
+        "proportion": 0.16666666666666666,
+        "wilson95": [
+          0.06678676282131818,
+          0.3585307082129004
+        ],
+        "cluster_bootstrap95": [
+          0.03125,
+          0.42105263157894735
+        ]
+      },
+      "difference": {
+        "estimate": -0.16666666666666666,
+        "cluster_bootstrap95": [
+          null,
+          null
+        ]
+      }
+    },
+    "ONEIL_to_ALMANAC": {
+      "precise": {
+        "k": 3,
+        "n": 24,
+        "proportion": 0.125,
+        "wilson95": [
+          0.04344334046194118,
+          0.3100388144515548
+        ],
+        "cluster_bootstrap95": [
+          0.0,
+          0.23333333333333334
+        ]
+      },
+      "point_only": {
+        "k": 1,
+        "n": 31,
+        "proportion": 0.03225806451612903,
+        "wilson95": [
+          0.005717221462126484,
+          0.16194105315828217
+        ],
+        "cluster_bootstrap95": [
+          0.0,
+          0.1111111111111111
+        ]
+      },
+      "difference": {
+        "estimate": 0.09274193548387097,
+        "cluster_bootstrap95": [
+          -0.04608414938556067,
+          0.21428571428571427
+        ]
+      }
+    }
+  },
+  "E5_check_vs_v7": {
+    "ALMANAC": {
+      "n_units": 594,
+      "spearman": 0.7545917187468705,
+      "mean_diff_db_minus_v7": 2.772537568198395
+    },
+    "ONEIL": {
+      "n_units": 594,
+      "spearman": 0.9147213995248253,
+      "mean_diff_db_minus_v7": 1.278943512714355
+    }
+  },
+  "interpretation": {
+    "premise_supported": true,
+    "between_lab_dominant": false,
+    "h3_proper": "untested (no unit with >= 3 independent sources)"
+  }
+}

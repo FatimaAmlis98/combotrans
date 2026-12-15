@@ -35,7 +35,10 @@ operational choices reported as a deviation). H4 was run on 2026-12-14 as pre-sp
 Addendum E of the validation protocol: τ-b 0.40 (cluster-bootstrap 95 % CI 0.15–0.55)
 between Bliss and category among 836 matrices with PK; 18 % of the top third demoted; the
 pre-specified re-prioritisation rule was not met (validation §2g). H2 is not testable
-(no normal-model data); H3 is covered descriptively by V5/V7/V8, formal analysis deferred.
+(no normal-model data). The formal H3 was run on DrugCombDB block scores on 2026-12-15 (Addendum F; validation §2i):
+held-out synergy concordance ALMANAC → O'Neil 4/25 (16 %, Wilson 95 % CI 6–35 %) and O'Neil →
+ALMANAC 4/55 (7 %, 3–17 %); across-unit I² 52 %. H3's comparison of replicated vs single-unit
+combinations is not estimable (no unit tested by ≥ 3 independent sources).
 
 H2 as stated in the table above stays **not testable**: no public resource screens drug pairs
 on non-malignant cells, so matched normal-model matrices cannot be obtained. On 2026-12-15 it
