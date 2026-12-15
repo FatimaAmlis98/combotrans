@@ -323,9 +323,60 @@ only through efficacy and exposure. Outputs: `validation/results/h4/h4_report.js
 
 **H2 and H3.** H2 is not run: none of the integrated sources has normal-model matrices.
 H3 was addressed descriptively by V5, V7 and V8 (§2b–2d); the formal held-out analysis
-with random-effects I² was run on 2026-12-15 (§2h, Addendum F).
+with random-effects I² was run on 2026-12-15 (§2i, Addendum F). H2 was reframed as a proxy on 2026-12-15 (§2h).
 
-## 2h. Formal H3 on DrugCombDB: do single-laboratory synergy calls replicate? (2026-12-15; Addendum F)
+## 2h. H2-proxy: monotherapy toxicity proxy instead of normal-cell matrices (2026-12-15; Addendum G)
+
+**H2 itself is still not run.** No public resource screens drug *pairs* on non-malignant
+cells, so the matched normal-model matrices H2 asks for do not exist to download. Addendum G
+pre-specifies a weaker substitute, **H2-proxy**, which replaces the normal-cell *combination*
+matrix with *single-drug* potency on non-malignant human cell lines. Everything below is a
+proxy result: it measures a monotherapy window, not combination selectivity, and says nothing
+about clinical safety.
+
+`python scripts/run_h2_proxy.py --dataset nci_almanac --out validation/results/h2_proxy`.
+Cancer side: pooled ALMANAC monotherapy wells per drug × cell line, fitted with the package's
+own 4PL. Normal side: ChEMBL activities (release ChEMBL_37, retrieved 2026-12-15) on MRC5,
+WI-38, IMR-90, HUVEC and HaCaT, exact values in nM only, committed with activity/assay/document
+ids in `data/reference/normal_cell_toxicity_proxy.csv`.
+
+**Proxy coverage (the main finding).**
+
+| drug | ChEMBL activities kept | non-malignant lines | geometric mean | range |
+|---|---|---|---|---|
+| bortezomib | 1 | HUVEC | 0.011 µM | — |
+| docetaxel | 2 | HUVEC, MRC5 | 0.0053 µM | 0.0005–0.057 |
+| paclitaxel | 25 | HUVEC, HaCaT, MRC5, WI-38 | 0.035 µM | 0.00052–25 |
+| vorinostat | 16 | HUVEC, HaCaT, MRC5, WI-38 | 6.6 µM | 1.6–69 |
+
+Axitinib, cisplatin, crizotinib, nilotinib and temozolomide have **no** qualifying
+non-malignant value at all; they are reported as missing, never as non-toxic. The ranges show
+how heterogeneous the proxy is: paclitaxel's kept values span five orders of magnitude across
+23 unrelated publications.
+
+**Pre-specified endpoints: not estimable.** On the ALMANAC side, 91 of 540 drug × cell-line
+monotherapy fits were acceptable (430 fell below R² 0.8 on three-point curves, 10 failed, 9
+were censored). After intersecting with the four drugs that have proxy values, 26 drug × cell
+windows remain — 23 for bortezomib and 3 for vorinostat — and **no cell line has usable
+windows for both drugs of any pair**, so 0 of 2,058 matrices entered the analysis. Under the
+rule fixed in Addendum G (< 10 matrices, < 2 pairs) the Spearman endpoints are reported as not
+estimable and only the coverage description stands. No claim is made about synergy and
+monotherapy windows.
+
+**Descriptive, proxy windows only (W = IC50_proxy_normal / IC50_ALMANAC_cancer).**
+Bortezomib W = 0.12–0.35 across 23 NCI-60 lines: the single HUVEC value (11 nM) is *below* its
+cancer IC50s (32–90 nM), i.e. on this one literature value the non-malignant endothelial line
+is the more sensitive model. Vorinostat W = 5.1–8.4 on three lines. Both rest on assays that
+differ from ALMANAC in readout, exposure and laboratory, and bortezomib's rests on a single
+measurement, so neither is evidence about either drug's therapeutic index.
+
+Outputs: `validation/results/h2_proxy/h2_proxy_report.json`, `proxy_by_drug.csv`,
+`cancer_monotherapy_ic50.csv`, `proxy_windows.csv`, `h2_proxy_matrices.csv` (empty by the
+above). What would actually test H2: a dose matrix of a drug pair plus both monotherapies on a
+non-malignant model, under conditions matched to the cancer screen. No public screen provides
+this, which is recorded as a limitation rather than worked around.
+
+## 2i. Formal H3 on DrugCombDB: do single-laboratory synergy calls replicate? (2026-12-15; Addendum F)
 
 **Data.** `drugcombs_scored.csv` (SHA-256 `e821d366…0b7302`, the file used for V6/V7), block
 level. The dose-level `drugcombs_response.csv` was not available, so effects are DrugCombDB's

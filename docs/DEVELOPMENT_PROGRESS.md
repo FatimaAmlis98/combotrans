@@ -11,12 +11,12 @@ reference or real data, not just unit-tested.
 | 3 QC engine | ✅ | ✅ | ⚠️ | ✅ | Thresholds are heuristics; the synergy threshold (10 pp) was checked against a re-screen (V9) |
 | 4 Efficacy engine | ✅ | ✅ | ✅ analytic references; Bliss vs NCI; cross-checked vs `synergy` package | ✅ | SynergyFinder (R) itself not run; Loewe 1e-6 criterion missed due to reference-solver tolerance (documented) |
 | 5 PK compatibility | ✅ | ✅ | ⚠️ analytic only | ✅ | 9 real drugs with curated, label-verified PK (Cmax for 6, unbound Cmax for 5); openFDA/DailyMed label curation aid |
-| 6 Selectivity | ✅ | ✅ | ⚠️ synthetic only | ✅ | No real normal-model data integrated |
+| 6 Selectivity | ✅ | ✅ | ⚠️ synthetic only | ✅ | No real normal-model combination data exists publicly; a labelled single-drug toxicity PROXY (ChEMBL, H2-proxy §2h) is the only normal-cell input integrated |
 | 7 Reproducibility | ✅ | ✅ | ✅ meta-analysis vs statsmodels | ✅ | |
 | 8 Biological context | ✅ | ✅ (mocked) | ⚠️ DepMap 24Q4 imported for the NCI-60 panel (41/60 lines with CRISPR data) | ✅ | Live API tests optional (`COMBOTRANS_LIVE_TESTS=1`); cell lines matched by Cellosaurus RRID |
 | 9 Evidence integration & gaps | ✅ | ✅ | ❌ vs clinical outcomes | ✅ | Rules versioned (1.0.0) |
 | 10 Dashboard & API | ✅ | ✅ (AppTest, TestClient) | — | ✅ | Screenshots checked manually |
-| 11 Independent validation | ⚠️ | ✅ | V1/V2 met; V5–V10 done | ✅ | Formal H3 run on DrugCombDB (validation §2h: held-out synergy concordance 16 % and 7 %, I² 52 %; replicated vs single-unit not estimable); earlier descriptive H3: cross-laboratory κ ≈ 0 (V5 ALMANAC vs Sanger 0.02; V7 ALMANAC vs O'Neil −0.006) against a within-laboratory κ of 0.45 (V8, Sanger original vs validation screen); H1, H2, H4 need PK / normal-model data |
+| 11 Independent validation | ⚠️ | ✅ | V1/V2 met; V5–V10 done | ✅ | Formal H3 run on DrugCombDB (validation §2i: held-out synergy concordance 16 % and 7 %, I² 52 %; replicated vs single-unit not estimable); earlier descriptive H3: cross-laboratory κ ≈ 0 (V5 ALMANAC vs Sanger 0.02; V7 ALMANAC vs O'Neil −0.006) against a within-laboratory κ of 0.45 (V8, Sanger original vs validation screen); H1 and H4 run on ALMANAC (§2f, §2g); H2 reframed as a labelled single-drug toxicity proxy (§2h) whose pre-specified endpoints were not estimable, with H2 itself still needing normal-model combination matrices that no public source has |
 | 12 Release | ✅ | ✅ | — | ✅ | Docker image built and API smoke-tested in GitHub Actions (no Docker daemon in the dev container); clean non-editable install verified |
 
 ## Acceptance checklist

@@ -14,6 +14,24 @@
 * Public combination screens rarely include non-malignant models, so selectivity is often
   *insufficient* — this reflects the evidence base, not a software default. A search for
   public normal-cell combination matrices found none accessible (see data sources).
+* **No public dataset tests drug pairs on healthy cells at scale.** None of ALMANAC, the
+  Sanger anchored screens, O'Neil/DrugCombDB, DrugComb or SYNERGxDB contains a dose matrix of
+  a drug pair on a non-malignant model with both monotherapies under matched conditions, so
+  hypothesis H2 (combination selectivity) cannot be tested on public data at all. What it
+  needs is a combination matrix plus both single agents on a normal model, run under the same
+  conditions as the cancer screen; collecting that requires a screen nobody has published.
+* **The H2 substitute is a proxy, and a thin one.** H2-proxy (validation protocol Addendum G,
+  validation §2h) replaces the missing normal-cell *combination* matrix with *single-drug*
+  potency on five non-malignant human cell lines taken from ChEMBL. It measures a monotherapy
+  window, not combination selectivity, and cannot support any statement about clinical safety.
+  Its inputs come from unrelated publications with different readouts, exposure durations,
+  passages and laboratories, are not matched to the ALMANAC protocol, and are subject to
+  publication bias toward compounds reported as selective; one "non-malignant" line (HaCaT) is
+  immortalised. Coverage is sparse: five of the nine curated-PK drugs have no qualifying value
+  (recorded as missing, never as non-toxic), and the pre-specified endpoints were not
+  estimable because no cell line had acceptable ALMANAC monotherapy fits for both drugs of a
+  pair. Clinical toxicity as a second proxy (label-derived dose-limiting toxicities) has not
+  been curated.
 
 * The cross-screen comparison (V5) relies on curve-level Sanger summaries. The Sanger
   per-plate fits (figshare) are used for the within-laboratory baseline (V8) but not yet
