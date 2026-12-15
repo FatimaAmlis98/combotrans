@@ -386,4 +386,5 @@ H2 needs matched normal-model dose matrices; none of the integrated sources (ALM
 Sanger, O'Neil via DrugCombDB) contain any, so H2 is not run. H3's question is answered
 descriptively by V5, V7 and V8; a formal H3 (held-out concordance with random-effects I²)
 needs per-unit standard errors, which the committed V7 unit table does not hold, and is
-deferred until DrugCombDB can be downloaded again.
+deferred until DrugCombDB can be downloaded again. *Update 2026-12-15:* the formal H3 is
+pre-specified in Addendum F (above) and was run on DrugCombDB block scores.

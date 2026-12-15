@@ -322,9 +322,50 @@ only through efficacy and exposure. Outputs: `validation/results/h4/h4_report.js
 `h4_matrices.csv`.
 
 **H2 and H3.** H2 is not run: none of the integrated sources has normal-model matrices.
-H3 is addressed descriptively by V5, V7 and V8 (§2b–2d); the formal held-out analysis with
-random-effects I² is deferred until DrugCombDB per-unit data with standard errors can be
-downloaded again (Addendum E).
+H3 was addressed descriptively by V5, V7 and V8 (§2b–2d); the formal held-out analysis
+with random-effects I² was run on 2026-12-15 (§2h, Addendum F).
+
+## 2h. Formal H3 on DrugCombDB: do single-laboratory synergy calls replicate? (2026-12-15; Addendum F)
+
+**Data.** `drugcombs_scored.csv` (SHA-256 `e821d366…0b7302`, the file used for V6/V7), block
+level. The dose-level `drugcombs_response.csv` was not available, so effects are DrugCombDB's
+published block Bliss, not ComboTrans' recomputed Bliss (deviation, Addendum F). Sources were
+assigned by ID range and matched the Addendum B block counts exactly (O'Neil 92,208, CLOUD
+40,160); ALMANAC has 311,604 blocks and 54,893 blocks belong to other, unlabelled studies.
+612 drug pair × cell-line units are tested by two sources, all ALMANAC + O'Neil; **none by
+three**. Variance per source × unit = pooled within-source replicate variance / blocks
+(ALMANAC 29.3 pp², O'Neil 13.6 pp²).
+
+| Endpoint | Result |
+|---|---|
+| E1 ALMANAC synergy calls also synergistic in O'Neil (held out) | **4 / 25, 16 %** (Wilson 95 % CI 6–35 %; cluster bootstrap 3–42 %) |
+| E1 O'Neil synergy calls also synergistic in ALMANAC (held out) | **4 / 55, 7 %** (3–17 %; 2–13 %) |
+| E1 antagonism, ALMANAC → O'Neil / O'Neil → ALMANAC | 2 / 22, 9 % (3–28 %) / 2 / 17, 12 % (3–34 %) |
+| E2 per-unit I² (two sources per unit) | median 0 % (IQR 0–59 %); 88 / 612 (14 %) ≥ 75 % |
+| E2 across units, O'Neil − ALMANAC difference | I² **52 %**, τ² 35 pp², mean offset +2.3 pp (HKSJ 95 % CI 1.6–2.9), prediction interval −9.4 to +13.9 pp |
+| E3 single-unit vs independently replicated (H3 proper) | **not estimable**: 0 units with ≥ 3 independent sources |
+| E4 exploratory: O'Neil synergy calls with 95 % CI wholly > 10 pp vs point-only | 3 / 24 (13 %) vs 1 / 31 (3 %); difference +9 pp (cluster bootstrap −5 to +21 pp) |
+| E5 check vs V7 (ComboTrans Bliss, 594 units) | Spearman ρ O'Neil 0.91, ALMANAC 0.75; DrugCombDB higher by 1.3 / 2.8 pp |
+
+Sensitivity with unit-specific variances: across-unit I² 53 %, per-unit I² ≥ 75 % in 91 units;
+conclusions unchanged.
+
+**Pre-specified rules.** The upper Wilson bound of held-out synergy concordance is below 0.5
+in both directions (0.35, 0.17): single-laboratory synergy calls usually fail to replicate in
+an independent laboratory, which supports H3's premise. Across-unit I² (52 %) is below
+0.75, so the report does not state that between-laboratory differences dominate; about
+half of the variance of the between-laboratory difference exceeds what within-laboratory
+replicate noise explains, and O'Neil scores are on average 2.3 pp higher.
+
+**What this does not show.** H3 itself (independently replicated combinations are more
+reproducible than single-unit ones) remains **untested**: it needs units tested by at least
+three independent laboratories, and DrugCombDB has none at the drug pair × cell-line level.
+E4 compares within-laboratory precision, not independent replication, and its CI includes 0.
+Caveats: ALMANAC and O'Neil differ in matrix design, concentrations, readout and duration;
+the ALMANAC effects agree only moderately with ComboTrans' own (ρ 0.75), which is why E1's
+ALMANAC call count (25) differs from V7's (12); source assignment is inferred from ID ranges;
+O'Neil's four blocks are technical replicates, so its variance is probably understated.
+Outputs: `validation/results/h3/h3_report.json`, `h3_units.csv`; script `scripts/run_h3.py`.
 
 ## 3. Workflow validation on synthetic scenarios
 

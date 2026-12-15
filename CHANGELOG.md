@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+* Formal H3 run on DrugCombDB block scores as pre-specified (validation protocol Addendum F; `scripts/run_h3.py`, `validation/results/h3/`, docs/validation.md §2h). 612 ALMANAC + O'Neil units; held-out synergy concordance 4/25 (16 %) ALMANAC → O'Neil and 4/55 (7 %) O'Neil → ALMANAC; across-unit I² 52 %. The replicated-vs-single-unit comparison is not estimable (no unit with ≥ 3 independent sources). Deviation: DrugCombDB's published Bliss is used because the dose-level file was not available.
 * H4 run on NCI-ALMANAC as pre-specified (validation protocol Addendum E; `scripts/run_h4.py`, `validation/results/h4/`, docs/validation.md §2g): Kendall τ-b 0.40 (95 % CI 0.15–0.55) between mean Bliss and translational category in 836 matrices with PK; 50/278 top-third matrices demoted, all exposure-driven (45 with axitinib). The pre-specified re-prioritisation rule was not met.
 * Fix: `efficacy_dimension` crashed when a synergy metric was available but scored no dose cell (Loewe on some 3×3 ALMANAC grids); now reported as not estimable.
 * H1 run on NCI-ALMANAC (`scripts/run_h1.py`, results in `validation/results/h1/`, docs/validation.md §2f): 15/201 matrices with mean Bliss/ZIP > 10 pp and curated Cmax for both drugs have a limiting ratio > 10 (7.5 %, Wilson 95 % CI 4.6–11.9 %); all 15 contain axitinib. Pair level: 5/14; against total Cmax for both drugs 1/201.
