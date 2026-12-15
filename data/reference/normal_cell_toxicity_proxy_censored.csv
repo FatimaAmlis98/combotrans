@@ -1,0 +1,17 @@
+#(Recorded, used nowhere.) Censored non-malignant potency values for the nine curated-PK
+#drugs, retrieved from the ChEMBL REST API (ChEMBL_37) on 2026-12-15 under the queries of
+#validation protocol Addenda G and H. A censored value is a bound ("> 25 uM"), so it cannot
+#enter the ratio the proxy window needs; these rows are kept so that a reader can see what
+#exists, and so that absence of an exact value is not read as absence of toxicity.
+#`activity_id` is blank where the retrieval that produced the row returned assay and document
+#ids only. Cell-line target ids: MRC5 CHEMBL614181, WI-38 CHEMBL614391, HUVEC CHEMBL613979,
+#HaCaT CHEMBL614392, NHDF CHEMBL614200.
+drug,molecule_chembl_id,cell_line,target_chembl_id,standard_type,relation,standard_value_nm,assay_type,assay_chembl_id,document_chembl_id,activity_id,note
+axitinib,CHEMBL1289926,NHDF,CHEMBL614200,IC50,>,25000.0,A,CHEMBL4412243,CHEMBL4411283,19295281,only non-malignant value found for axitinib in 14 lines
+paclitaxel,CHEMBL428647,HUVEC,CHEMBL613979,IC50,>,10000.0,A,CHEMBL4269969,CHEMBL4266037,,
+paclitaxel,CHEMBL428647,HUVEC,CHEMBL613979,IC50,>,10000.0,A,CHEMBL4269975,CHEMBL4266037,,
+paclitaxel,CHEMBL428647,MRC5,CHEMBL614181,IC50,>,200000.0,A,CHEMBL4391664,CHEMBL4390653,,ChEMBL flags "Outside typical range"
+paclitaxel,CHEMBL428647,WI-38,CHEMBL614391,IC50,>,10000.0,T,CHEMBL5148676,CHEMBL5143720,,
+temozolomide,CHEMBL810,HaCaT,CHEMBL614392,IC50,>,75000.0,A,CHEMBL4828644,CHEMBL4825779,,only non-malignant value found for temozolomide
+vorinostat,CHEMBL98,WI-38,CHEMBL614391,IC50,>,30000.0,T,CHEMBL5099575,CHEMBL5096224,,
+vorinostat,CHEMBL98,HUVEC,CHEMBL613979,IC50,>,50000.0,T,CHEMBL5259661,CHEMBL5257099,,

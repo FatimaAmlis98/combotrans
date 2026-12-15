@@ -49,3 +49,10 @@ proxy for the toxicity side only — it is not evidence about combination select
 is labelled as such in every output. Its pre-specified endpoints were not estimable: five of
 the nine drugs have no non-malignant value, and no cell line has acceptable monotherapy fits
 for both drugs of any pair, so the reported result is the coverage gap itself.
+
+Addendum H (2026-12-15) re-ran H2-proxy with a model-free cancer potency (first 50 % crossing
+of the median monotherapy curve) and the same endpoints: 318 matrices across 6 drug pairs
+became estimable, and the primary Spearman correlation between mean Bliss and the narrower
+proxy window is 0.20 with a cluster-bootstrap 95 % CI of −0.10 to 0.50, i.e. **no association
+detectable** ([validation §2j](validation.md)). Under Addendum G's strict fit the same
+pipeline yields nothing, so the widened result depends on the looser potency definition.

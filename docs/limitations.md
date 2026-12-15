@@ -32,6 +32,14 @@
   estimable because no cell line had acceptable ALMANAC monotherapy fits for both drugs of a
   pair. Clinical toxicity as a second proxy (label-derived dose-limiting toxicities) has not
   been curated.
+* **The widened proxy run buys coverage with precision.** Addendum H re-ran H2-proxy with a
+  model-free cancer potency (first 50 % crossing of the median monotherapy curve) instead of a
+  4PL fit. That made 318 matrices across six drug pairs estimable and found no detectable
+  association (ρ = 0.20, CI −0.10 to 0.50), but the crossing ignores curve shape, 529 of 540
+  median curves are non-monotone because wells are pooled across plates and partner drugs, the
+  bootstrap has only six clusters, and the strict 4PL definition yields no matrices at all —
+  so the computability of this result, not just its value, depends on the potency definition.
+  Only four drugs (bortezomib, docetaxel, paclitaxel, vorinostat) ever enter it.
 
 * The cross-screen comparison (V5) relies on curve-level Sanger summaries. The Sanger
   per-plate fits (figshare) are used for the within-laboratory baseline (V8) but not yet

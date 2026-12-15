@@ -456,3 +456,63 @@ include an immortalised keratinocyte line; publication bias favours compounds an
 reported selectivity; a geometric mean over heterogeneous assays is a summary of convenience,
 not a measurement; and 2D normal-cell potency captures no organ, immune or cumulative
 toxicity. Script: `scripts/run_h2_proxy.py`; outputs `validation/results/h2_proxy/`.
+
+---
+
+# Addendum H (pre-specified 2026-12-15, before any result of the widened run was computed)
+
+H2-proxy under Addendum G produced no estimable endpoint: of 540 drug × cell-line ALMANAC
+monotherapy fits only 91 met the 4PL acceptance rule, and no cell line had an acceptable fit
+for both drugs of a pair that also had proxy values. This addendum changes **one** thing, the
+cancer-side potency definition, and leaves the proxy, the endpoints and the interpretation
+rule as Addendum G fixed them. H2 itself is still not run, and H2-proxy is still a proxy: it
+measures a monotherapy window, not combination selectivity, and nothing about clinical safety.
+
+Already seen at this point: everything in Addendum G's run (§2h) — the per-drug proxy values,
+the 91/540 fit outcome, the 26 surviving drug × cell windows (bortezomib 0.12–0.35, vorinostat
+5.1–8.4) and the zero matrices. Also seen: a scan of nine further non-malignant ChEMBL cell
+lines (below). Not computed, and not inspected in any form: any potency under the new
+definition, any window derived from it, and any correlation with synergy.
+
+## Why not simply widen the proxy
+
+Nine further non-malignant human lines were checked in ChEMBL on 2026-12-15 — MCF-10A
+(CHEMBL614321), NHDF (CHEMBL614200), RPTEC (CHEMBL614883), BJ (CHEMBL614358), HFF
+(CHEMBL614071), HFF-1 (CHEMBL4296427), PBMC (CHEMBL613107), CCD-18Co (CHEMBL4296405) and
+THLE-2 (CHEMBL4296500) — for the five drugs that Addendum G left without a proxy value. The
+only hit was a censored one, axitinib > 25 µM on NHDF (activity 19295281), which is a lower
+bound and cannot enter a ratio. Widening the panel therefore does not unblock the drugs whose
+ALMANAC curves are usable (axitinib, crizotinib, cisplatin); the binding constraint is the
+cancer-side fit, which is what this addendum addresses. The censored values seen so far are
+recorded in `data/reference/normal_cell_toxicity_proxy_censored.csv` and used nowhere.
+
+## Change: model-free cancer potency
+
+For each drug × cancer cell line, pooled monotherapy wells (as in Addendum G) are reduced to
+the median inhibition per distinct concentration, and the potency is the concentration at
+which that median curve first reaches 50 % inhibition, by log-linear interpolation between the
+bracketing concentrations. At least three distinct positive concentrations are required. If
+the median never reaches 50 %, or already exceeds it at the lowest concentration, the value is
+censored and the drug × cell line is excluded (reported, never imputed). No curve model and no
+R² gate apply, because none is fitted; ALMANAC's three-to-eleven point monotherapy series are
+too short for a 4PL to be identifiable, which is what Addendum G ran into. Monotonicity is not
+imposed; the proportion of non-monotone median curves is reported.
+
+## Endpoints, unchanged from Addendum G
+
+Unit, proxy side, window W = IC50_proxy_normal / IC50_cancer, primary endpoint (Spearman of
+mean Bliss against min(W_a, W_b) with a cluster bootstrap over drug pairs, 2,000 resamples,
+seed 20261215), secondary endpoint, interpretation rule and the < 10 matrices / < 2 pairs
+not-estimable rule are exactly as fixed in Addendum G, as are its pre-stated caveats about the
+proxy. One addition: the strict 4PL potency of Addendum G is reported beside the primary
+result as a sensitivity analysis, and a disagreement between the two is reported as a
+dependence on the potency definition rather than resolved in favour of either.
+
+**Pre-stated caveats, additional to Addendum G's.** An interpolated 50 % crossing is a
+threshold read-off, not a fitted parameter: it ignores curve shape, is sensitive to the dose
+grid, and on a noisy or biphasic curve the first crossing may not be the pharmacologically
+meaningful one. Taking the median across pooled wells hides between-plate spread, which the
+4PL route at least penalised through R². The widened coverage therefore buys quantity at the
+cost of precision, and the comparison with Addendum G's definition is the honest statement of
+how much the answer depends on that choice. Script: `scripts/run_h2_proxy.py --potency
+interpolated`; outputs `validation/results/h2_proxy_wider/`.

@@ -323,7 +323,7 @@ only through efficacy and exposure. Outputs: `validation/results/h4/h4_report.js
 
 **H2 and H3.** H2 is not run: none of the integrated sources has normal-model matrices.
 H3 was addressed descriptively by V5, V7 and V8 (§2b–2d); the formal held-out analysis
-with random-effects I² was run on 2026-12-15 (§2i, Addendum F). H2 was reframed as a proxy on 2026-12-15 (§2h).
+with random-effects I² was run on 2026-12-15 (§2i, Addendum F). H2 was reframed as a proxy on 2026-12-15 (§2h) and the proxy re-run with a model-free cancer potency (§2j).
 
 ## 2h. H2-proxy: monotherapy toxicity proxy instead of normal-cell matrices (2026-12-15; Addendum G)
 
@@ -417,6 +417,54 @@ the ALMANAC effects agree only moderately with ComboTrans' own (ρ 0.75), which 
 ALMANAC call count (25) differs from V7's (12); source assignment is inferred from ID ranges;
 O'Neil's four blocks are technical replicates, so its variance is probably understated.
 Outputs: `validation/results/h3/h3_report.json`, `h3_units.csv`; script `scripts/run_h3.py`.
+
+## 2j. H2-proxy with model-free cancer potency (2026-12-15; Addendum H)
+
+Addendum G's run (§2h) had no estimable endpoint because ALMANAC's short monotherapy series
+rarely support a 4PL fit. Addendum H changes **only** the cancer-side potency definition — the
+concentration at which the median pooled monotherapy curve first reaches 50 % inhibition, by
+log-linear interpolation — and leaves the proxy, endpoints and interpretation rule untouched.
+H2 itself is still not run, and this is still a proxy for the toxicity side only.
+
+`python scripts/run_h2_proxy.py --potency interpolated --out validation/results/h2_proxy_wider`
+
+**Coverage.** 448 of 540 drug × cell-line potencies are now estimable (92 censored: the median
+never reaches 50 %), against 91 under Addendum G. Intersected with the four drugs that have a
+proxy value, 234 windows remain, giving **318 matrices across 6 drug pairs** — all pairs among
+bortezomib, docetaxel, paclitaxel and vorinostat. Widening the non-malignant panel was not the
+fix and was not done: a scan of nine further ChEMBL lines found only one value for the five
+missing drugs, censored (axitinib > 25 µM on NHDF), now recorded in
+`data/reference/normal_cell_toxicity_proxy_censored.csv` and used nowhere.
+
+**Primary endpoint: no association detectable.** Spearman ρ between mean Bliss and the narrower
+of a pair's two proxy windows is **0.20, cluster-bootstrap 95 % CI −0.10 to 0.50**; the CI
+includes 0, so under the rule fixed in Addendum G the report states that no association was
+detectable. Secondary (mean of the two windows): ρ = 0.08, CI −0.18 to 0.44.
+
+| pair | matrices | mean Bliss (pp) | mean min log₁₀ window |
+|---|---|---|---|
+| bortezomib + paclitaxel | 57 | 31.0 | −0.10 |
+| bortezomib + vorinostat | 53 | 19.2 | 0.07 |
+| bortezomib + docetaxel | 55 | 9.6 | −0.29 |
+| docetaxel + paclitaxel | 50 | 2.2 | −0.27 |
+| docetaxel + vorinostat | 51 | −1.7 | −0.23 |
+| paclitaxel + vorinostat | 52 | −5.0 | 0.19 |
+
+Per-drug proxy windows (median across cell lines): vorinostat 4.7, bortezomib 1.5, paclitaxel
+0.98, docetaxel 0.63 — i.e. for three of the four drugs the non-malignant reference potency is
+at or below the cancer potency on half the lines.
+
+**Sensitivity: the two potency definitions do not agree on what is computable.** Under Addendum
+G's strict 4PL definition the same pipeline yields 0 matrices, so there is nothing to compare ρ
+against; the widened result exists only because of the looser definition, which is the honest
+statement of how much it depends on that choice.
+
+**Caveats beyond Addendum G's.** 529 of 540 median curves are non-monotone, because wells are
+pooled across plates and partner drugs, so a "first 50 % crossing" can sit anywhere on a noisy
+curve; with six pairs the cluster bootstrap has six clusters and the CI is wide by construction;
+and every window still rests on literature values unmatched to the ALMANAC protocol, with
+bortezomib's resting on a single measurement. Nothing here is evidence about combination
+selectivity or clinical safety. Outputs: `validation/results/h2_proxy_wider/`.
 
 ## 3. Workflow validation on synthetic scenarios
 
