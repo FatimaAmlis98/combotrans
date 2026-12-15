@@ -312,3 +312,71 @@ Sanger, O'Neil via DrugCombDB) contain any, so H2 is not run. H3's question is a
 descriptively by V5, V7 and V8; a formal H3 (held-out concordance with random-effects I²)
 needs per-unit standard errors, which the committed V7 unit table does not hold, and is
 deferred until DrugCombDB can be downloaded again.
+
+---
+
+# Addendum G (pre-specified 2026-12-15, before any normal-cell value was retrieved)
+
+**Why this addendum exists.** H2 as written needs matched normal-model dose matrices. No
+public resource screens drug *pairs* on non-malignant cells at scale, so H2 cannot be tested
+as specified and remains not run. This addendum defines **H2-proxy**, a deliberately weaker
+substitute built from *single-drug* potency on non-malignant human cell lines. H2-proxy is a
+proxy for the toxicity side of selectivity: it says nothing about whether a *combination* is
+selective, and it is labelled as a proxy in every output and write-up. It does not close H2.
+
+Already seen at this point: per-matrix mean Bliss/ZIP, efficacy status and exposure status
+for the 2,058 ALMANAC matrices of the nine PK drugs (H1 §2f, H4 §2g). Not seen: any
+normal-cell potency value, and any pooled ALMANAC monotherapy IC50 (H1/H4 used per-matrix
+fits only).
+
+## Data
+
+**Cancer side.** NCI-ALMANAC (checksummed file, same nine drugs as H1/H4). For each
+drug × cell line, all monotherapy wells of that drug in that line are pooled across plates
+and partner drugs and fitted with `efficacy.dose_response.fit_hill` (bottom fixed at 0) on
+inhibition = 1 − growth fraction. IC50_cancer is the absolute IC50; drug × line pairs whose
+fit fails, is censored, or has R² < 0.8 are dropped (reported as coverage loss).
+
+**Normal side (the proxy).** ChEMBL REST API, release current on the retrieval date, five
+non-malignant human lines fixed here before retrieval: MRC5 (CHEMBL614181), WI-38
+(CHEMBL614391), IMR-90 (CHEMBL612577), HUVEC (CHEMBL613979), HaCaT (CHEMBL614392). HEK293 is
+excluded as a comparator (adenovirus-transformed embryonic kidney). Activities are kept when
+`standard_type` ∈ {IC50, GI50, CC50}, `standard_units` = nM and `standard_relation` = '='
+(censored values excluded); the retrieved rows are committed to
+`data/reference/normal_cell_toxicity_proxy.csv` with ChEMBL activity, assay and document ids.
+Per drug, the proxy toxicity concentration is the **geometric mean** of its kept activities,
+and the spread is reported as the min–max range; a drug with no kept activity has no proxy
+value and is excluded from the endpoints (reported, never imputed as "non-toxic").
+
+## Endpoints
+
+Unit = one ALMANAC dose matrix (drug pair × cell line) whose two drugs both have a proxy
+value and whose two monotherapy IC50s in that cell line are both estimable.
+
+1. **Proxy window per drug × cell line:** W = IC50_proxy_normal / IC50_cancer (log10
+   reported). W > 1 means the drug is more potent on the cancer line than on the
+   non-malignant reference.
+2. **Primary:** Spearman correlation between the matrix mean Bliss and min(W_a, W_b), the
+   narrower of the pair's two windows, with a cluster bootstrap 95 % CI over drug pairs
+   (2,000 resamples, seed 20261215).
+3. **Secondary:** the same correlation against the geometric mean of W_a and W_b.
+4. **Descriptive:** per-drug proxy values, their n and range, the drugs with no proxy data,
+   and the matrices lost at each step.
+
+**Interpretation rule, fixed in advance.** If the 95 % CI of the primary correlation excludes
+0 and is positive, the report states that, *on this proxy and with its coverage*, more
+synergistic combinations tend to pair drugs with wider monotherapy windows. If it excludes 0
+and is negative, the opposite is stated. If it includes 0, the report states no association
+was detectable. In all three cases the report must state that the proxy mixes literature
+assays with different readouts, exposure durations and laboratories, that it replaces a
+matched normal-cell *combination* matrix with single-drug values, and that it cannot support
+any claim about combination selectivity or clinical safety. If fewer than two drug pairs or
+fewer than ten matrices survive, the endpoints are reported as not estimable and only the
+coverage description is given.
+
+**Pre-stated caveats.** ChEMBL rows come from unrelated publications and are not matched to
+the ALMANAC protocol (48 h, sulforhodamine B, NCI-60 conditions); "non-malignant" lines
+include an immortalised keratinocyte line; publication bias favours compounds and lines with
+reported selectivity; a geometric mean over heterogeneous assays is a summary of convenience,
+not a measurement; and 2D normal-cell potency captures no organ, immune or cumulative
+toxicity. Script: `scripts/run_h2_proxy.py`; outputs `validation/results/h2_proxy/`.
