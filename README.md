@@ -14,6 +14,16 @@ integration.**
 > predict individual patient outcomes, calculate clinical doses, establish clinical
 > efficacy, or replace medical or regulatory evaluation.
 
+## The dashboard
+
+| Overview | Per-combination assessment |
+|---|---|
+| ![ComboTrans dashboard home](docs/img/dashboard_home.png) | ![Translational assessment page](docs/img/dashboard_assessment.png) |
+
+Ten Streamlit pages over the same analysis engine as the CLI and API. Every verdict carries
+the rule that produced it, the evidence behind it and what is missing — shown here on the
+synthetic demonstration dataset.
+
 ## Why
 
 A synergistic dose matrix is not evidence that a combination is worth translating. Activity
