@@ -66,6 +66,10 @@ Without [uv](https://docs.astral.sh/uv/): `python3.12 -m venv .venv && source .v
 
 Docker: `docker compose up --build` (API :8000, dashboard :8501).
 
+The dashboard also deploys to Streamlit Community Cloud as-is: point it at `app/Home.py`,
+which installs `app/requirements.txt` and starts on the committed demo dataset with no
+setup step.
+
 The demo dataset (`data/demo`) is **SYNTHETIC DEMONSTRATION DATA — NOT EXPERIMENTAL
 EVIDENCE**: six scenarios (strong; synergy only above human exposure; missing normal-cell
 data; contradictory studies; insufficient dose coverage; missing PK).
