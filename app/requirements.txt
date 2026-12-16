@@ -1,0 +1,9 @@
+# Dependencies for the deployed Streamlit dashboard (Streamlit Community Cloud).
+#
+# Community Cloud installs this file; it does not read pyproject.toml or uv.lock.
+# "." installs ComboTrans itself from src/ together with its runtime dependencies,
+# and the "dashboard" extra adds Streamlit and Plotly. Keeping it as an extra means
+# the versions can never drift from pyproject.toml.
+#
+# App entry point: app/Home.py   Python: 3.12
+.[dashboard]
