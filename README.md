@@ -1,5 +1,7 @@
 # ComboTrans
 
+https://combotrans-m9wsv2u2pjhlz378zhccui.streamlit.app/
+
 [![CI](https://github.com/FatimaAmlis98/combotrans/actions/workflows/ci.yml/badge.svg)](https://github.com/FatimaAmlis98/combotrans/actions/workflows/ci.yml)
 [![Docs](https://github.com/FatimaAmlis98/combotrans/actions/workflows/docs.yml/badge.svg)](https://github.com/FatimaAmlis98/combotrans/actions/workflows/docs.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
