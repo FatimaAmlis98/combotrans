@@ -30,6 +30,14 @@ misfit. SEs are asymptotic.
 
 ## 3. Synergy reference models
 
+Where this section follows a SynergyFinder convention, the tool referred to is SynergyFinder
+(Ianevski *et al.* *Bioinformatics* 2017;33(15):2413–2415, doi:10.1093/bioinformatics/btx162)
+and SynergyFinder 2.0 (Ianevski *et al.* *Nucleic Acids Res* 2020;48(W1):W488–W493,
+doi:10.1093/nar/gkaa216). Both have published corrections
+(doi:10.1093/bioinformatics/btaa102 and doi:10.1093/nar/gkac552); the full citations with
+their corrections are in
+[scientific methodology §8](scientific_methodology.md#8-related-work-and-positioning).
+
 ### Bliss independence
 E_AB = E_A + E_B − E_A·E_B using *observed* monotherapy responses at the tested doses.
 *Interpretation:* drugs act through probabilistically independent mechanisms.

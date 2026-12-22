@@ -12,14 +12,27 @@
   against the actual download.
 * NCI-ALMANAC exposure duration is not stored per row; it is left missing unless supplied.
 * Public combination screens rarely include non-malignant models, so selectivity is often
-  *insufficient* — this reflects the evidence base, not a software default. A search for
-  public normal-cell combination matrices found none accessible (see data sources).
-* **No public dataset tests drug pairs on healthy cells at scale.** None of ALMANAC, the
-  Sanger anchored screens, O'Neil/DrugCombDB, DrugComb or SYNERGxDB contains a dose matrix of
-  a drug pair on a non-malignant model with both monotherapies under matched conditions, so
-  hypothesis H2 (combination selectivity) cannot be tested on public data at all. What it
-  needs is a combination matrix plus both single agents on a normal model, run under the same
-  conditions as the cancer screen; collecting that requires a screen nobody has published.
+  *insufficient* — this reflects the evidence base, not a software default. A search of the
+  major combination repositories found no normal-cell combination matrix in them (see data
+  sources); one dataset outside them does exist, qualified in the bullet below.
+* **No standardised normal-cell panel exists; one small matched primary-cell dataset does, and
+  it is haematopoietic.** None of ALMANAC, the Sanger anchored screens, O'Neil/DrugCombDB,
+  DrugComb or SYNERGxDB contains a dose matrix of a drug pair on a non-malignant model with
+  both monotherapies under matched conditions. One dataset outside those sources does:
+  SynToxProfiler's `AnnotExample.xlsx` (Ianevski *et al.*, *PLoS Comput Biol* 2020;16(2):e1007604,
+  doi:10.1371/journal.pcbi.1007604), 20 drug pairs as full 8 × 8 matrices on T-PLL patient
+  cells and healthy control cells, with both monotherapy arms — 20 pairs from one study on
+  primary cells, so not a panel and one reproducibility unit, but in the right compartment and
+  downloadable. It is not yet imported. The earlier wording of this bullet — *no public dataset
+  tests drug pairs on healthy cells at scale* — overstated the absence; the accurate claim is
+  that no **standardised** panel exists. Four independent groups confirmed that in December
+  2026, and two of them observed that building one would need industrial-scale effort. See
+  [scientific methodology §2.1](scientific_methodology.md#21-the-selectivity-dimension-which-comparator-and-what-does-not-exist).
+* **A tissue-matched normal model is not the right comparator.** Dose-limiting toxicities of
+  cancer medicines are frequently in tissues other than the tumour's origin, so selectivity is
+  assessed against haematopoietic and gut-epithelial comparators; out-of-compartment
+  comparators are reported as context and cannot set the status. Earlier versions of
+  `selectivity/engine.py` and `evidence/recommendations.py` stated the opposite.
 * **The H2 substitute is a proxy, and a thin one.** H2-proxy (validation protocol Addendum G,
   validation §2h) replaces the missing normal-cell *combination* matrix with *single-drug*
   potency on five non-malignant human cell lines taken from ChEMBL. It measures a monotherapy
