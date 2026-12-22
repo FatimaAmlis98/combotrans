@@ -111,7 +111,9 @@ def assess_selectivity(df: pd.DataFrame, eff: EfficacyResult) -> SelectivityAsse
             meta_n = {"assay": row["assays"].split("|")[0] if row["assays"] else "",
                       "duration_h": float(row["durations_h"].split("|")[0])
                       if row["durations_h"] else None,
-                      "response_types": mc.response_types}
+                      "response_types": sorted(
+                          set(row["response_types"].split("|")))
+                      if row.get("response_types") else []}
             issues = comparability(_meta(mc), meta_n, rules["max_duration_difference_h"])
             si = selectivity_index(drug, fits_c.get(key), fn, issues, min_r2)
             d = si.__dict__.copy()

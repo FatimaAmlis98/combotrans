@@ -34,6 +34,7 @@ def make_block(
     schedule="simultaneous",
     duration_h=72.0,
     assay="CTG",
+    response_type="inhibition_fraction",
     include_vehicle=True,
 ) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
@@ -62,7 +63,7 @@ def make_block(
                     "drug_b_original": db, "conc_a_um": float(a), "conc_b_um": float(b),
                     "conc_a_original": f"{a} uM", "conc_b_original": f"{b} uM",
                     "schedule": schedule, "duration_h": duration_h,
-                    "response_type": "inhibition_fraction", "response_original": y,
+                    "response_type": response_type, "response_original": y,
                     "inhibition": y, "control_type": ctrl, "is_synthetic": True,
                 })
                 k += 1
