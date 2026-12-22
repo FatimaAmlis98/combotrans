@@ -13,7 +13,8 @@ def normal_models_for_pair(df: pd.DataFrame, drug_a: str, drug_b: str) -> pd.Dat
     n = df[(df["model_type"] == "normal") & (df["control_type"] == "none")]
     if n.empty:
         return pd.DataFrame(columns=["cell_line", "tissue", "has_combination", "has_mono_a",
-                                     "has_mono_b", "assays", "durations_h"])
+                                     "has_mono_b", "assays", "durations_h",
+                                     "response_types"])
     rows = []
     for cl, g in n.groupby("cell_line"):
         pair = ((g["drug_a"] == drug_a) & (g["drug_b"] == drug_b)) | \
@@ -30,5 +31,7 @@ def normal_models_for_pair(df: pd.DataFrame, drug_a: str, drug_b: str) -> pd.Dat
                          has_combination=has_combo, has_mono_a=mono(drug_a),
                          has_mono_b=mono(drug_b),
                          assays="|".join(sorted(set(map(str, g["assay"])))),
-                         durations_h="|".join(sorted({f"{x:g}" for x in g["duration_h"].dropna()}))))
+                         durations_h="|".join(sorted({f"{x:g}" for x in g["duration_h"].dropna()})),
+                         response_types="|".join(
+                             sorted(set(map(str, g["response_type"]))))))
     return pd.DataFrame(rows)
