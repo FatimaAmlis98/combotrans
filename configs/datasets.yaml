@@ -76,7 +76,9 @@ datasets:
     provider: Liu et al.
     official_url: http://drugcombdb.denglab.org/
     download_url: http://drugcombdb.denglab.org/download/drugcombs_response.csv
-    publication: "Liu H et al. Nucleic Acids Res 2020;48(D1):D871-D881. doi:10.1093/nar/gkz1007"
+    publication: "Liu H et al. Nucleic Acids Res 2020;48(D1):D871-D881. doi:10.1093/nar/gkz1007
+      (PMID 31665429). Correction published: Nucleic Acids Res 2021;49(18):10801-10802,
+      doi:10.1093/nar/gkab836, PMID 34530436."
     license: "See DrugCombDB terms; aggregates other datasets (including NCI-ALMANAC)."
     access: automatic
     expected_sha256: 3f67aab5efc4df3ae60fc95122b6daf5016f6fde40abc1be115a9683ad69bf73
@@ -201,7 +203,15 @@ datasets:
     official_url: https://drugs.ncats.io/
     access: manual
     manual_instructions: >
-      PK values must be curated from drug labels, regulatory reviews or peer-reviewed PK
-      studies into data/reference/pk_curated.csv, with citation, population and regimen for
-      each row. ComboTrans ships NO real PK values: none were verified during development.
+      ComboTrans ships curated, label-verified human PK for NINE drugs: axitinib, bortezomib,
+      cisplatin, crizotinib, docetaxel, nilotinib, paclitaxel, temozolomide and vorinostat.
+      Values were curated from FDA labels and verified against DailyMed on 2026-12-12; the
+      full audit, including the source sentence behind every row, is in
+      data/reference/pk_review/VERIFICATION.md. Coverage is incomplete even for these nine:
+      cisplatin, crizotinib and docetaxel have no Cmax, and paclitaxel no protein-binding
+      point estimate. Any drug not in that list returns *insufficient PK evidence* until it
+      is curated from drug labels, regulatory reviews or peer-reviewed PK studies into
+      data/reference/pk_curated.csv, with citation, population and regimen for each row.
+      Label values are typical-patient means; between-patient variability is recorded, not
+      propagated.
     adapter: combotrans.ingestion.pharmacokinetics
