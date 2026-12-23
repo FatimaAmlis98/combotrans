@@ -18,7 +18,12 @@ structure and identifier agreement across datasets were computed from the files 
 Every number below was computed in this audit unless it is explicitly attributed to a
 committed result file or document.
 
-**Audit limits, stated up front.** Four registered datasets could not be fetched (§6), so for
+**Headline.** Twelve of the thirteen registered datasets that carry a checksum were downloaded
+and hashed, and **eleven match**. The twelfth, the Sanger breast anchored screen, **does not**:
+the portal re-exported it on 7 December 2026 and the registered download no longer verifies, so
+the committed V5 cross-screen result rests on a file the source no longer serves (§2.6).
+
+**Audit limits, stated up front.** Three registered datasets could not be fetched (§6), so for
 those the verdict rests on the repository's own records and is marked as such. The response-level
 DrugCombDB file (`drugcombs_response.csv`, 6.1 M rows) is not in the project folder and its host
 is down, so the DrugCombDB findings below are from the block-level `drugcombs_scored.csv` only.
@@ -34,7 +39,7 @@ Nothing here re-validates a *method*; this is an audit of inputs.
 | `nci_almanac_names` | **matches** | **Usable with a caveat**: 108 rows for 105 NSC ids — three NSCs carry two names each (§5.1). |
 | `sanger_jaaks_original` | **matches** | **Usable with a named caveat**: 68.8 % of the reported IC50s lie above the highest concentration tested; 12,052 rows have an impossible doubling time (§2.2). |
 | `sanger_jaaks_validation` | **matches** | **Usable with the same caveat** (70.9 % extrapolated). Replication *is* computable here (97.8 % of units have ≥ 2 plates), unlike the original screen (14.6 %). |
-| `sanger_anchor_breast` | **not verifiable here** | **Unverified.** Host not allowed in this environment (§6). |
+| `sanger_anchor_breast` | **DOES NOT MATCH** | **Not usable as registered.** The portal now serves a different file; `combotrans datasets download sanger_anchor_breast` will fail its own checksum. Separately: `Library IC50` is unlabelled and not in µM, and every one of 13,794 repeated design cells disagrees (§2.6). |
 | `drugcomb` | no checksum registered | **Not usable**: never imported, site unreachable, default mapping unverified. Unchanged from the repository's own record. |
 | `drugcombdb` (response level) | **not verifiable here** | **Unverified.** Host unreachable; file absent from the project folder (§6). |
 | `drugcombdb` (block level, project folder) | **matches** the hash recorded in `validation/results/drugcombdb_validation.json` | **Usable with named caveats**: 382 sham blocks, 10 blank drug names, scores ranging to ±1.7 million (§3.1). |
@@ -240,10 +245,10 @@ registry note exactly, including the absence of Hermes 3. Three findings:
    `Drug Concentration` without filtering on `Unit` treats 0.2 % DMSO as 0.2 µM of a drug
    called "DMSO". `concentration_ranges_tested()` escapes this only because DMSO is not in the
    ED table; it is a live hazard for any future use of the column.
-2. **Signals that cannot be what they claim.** 25,372 wells have negative
+4. **Signals that cannot be what they claim.** 25,372 wells have negative
    `CPS (normalized)` (to −128,740) and therefore negative viability (to −0.080); 167,232
    wells have viability above 1 (to 1.975).
-3. **A truncated final record.** The last row (Melmet 1, plate 22, entospletinib 20 µM)
+5. **A truncated final record.** The last row (Melmet 1, plate 22, entospletinib 20 µM)
    has `Viability` = 0.78 — two decimal places where every other row has fifteen — and empty
    `Viability (%)`, `Inhibition` and `Inhibition (%)`. It is the only row in the file with any
    missing value. As with ALMANAC, the damage is in the last record of the file.
@@ -326,7 +331,70 @@ be computed stands.
 comfortably inside `quality_rules.controls.vehicle_max_abs_mean_inhibition` (0.10 on a 0–1
 scale, i.e. 10 pp).
 
-### 2.6 DepMap 24Q4 Public
+### 2.6 Sanger breast anchored screen, curve-level summaries (`sanger_anchor_breast`)
+
+The GDSC combinations portal was not reachable when the rest of this audit was run; it was
+allowed partway through and the file was then fetched. **This is the one registered dataset
+whose checksum does not match.**
+
+| | value |
+|---|---|
+| registered `expected_sha256` | `aee131238bb21f8cac72886fc300d84918cdd0283e6a95b711a58fc3de5ccc2b` |
+| hash of the gzip served on 2026-12-23 | `c74c8c1ff28281db6933eca5d55962993cdc8149d86f599cc1d67bbf53675c26` |
+| hash of the CSV inside it | `21768877…eba2b7` |
+
+Neither matches. The gzip member's own stored timestamp is **7 December 2026 11:57 UTC**,
+i.e. the portal re-exported this file **after** the V5 run of 3 November 2026, whose
+`cross_screen_validation.json` records the registered hash under the filename
+`breast_anchor_combo.csv.gz`.
+
+**What this does and does not establish.** gzip stores an mtime in its header, so a re-export
+of byte-identical content would also change the hash. Without the November copy — which is not
+committed, by design — it cannot be told from here whether the *content* changed or only the
+wrapper. What is certain is that:
+
+* `combotrans datasets download sanger_anchor_breast` now **fails its own verification**, so
+  the dataset is not currently fetchable through the registry.
+* **V5 cannot be reproduced from the live source.** The cross-screen reproducibility result
+  (ρ = 0.21, κ = 0.02, 2/82 replication) rests on a file the portal no longer serves.
+* The registry entry carries no `filename` and no `version` for this dataset, while the
+  committed result names `breast_anchor_combo.csv.gz`. There is nothing in the registry to say
+  which release the registered hash belongs to.
+
+This needs a decision from a person, which is why it is reported and not acted on: either the
+November file is recovered and the registry pinned to a stated release, or the registry is
+re-pinned to the December export and V5 is re-run and re-reported against it. Re-pinning the
+hash without re-running V5 would leave a validation result attributed to a file that was never
+audited.
+
+**The file as served today**: 163,470 rows × 20 columns, no missing values, 52 cell lines,
+25 anchors, 52 library drugs, 1,275 anchor–library pairs, breast only. 6,870 rows carry
+`Synergy? = 1`.
+
+**A unit trap.** `Library IC50` and `Combo IC50` carry no unit in the header and sit beside
+`Anchor Conc` and `Maxc`, which are in µM. They are not in µM: they run from **−3.71 to 19.50**,
+with **446 negative values**, which no concentration can take. They are the log-scale `XMID`
+quantity that the figshare release publishes as *two* columns — `LIBRARY_XMID` (log) and
+`LIBRARY_XMID_uM` (µM) — where this release publishes one, unlabelled. Worse, **no value
+exceeds 30, the largest `Maxc` in the file**, so a naive reading as µM looks plausible and
+produces no out-of-range warning. Any µM comparison or ΔIC50 computed from these columns is
+wrong by a change of scale. The extrapolation finding of §2.2 stands on the figshare files,
+where the µM column is explicit; it cannot be restated from this file without the portal's
+conversion.
+
+**Every repeated design cell disagrees.** 13,794 (cell line, anchor, anchor concentration,
+library drug) combinations appear more than once, covering 49,664 rows, and **not one of the
+13,794 has two agreeing `Delta Emax` values** — median spread 0.0605, maximum 0.5385. No row is
+a duplicate of another in all 20 columns. These are genuine replicate curve fits, so an
+interval *is* computable in this screen; it also means any code keying on that 4-tuple picks
+one of several conflicting records without being told there were others.
+
+**The vendor's own synergy flag does not agree with ΔEmax in direction.** Rows flagged
+`Synergy? = 1` include `Delta Emax` down to **−0.3233**, and unflagged rows reach **+0.4899**.
+V5 used ΔEmax, which is the defensible choice, but the two cannot be used interchangeably and
+nothing records that.
+
+### 2.7 DepMap 24Q4 Public
 
 Both files hash to their registered SHA-256. `CRISPRGeneEffect.csv` is 1,178 models × 17,916
 genes, gene effect from −5.48 to 4.86, **0.854 % of cells missing** (180,307), spread over 973
@@ -566,49 +634,63 @@ it is on, and the melanoma AUC column (§2.3) has no stated convention at all.
 
 | Dataset | Why not |
 |---|---|
-| `sanger_anchor_breast` | `gdsc-combinations.depmap.sanger.ac.uk` is not allowed in this environment; the proxy refused the connection (HTTP 403, `connect_rejected`). Its registered SHA-256 `aee13123…ccb2b` matches the hash recorded for `breast_anchor_combo.csv.gz` in `cross_screen_validation.json`, so the registry and the committed V5 result agree with each other — but neither was checked against the source today. The registry records no `filename` for this entry while the result file names one. |
+| `sanger_anchor_breast` | Was blocked when the rest of the audit ran; the host was allowed partway through and the file **was** fetched. It does not match its registered checksum — see §2.6, which supersedes this row. |
 | `drugcombdb` response level | `drugcombdb.denglab.org` did not resolve or connect. The registered `expected_sha256` `3f67aab5…9bf73` equals the hash recorded in `drugcombdb_validation.json`, so again the two internal records agree; the 6.1 M-row file itself was not seen. |
 | `drugcomb` | Manual access; site unreachable since 2026-11-03 per the registry; no checksum registered; never imported. |
 | `sanger_pancancer_2024` | Manual access; no `download_url`, no checksum, no `filename`; not imported. |
 | API sources | No fixed artefact. `chembl_normal_cell_toxicity_proxy` was audited through its committed CSV instead (§4.2). |
 
-Two of these four — the Sanger breast screen and the DrugCombDB response file — carry
-registered checksums that cannot be re-verified from here. Both are load-bearing: V5 and V6/V7
-rest on them.
+One of these remains genuinely unverifiable from here: the DrugCombDB response-level file,
+whose host is down. It is load-bearing — V6 and V7 rest on it — and its registered
+`expected_sha256` agrees with the hash in `drugcombdb_validation.json`, so the repository's two
+internal records are consistent with each other; the file itself was not seen.
+
+The Sanger breast screen started in this table and did not stay there: once the host was
+allowed, the file was fetched and **its checksum does not match the registry** (§2.6). That is
+the single most consequential finding of this audit, because V5 rests on a file the portal no
+longer serves.
 
 ---
 
 ## 7. Where this audit contradicts or qualifies the repository's own record
 
-1. **`docs/data_sources.md`: the figshare Sanger files are "MD5 checked".** They are SHA-256
+Twelve items, heaviest first.
+
+1. **`configs/datasets.yaml`: `sanger_anchor_breast`'s `expected_sha256`.** The portal serves a
+   different file as of 7 December 2026. The registered download no longer verifies, and V5
+   cannot be reproduced from the live source. (§2.6)
+2. **The Sanger breast file's `Library IC50` / `Combo IC50` columns are not in µM** and carry no
+   unit, while `Maxc` and `Anchor Conc` beside them are. 446 values are negative. No value
+   exceeds the largest `Maxc`, so a wrong reading raises no warning. (§2.6)
+3. **`docs/data_sources.md`: the figshare Sanger files are "MD5 checked".** They are SHA-256
    checked, in both the registry and the committed result. (§2.2)
-2. **`docs/data_sources.md` and `configs/datasets.yaml`: the melanoma files "use `;` as field
+4. **`docs/data_sources.md` and `configs/datasets.yaml`: the melanoma files "use `;` as field
    separator and `,` as decimal separator".** `AUCs.csv` is comma-separated. Parsed as
    documented it yields zero columns. (§2.3)
-3. **`configs/datasets.yaml`: the melanoma AUC file "omits MM382, MM388 and one drug relative
+5. **`configs/datasets.yaml`: the melanoma AUC file "omits MM382, MM388 and one drug relative
    to the ED table".** It omits two cell lines and one drug *and renames a second*
    (`Sapatinib` → `Sapitinib`), leaving 59 joinable drugs. The code already uses 59. (§2.3)
-4. **`configs/datasets.yaml`: the melanoma annotation gives "Cellosaurus IDs … for the 25
+6. **`configs/datasets.yaml`: the melanoma annotation gives "Cellosaurus IDs … for the 25
    lines".** Five of 25 have no Cellosaurus id, and seven of 25 names do not match the data
    tables. (§2.4)
-5. **`configs/datasets.yaml` and the live report §5.9: SynToxProfiler has "no replicates …
+7. **`configs/datasets.yaml` and the live report §5.9: SynToxProfiler has "no replicates …
    one reproducibility unit".** Shared monotherapy arms give 140 repeated (drug, concentration,
    arm) cells, 92 of which disagree, median 2.25 pp, max 22.15 pp. A well-to-well interval
    *is* computable for the monotherapy arms. (§2.5)
-6. **Nothing in the repository records that SynToxProfiler's `Response` is clipped.** 39.7 % of
+8. **Nothing in the repository records that SynToxProfiler's `Response` is clipped.** 39.7 % of
    all wells read exactly 0 and every top-dose corner reads exactly 100. This qualifies the
    registry's claim that the dataset supports Loewe and ZIP. (§2.5)
-7. **`within_lab_validation.json` caveat: "glossary descriptions of EXP/OBS AUC appear
+9. **`within_lab_validation.json` caveat: "glossary descriptions of EXP/OBS AUC appear
    swapped".** The data are internally consistent as `DELTA = EXP − OBS`, the same convention as
    the ΔEmax the project uses. The caveat applies to the glossary, not the file. (§2.2)
-8. **Nothing records that 68.8 % of the Sanger `LIBRARY_XMID_uM` values are extrapolated beyond
+10. **Nothing records that 68.8 % of the Sanger `LIBRARY_XMID_uM` values are extrapolated beyond
    the tested range**, while the melanoma ED values are censored for exactly this reason. The
    repository's `secondary_delta_ic50` endpoint is computed on the uncensored column. (§2.2)
-9. **`configs/datasets.yaml`: curated PK "coverage is incomplete even for these nine:
+11. **`configs/datasets.yaml`: curated PK "coverage is incomplete even for these nine:
    cisplatin, crizotinib and docetaxel have no Cmax, and paclitaxel no protein-binding point
    estimate".** True but partial: 12 of 36 cells are empty, and only four of nine drugs have
    all four parameters. (§4.1)
-10. **`validation.md` §2h: the ChEMBL proxy supports "a labelled proxy and nothing stronger".**
+12. **`validation.md` §2h: the ChEMBL proxy supports "a labelled proxy and nothing stronger".**
     On the numbers it supports less than that; a 48,000-fold within-cell-line spread over four
     drugs is an absence of knowledge, not a weak measurement. (§4.2)
 
