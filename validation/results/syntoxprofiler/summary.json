@@ -1,0 +1,83 @@
+{
+  "generated_utc": "2026-12-23T03:20:56+00:00",
+  "combotrans_version": "0.1.0",
+  "rule_set_version": "1.0.0",
+  "dataset_id": "syntoxprofiler_tpll",
+  "publication": "doi:10.1371/journal.pcbi.1007604",
+  "source_file": "AnnotExample.xlsx",
+  "source_sha256": "ef2a1b9dde56d159f209af7bd37ed298387378a79dceeae33f4a319b4f5fac25",
+  "conditions_curated_from_publication": true,
+  "assay": "CellTiter-Glo",
+  "duration_h": 72.0,
+  "design": {
+    "n_rows": 2560,
+    "n_pairs": 20,
+    "n_drugs": 21,
+    "n_rows_rejected_in_harmonisation": 0,
+    "wells_per_pair_per_condition": [
+      64
+    ],
+    "combination_wells_per_pair_per_condition": [
+      49
+    ],
+    "monotherapy_wells_per_pair_per_condition": [
+      14
+    ],
+    "replicates_per_concentration_point": [
+      1
+    ],
+    "n_donors_per_arm": 1,
+    "donors_are_paired": false
+  },
+  "e1_efficacy_vs_toxicity": {
+    "n_pairs": 20,
+    "spearman_rho": 0.8075187969924811,
+    "spearman_p": 1.672632854671641e-05,
+    "pearson_r": 0.8051626682329996,
+    "pearson_p": 1.849059911520649e-05,
+    "bootstrap_ci95_over_pairs": [
+      0.5018507972665148,
+      0.9508504911286797
+    ],
+    "n_bootstrap_resamples": 5000,
+    "efficacy_median": 51.58059313899096,
+    "toxicity_median": 13.934912574303286,
+    "wilcoxon_statistic": 15.0,
+    "wilcoxon_p": 0.0002613067626953125,
+    "n_pairs_toxicity_at_least_efficacy": 4,
+    "median_toxicity_over_efficacy_ratio": 0.40002417005074764
+  },
+  "e2_combotrans_selectivity": {
+    "status_counts": {
+      "selective": 14,
+      "not_selective": 6
+    },
+    "status_counts_with_at_least_5_effective_cells": {
+      "selective": 13
+    },
+    "n_pairs_with_fewer_than_5_effective_cells": 7,
+    "median_mean_delta_effective": 0.5402155557526478,
+    "median_normal_inhibition_at_effective_doses": 0.2827625924805061,
+    "normal_inhibition_at_effective_doses_range": [
+      0.13953046567951502,
+      0.3566983893182341
+    ],
+    "comparator_in_permitted_compartment": true
+  },
+  "e3_synergy": {
+    "median_bliss_patient_pp": 0.26329174342515965,
+    "median_bliss_healthy_pp": 1.3518827065257808,
+    "n_pairs_more_synergy_in_healthy": 12,
+    "n_pairs_synergistic_in_both": 11,
+    "spearman_synergy_vs_selective_efficacy": -0.33533834586466166,
+    "spearman_synergy_vs_selective_efficacy_p": 0.1483572986184929
+  },
+  "e4_correspondence_with_paper_table_1": {
+    "spearman_efficacy": 0.7562317994623827,
+    "spearman_toxicity": 0.623494682980835,
+    "spearman_selective_efficacy": 0.691265844174404,
+    "max_absolute_efficacy_difference": 81.7679278488418,
+    "reproduces_published_values": false,
+    "note": "Ranks agree strongly but the values do not match: the paper's Table 1 is computed over the most synergistic 3x3 window under ZIP, and the quadrature rule behind Eq 1 is not stated. The correspondence between this file and the paper's analyses must be confirmed with the authors before anything is published on it (implementation plan section 9.1, item 4)."
+  }
+}
