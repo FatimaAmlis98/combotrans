@@ -82,9 +82,17 @@ the selectivity module is ready for them (see the data dictionary, `model_type =
 ### Re-checked 2026-12-15, and the proxy that replaced it
 
 The search was repeated on 2026-12-15 over DrugComb, SYNERGxDB and the sources above: still no
-public dose matrix of a drug pair on a non-malignant model with both monotherapies. No public
-dataset tests drug pairs on healthy cells at scale, so H2 is not testable on public data and
-the gap is recorded as a limitation.
+public dose matrix of a drug pair on a non-malignant model with both monotherapies, so H2 was
+not testable on those sources and the gap was recorded as a limitation.
+
+**Qualified 2026-12-22.** The conclusion drawn from that search — *no public dataset tests drug
+pairs on healthy cells at scale* — overstated the absence and should read: **no standardised
+normal-cell panel exists; one small matched primary-cell dataset does, and it is
+haematopoietic.** SynToxProfiler's `AnnotExample.xlsx` (Ianevski *et al.*, *PLoS Comput Biol*
+2020;16(2):e1007604, doi:10.1371/journal.pcbi.1007604, PMID 32012154) holds 20 drug pairs as
+full 8 × 8 dose matrices on T-PLL patient cells and healthy control cells, with both
+monotherapy arms, and was not covered by the sources searched above. It is not yet imported.
+See [scientific methodology §2.1](scientific_methodology.md#21-the-selectivity-dimension-which-comparator-and-what-does-not-exist).
 
 As a substitute, **single-drug** potency on non-malignant human cell lines was taken from
 ChEMBL (release ChEMBL_37, retrieved 2026-12-15) for the nine curated-PK drugs and committed to
