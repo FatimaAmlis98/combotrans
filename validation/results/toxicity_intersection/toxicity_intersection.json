@@ -1,0 +1,131 @@
+{
+  "addendum": "J",
+  "section": "3 (the intersection, computed before the curation)",
+  "generated_utc": "2026-12-23T08:34:50.159054+00:00",
+  "combotrans_version": "0.1.0",
+  "python": "3.13.18",
+  "inputs": {
+    "ComboDrugGrowth_Nov2017.csv": "085747b9ebfcd9b4e7eceb8feb5f2a4975108585c039960bdd07cec3b83a8ff1",
+    "ComboCompoundNames_small.txt": "a8716065613a37ca8b71d2b9c8a0be2f2cecab0217309f63d9ca086a47b0fb07",
+    "drugcombs_scored.csv": "e821d3662703c931852d77f237e1ad914659ff2f8b2515f032666271ee0b7302",
+    "toxicity_candidate_pairs.csv": "e4d974830a4b9d08010ed163ef78c5adaa1a74db329a6e3f18c5181393e2b754",
+    "screen_drug_name_map.csv": "a950b45798dbce94734354e27823c51686d43cafee72957bbd63c82c4e430715"
+  },
+  "nothing_read_from_any_score_column": true,
+  "screen_universe": {
+    "almanac": {
+      "source": "NCI-ALMANAC ComboDrugGrowth_Nov2017",
+      "unordered_drug_pairs": 5242,
+      "distinct_drugs": 104,
+      "panels": 9,
+      "pairs_in_all_9_panels": 5219,
+      "pairs_with_fewer_than_4_panels": 2,
+      "panel_coverage_distribution": {
+        "2": 1,
+        "3": 1,
+        "4": 4,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 14,
+        "9": 5219
+      }
+    },
+    "oneil": {
+      "source": "DrugCombDB scored, IDs 1-92208",
+      "unordered_drug_pairs": 583,
+      "distinct_drugs": 38,
+      "pairs_with_fewer_than_4_cell_lines": 0,
+      "cell_line_coverage_distribution": {
+        "39": 583
+      }
+    },
+    "drugcombdb_almanac_slice_crosscheck": {
+      "id_range": [
+        132369,
+        443972
+      ],
+      "unordered_drug_pairs": 5142,
+      "distinct_drug_names": 103,
+      "blocks": 311604
+    },
+    "drugcombdb_open_ended_slice_crosscheck": {
+      "id_range": ">= 132369 (no upper bound)",
+      "unordered_drug_pairs": 38768,
+      "distinct_drug_names": 5159,
+      "blocks": 366497,
+      "note": "Not an ALMANAC count: the open-ended slice also contains the >= 443,973 'OTHER' DrugCombDB studies. Reported because Addendum I describes the ALMANAC slice by this open-ended range."
+    }
+  },
+  "oneil_drugs_named_only_by_development_code": {
+    "drugs": [
+      "l778123",
+      "mk 2206",
+      "mk 4541",
+      "mk 5108",
+      "mk 8776",
+      "mrk 003"
+    ],
+    "pairs_containing_at_least_one": 207,
+    "note": "A drug with no INN has no FDA label, so no pair containing one can meet criterion B (tier T1). A floor on T1-ineligible pairs, not a count of unapproved drugs: a drug with an INN may be unapproved too."
+  },
+  "candidate_counts": {
+    "almanac": {
+      "positive": {
+        "candidates": 8,
+        "resolvable": 5,
+        "both_members_in_vocabulary": 0,
+        "scoreable": 0,
+        "scoreable_with_sufficient_coverage": 0
+      },
+      "negative_n1": {
+        "candidates": 7,
+        "resolvable": 7,
+        "both_members_in_vocabulary": 3,
+        "scoreable": 3,
+        "scoreable_with_sufficient_coverage": 3
+      },
+      "excluded": {
+        "candidates": 1,
+        "resolvable": 1,
+        "both_members_in_vocabulary": 0,
+        "scoreable": 0,
+        "scoreable_with_sufficient_coverage": 0
+      }
+    },
+    "oneil": {
+      "positive": {
+        "candidates": 8,
+        "resolvable": 5,
+        "both_members_in_vocabulary": 2,
+        "scoreable": 2,
+        "scoreable_with_sufficient_coverage": 2
+      },
+      "negative_n1": {
+        "candidates": 7,
+        "resolvable": 7,
+        "both_members_in_vocabulary": 0,
+        "scoreable": 0,
+        "scoreable_with_sufficient_coverage": 0
+      },
+      "excluded": {
+        "candidates": 1,
+        "resolvable": 1,
+        "both_members_in_vocabulary": 1,
+        "scoreable": 1,
+        "scoreable_with_sufficient_coverage": 1
+      }
+    }
+  },
+  "not_estimable_rule": {
+    "min_positive_pairs_per_screen": 10,
+    "min_negative_pairs_per_screen": 10,
+    "note": "Addendum J \u00a76. The counts above are of CANDIDATES, not of curated set members, and only T3 and the \u00a74 N1 candidates are enumerable before the curation's record retrieval. They bound the T3 contribution to the positive set from above; they do not settle the rule."
+  },
+  "outputs": [
+    "candidate_resolution.csv",
+    "candidates_not_scoreable.csv",
+    "universe_almanac_pairs.csv",
+    "universe_oneil_pairs.csv"
+  ]
+}

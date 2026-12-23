@@ -16,6 +16,7 @@ nav:
       - Validation: validation.md
       - Limitations: limitations.md
       - Tissue matching: tissue_matching.md
+      - Toxicity intersection: toxicity_intersection.md
   - Data:
       - Data sources: data_sources.md
       - Data dictionary: data_dictionary.md
