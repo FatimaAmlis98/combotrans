@@ -82,11 +82,7 @@ def build_measurements() -> pd.DataFrame:
     rows: list[dict] = []
     k = 0
     base = dict(tissue="breast", cancer_type="breast carcinoma (synthetic)", noise=0.025)
-    # The non-malignant comparator is HAEMATOPOIETIC, not tissue-matched to the breast cancer
-    # models. A tissue-matched normal model measures the wrong compartment: dose-limiting
-    # toxicities of cancer medicines are frequently in tissues other than the tumour's origin.
-    # See configs/evidence_rules.yaml -> selectivity.permitted_comparator_tissues.
-    normal = dict(model_type="normal", tissue="haematopoietic", cancer_type="", noise=0.025)
+    normal = dict(model_type="normal", tissue="breast", cancer_type="", noise=0.025)
     ds = "demo_synthetic"
 
     def add(**kw):
@@ -104,7 +100,7 @@ def build_measurements() -> pd.DataFrame:
             lab=lab, n_bio=3, seed=100 + i, **base)
     # normal comparator: weak effect
     add(surface=_surface(5.0, 1.0, 8.0, 1.0, shift=0.5), grid_a=GRID, grid_b=GRID,
-        drug_a="DEMO-01", drug_b="DEMO-02", cell_line="DEMO-NORM-HAEM", dataset=ds,
+        drug_a="DEMO-01", drug_b="DEMO-02", cell_line="DEMO-NORM-MAMMARY", dataset=ds,
         study="DEMO-S1", publication="SYNTH-PUB-1", lab="Lab Alpha", n_bio=3, seed=110,
         **normal)
     # aggregator copy of study S1 (not independent)
@@ -125,7 +121,7 @@ def build_measurements() -> pd.DataFrame:
             cell_line="DEMO-BRCA-1", model_type="cancer", dataset=ds, study=study,
             publication=pub, lab=lab, n_bio=3, seed=200 + i, **base)
     add(surface=_surface(80.0, 1.0, 90.0, 1.0), grid_a=HIGH_GRID, grid_b=HIGH_GRID,
-        drug_a="DEMO-03", drug_b="DEMO-04", cell_line="DEMO-NORM-HAEM", dataset=ds,
+        drug_a="DEMO-03", drug_b="DEMO-04", cell_line="DEMO-NORM-MAMMARY", dataset=ds,
         study="DEMO-S5", publication="SYNTH-PUB-5", lab="Lab Delta", n_bio=3, seed=210,
         **normal)
 
@@ -147,7 +143,7 @@ def build_measurements() -> pd.DataFrame:
         dataset=ds, study="DEMO-S10", publication="SYNTH-PUB-10", lab="Lab Iota", n_bio=3,
         seed=401, **base)
     add(surface=_surface(4.0, 1.0, 4.0, 1.0), grid_a=GRID, grid_b=GRID, drug_a="DEMO-07",
-        drug_b="DEMO-08", cell_line="DEMO-NORM-HAEM", dataset=ds, study="DEMO-S9",
+        drug_b="DEMO-08", cell_line="DEMO-NORM-MAMMARY", dataset=ds, study="DEMO-S9",
         publication="SYNTH-PUB-9", lab="Lab Theta", n_bio=3, seed=410, **normal)
 
     # 5. insufficient dose coverage: one concentration each, no replicates, schedule unknown
@@ -165,7 +161,7 @@ def build_measurements() -> pd.DataFrame:
             cell_line="DEMO-BRCA-2", model_type="cancer", dataset=ds, study=study,
             publication=pub, lab=lab, n_bio=3, seed=600 + i, **base)
     add(surface=_surface(5.0, 1.0, 6.0, 1.0), grid_a=GRID, grid_b=GRID, drug_a="DEMO-11",
-        drug_b="DEMO-12", cell_line="DEMO-NORM-HAEM", dataset=ds, study="DEMO-S12",
+        drug_b="DEMO-12", cell_line="DEMO-NORM-MAMMARY", dataset=ds, study="DEMO-S12",
         publication="SYNTH-PUB-12", lab="Lab Lambda", n_bio=3, seed=610, **normal)
 
     df = pd.DataFrame(rows)[MEASUREMENT_COLUMNS]
@@ -188,7 +184,7 @@ def _cell_lines() -> pd.DataFrame:
     rows = [("DEMO-BRCA-1", "breast", "breast carcinoma (synthetic)", "cancer"),
             ("DEMO-BRCA-2", "breast", "breast carcinoma (synthetic)", "cancer"),
             ("DEMO-CRC-1", "colon", "colorectal carcinoma (synthetic)", "cancer"),
-            ("DEMO-NORM-HAEM", "haematopoietic", "", "normal")]
+            ("DEMO-NORM-MAMMARY", "breast", "", "normal")]
     return pd.DataFrame([dict(canonical_name=n, synonyms="", depmap_id="",
                               cellosaurus_accession="", tissue=t, cancer_type=c, model_type=m,
                               is_synthetic="true") for n, t, c, m in rows])
