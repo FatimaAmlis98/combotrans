@@ -10,6 +10,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | Sanger anchored screens (GDSC combinations portal; breast/colon/pancreas: Jaaks et al., Nature 2022) | automatic (curve-level summaries) | `ingestion/sanger_anchor.py` | **Working** for summary files; used in V5. Well-level data (figshare) and the 2024 pan-cancer screen not imported |
 | Sanger anchored screens, per-plate fits (figshare project 117084; original and validation screens) | automatic (figshare, MD5 checked) | `scripts/validate_within_lab.py` | **Used** for V8 (within-laboratory replication). CC BY 4.0 with the provider's research-use terms: internal research and education only; no resale or commercial services. Not redistributed |
 | NCI-ALMANAC compound names (`ComboCompoundNames_small.txt`) | automatic | used by V5 | NSC → name map (exact keys only) |
+| Melanoma screen, Ayuda-Durán et al. (Zenodo 18962045): monotherapy ED values, AUCs, combination wells, cell-line annotation | automatic (Zenodo, SHA-256) | `ingestion/melanoma_screen.py`, `scripts/run_tissue_matching.py` | **Working**: the tissue-matching measurement (`docs/tissue_matching.md`). 23 melanoma + 2 melanocyte lines. ED values are curve extrapolations and MUST be censored to the tested range. Deposit records no licence; not redistributed |
 | ChEMBL REST | API (cached) | `biology/chembl.py` | Reachable; tested with mocks; live test optional |
 | Reactome ContentService | API (cached) | `biology/pathways.py` | Reachable; tested with mocks |
 | ClinicalTrials.gov API v2 | API (cached) | `biology/clinical_trials.py` | Reachable; tested with mocks |
@@ -104,3 +105,22 @@ These literature values come from unrelated publications and are **not** matched
 ALMANAC protocol: they support a labelled proxy (validation §2h) and nothing stronger. Five of
 the nine drugs (axitinib, cisplatin, crizotinib, nilotinib, temozolomide) returned no
 qualifying value; they are reported as missing, never as non-toxic.
+
+## Melanoma screen (Ayuda-Durán P, Hanes R et al., Commun Med 2026)
+* Deposit: https://zenodo.org/records/18962045 (doi:10.5281/zenodo.18962045), published
+  2026-03-26, retrieved 2026-12-23.
+* Citation: Ayuda-Durán P, Hanes R, Rønneberg L, Alver TN, Øy GF, Hauge S, *et al.*
+  *Commun Med* 2026;6(1). doi:10.1038/s43856-026-01583-w (PMID 42062484).
+* Four of the sixteen deposit files are registered, each with its own SHA-256:
+  `melanoma_ayuda_duran_activity` (Suppl Data 09.zip, ED10/ED50/ED90),
+  `melanoma_ayuda_duran_auc` (Suppl Data 11.zip),
+  `melanoma_ayuda_duran_combination` (Suppl Data 12.zip, well-level) and
+  `melanoma_ayuda_duran_cell_lines` (Suppl Data 01.xlsx). The remaining files are figure
+  source data and two large imaging archives (515 MB and 8.8 GB), not used.
+* **Licence: none recorded in the deposit's metadata** (checked 2026-12-23). Open access, but
+  terms unstated — treat as unknown rather than permissive. Nothing is redistributed here.
+* `combotrans datasets download melanoma_ayuda_duran_activity` (and the other three keys),
+  then `python scripts/run_tissue_matching.py` — see `docs/tissue_matching.md`.
+* Files use `;` as field separator and `,` as decimal separator. The ED values are curve
+  extrapolations: `melanoma_screen.censor_to_tested_range` clips them to the concentrations
+  actually tested and records the censoring qualifier. Do not use them uncensored.

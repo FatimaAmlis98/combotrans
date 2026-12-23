@@ -1,0 +1,71 @@
+{
+  "n_drugs": 60,
+  "n_melanoma_lines": 23,
+  "comparators": [
+    "Hermes 3",
+    "Hermes 4"
+  ],
+  "thresholds": {
+    "selective_si": 3.0,
+    "nonselective_si": 1.5,
+    "outside_panel_percentile": 95.0
+  },
+  "E1_selectivity_against_matched_normal": {
+    "median_si": 1.132695920671331,
+    "iqr_si": [
+      0.812897276382382,
+      1.7667753549575969
+    ],
+    "n_selective": 8,
+    "n_nonselective": 42,
+    "n_selective_resting_on_a_censoring_bound": 5,
+    "n_selective_uncensored": 3,
+    "selective_uncensored_drugs": [
+      "Cytarabine",
+      "Lenalidomide",
+      "Trametinib/Mekinist"
+    ],
+    "n_selective_uncensored_that_the_two_comparators_disagree_about": 3
+  },
+  "E2_comparator_choice_effect": {
+    "median_fold_change": 1.4265751194905187,
+    "p90_fold_change": 4.739286160895641,
+    "max_fold_change": 493.0483678670028,
+    "n_drugs_classification_flips": 5,
+    "median_log10_panel_spread": 1.4328365429771575
+  },
+  "E3_panel_position": {
+    "median_percentile": {
+      "Hermes 3": 58.69565217391304,
+      "Hermes 4": 69.56521739130434
+    },
+    "fraction_inside_melanoma_panel": {
+      "Hermes 3": 0.8833333333333333,
+      "Hermes 4": 0.9166666666666666
+    }
+  },
+  "coverage": {
+    "cell_lines_in_activity_table": 25,
+    "drugs_in_activity_table": 61,
+    "ed50_censored_fraction": 0.12065573770491804,
+    "cell_lines_in_combination_screen": 22,
+    "melanocyte_lines_in_combination_screen": [
+      "Hermes 4"
+    ],
+    "monotherapy_wells": 31638
+  },
+  "E4_auc_rank_check": {
+    "n_drugs": 59,
+    "spearman_rho": 0.3270601987142022,
+    "p_value": 0.011458325344801961,
+    "within_drug_rho_ed50_vs_auc": -0.6017786561264823,
+    "median_auc_sparing_gap": 0.086375406379808,
+    "note": "Sparing gap = melanoma median AUC minus melanocyte AUC; positive = melanocytes less affected, the same direction as SI > 1. Rank-level only; AUC values include negatives, so no ratio is formed."
+  },
+  "provenance": {
+    "dataset_id": "melanoma_ayuda_duran_2026",
+    "publication": "doi:10.1038/s43856-026-01583-w",
+    "combotrans_version": "0.1.0",
+    "run_utc": "2026-12-23T02:57:10+00:00"
+  }
+}
