@@ -61,9 +61,13 @@ from combotrans.ingestion.melanoma_screen import (
     read_combination_wells,
 )
 
-# Outside the melanoma panel's central 90 %: "this comparator is not just another tumour
-# line". Stated here rather than tuned; the conclusion does not turn on the exact cut.
-OUTSIDE_PANEL_PCT = 95.0
+# A comparator is "inside the panel" when its ED50 percentile falls in the melanoma panel's
+# central INSIDE_PANEL_CENTRAL_PCT %, i.e. strictly between the 2.5th and 97.5th percentile
+# at 95 %. The test is TWO-SIDED on purpose: a comparator far BELOW the whole panel (more
+# sensitive than every tumour line) is not "inside" it either, and counting it as inside
+# would understate how often the comparator is distinguishable from a tumour line. Stated
+# here rather than tuned; the conclusion does not turn on the exact cut.
+INSIDE_PANEL_CENTRAL_PCT = 95.0
 
 
 def selectivity_table(activity: pd.DataFrame) -> pd.DataFrame:
@@ -182,14 +186,15 @@ def summarise(sel: pd.DataFrame, pos: pd.DataFrame, rules: dict) -> dict:
     called = sel["si_matched"] >= selective
     uncensored = ~sel["any_comparator_censored"] & ~sel["melanoma_median_censored"]
     firm = called & uncensored
+    tail = (100.0 - INSIDE_PANEL_CENTRAL_PCT) / 2.0
     inside = pos.groupby("comparator")["percentile_in_melanoma_panel"].apply(
-        lambda s: float((s < OUTSIDE_PANEL_PCT).mean()))
+        lambda s: float(((s > tail) & (s < 100.0 - tail)).mean()))
     return {
         "n_drugs": int(len(sel)),
         "n_melanoma_lines": int(sel["n_melanoma_lines"].max()),
         "comparators": sorted(MELANOCYTE_LINES),
         "thresholds": {"selective_si": selective, "nonselective_si": nonselective,
-                       "outside_panel_percentile": OUTSIDE_PANEL_PCT},
+                       "inside_panel_central_pct": INSIDE_PANEL_CENTRAL_PCT},
         "E1_selectivity_against_matched_normal": {
             "median_si": float(sel["si_matched"].median()),
             "iqr_si": [float(sel["si_matched"].quantile(0.25)),
@@ -241,7 +246,13 @@ def main() -> None:
     summary["coverage"] = {
         "cell_lines_in_activity_table": int(activity["cell_line"].nunique()),
         "drugs_in_activity_table": int(activity["drug"].nunique()),
-        "ed50_censored_fraction": float((activity["ed50_um_qualifier"] != "=").mean()),
+        # Censored means the value was clipped to a tested-range bound ("<" or ">"). A "?"
+        # row is a drug with NO recorded tested range: it is excluded from every endpoint,
+        # not censored, and must not be counted here.
+        "ed50_censored_fraction": float(
+            activity["ed50_um_qualifier"].isin(("<", ">")).mean()),
+        "ed50_no_tested_range_fraction": float(
+            (activity["ed50_um_qualifier"] == "?").mean()),
         "cell_lines_in_combination_screen": int(wells["cell_line"].nunique()),
         "melanocyte_lines_in_combination_screen": sorted(
             wells.loc[wells["is_melanocyte"], "cell_line"].unique()),

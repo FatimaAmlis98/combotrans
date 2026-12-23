@@ -8,7 +8,7 @@
   "thresholds": {
     "selective_si": 3.0,
     "nonselective_si": 1.5,
-    "outside_panel_percentile": 95.0
+    "inside_panel_central_pct": 95.0
   },
   "E1_selectivity_against_matched_normal": {
     "median_si": 1.132695920671331,
@@ -40,14 +40,15 @@
       "Hermes 4": 69.56521739130434
     },
     "fraction_inside_melanoma_panel": {
-      "Hermes 3": 0.8833333333333333,
-      "Hermes 4": 0.9166666666666666
+      "Hermes 3": 0.9,
+      "Hermes 4": 0.9
     }
   },
   "coverage": {
     "cell_lines_in_activity_table": 25,
     "drugs_in_activity_table": 61,
-    "ed50_censored_fraction": 0.12065573770491804,
+    "ed50_censored_fraction": 0.10426229508196722,
+    "ed50_no_tested_range_fraction": 0.01639344262295082,
     "cell_lines_in_combination_screen": 22,
     "melanocyte_lines_in_combination_screen": [
       "Hermes 4"
