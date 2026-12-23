@@ -1,0 +1,7 @@
+Sample,Destination Plate Barcode,Plate Number,Combination ID,Drug,Drug Concentration,Unit,Destination Well,CPS,CPS (normalized),Viability,Viability (%),Inhibition,Inhibition (%)
+A375,0920A1,Plate1,1,DrugA,0.25,μM,AA02,1000,1000,0.9,90,0.1,10
+A375,0920A1,Plate1,1,DrugB,1.0,μM,AA02,1000,1000,0.9,90,0.1,10
+A375,0920A1,Plate1,2,DrugA,8.0,μM,AA03,500,500,0.5,50,0.5,50
+Hermes 4,0920A1,Plate1,3,DrugB,4.0,μM,AA04,800,800,0.8,80,0.2,20
+A375,0920A1,Plate1,4,DrugC,0.5,μM,AA05,900,900,0.9,90,0.1,10
+A375,0920A1,Plate1,5,DrugC,8.0,μM,AA06,900,900,0.9,90,0.1,10
