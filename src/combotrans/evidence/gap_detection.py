@@ -113,6 +113,11 @@ def detect_gaps(ctx: dict, dims: dict[str, DimensionAssessment]) -> list[Evidenc
         gaps.append(make_gap(GapCategory.MISSING_NORMAL_CELL, " ".join(sel.missing_evidence)
                              or "No normal-cell combination data.", dims,
                              {"normal_models": [n["cell_line"] for n in sel.normal_models],
+                              # Recorded for the record only; it does not choose the comparator.
+                              "cancer_tissue": sel.cancer_tissue,
+                              "off_compartment_models": [
+                                  n["cell_line"] for n in sel.normal_models
+                                  if not n.get("in_permitted_compartment")],
                               "duration_h": eff.matrix.duration_h, "assay": eff.matrix.assay}))
     elif sel.status.value == "not_comparable":
         gaps.append(make_gap(GapCategory.NONCOMPARABLE_SELECTIVITY, " ".join(sel.reasons), dims,
