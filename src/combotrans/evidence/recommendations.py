@@ -24,19 +24,10 @@ def recommend(gap: EvidenceGap, drug_a: str, drug_b: str, cell_line: str) -> str
         existing = d.get("normal_models") or []
         extra = (f" Existing normal models ({', '.join(existing)}) were tested with single "
                  "agents only; extend them to the combination." if existing else "")
-        off = d.get("off_compartment_models") or []
-        off_txt = (f" The available comparators ({', '.join(off)}) are out of compartment and "
-                   "are reported as context only." if off else "")
-        # Deliberately NOT tissue-matched: see selectivity/toxicity_evidence.py and
-        # configs/evidence_rules.yaml -> selectivity.permitted_comparator_tissues.
-        return (f"Conduct normal-cell dose-response testing of {drug_a} + {drug_b} "
-                f"(full matrix with both monotherapies) on a haematopoietic readout "
-                f"(bone-marrow colony-forming units, or primary mononuclear cells) and on a "
-                f"gut-epithelial readout{cond_txt}, to determine whether the activity observed "
-                f"in {cell_line} is selective. A tissue-matched non-malignant model is not "
-                f"preferable here: the dose-limiting toxicities of cancer medicines are "
-                f"frequently in tissues other than the tumour's origin, so a tissue-matched "
-                f"model measures the wrong compartment.{off_txt}{extra}")
+        return (f"Conduct matched normal-cell dose-response testing of {drug_a} + {drug_b} "
+                f"(full matrix with both monotherapies), preferably in a tissue-matched "
+                f"non-malignant model{cond_txt}, to determine whether the activity observed in "
+                f"{cell_line} is selective.{extra}")
     if c == GapCategory.NONCOMPARABLE_SELECTIVITY:
         return (f"Repeat the normal-cell experiment under conditions matched to the {cell_line} "
                 f"experiment{cond_txt} and on a shared concentration grid, so that cancer and "
