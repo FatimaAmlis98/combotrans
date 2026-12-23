@@ -123,7 +123,23 @@ def per_pair_table(data: pd.DataFrame, harmonised: pd.DataFrame, target: float,
     for pair in sorted(data["pair"].unique()):
         ca, cb, m_sample = response_grid(data, pair, "sample")
         _, _, m_control = response_grid(data, pair, "control")
+        # drug_a/drug_b are the CANONICAL (alphabetical) orientation, which is what
+        # harmonize() imposes on the frame (ProcessingStep "pair_orientation"), so this is
+        # the order build_dose_matrix must be called in.
         drug_a, drug_b = pair.split(" + ")
+        # response_grid's axes, by contrast, follow the FILE's Drug1/Drug2 order, which is
+        # not alphabetical for 9 of the 20 pairs. Reporting ca.max() as "drug_a's maximum
+        # concentration" therefore printed drug A's name beside drug B's concentration —
+        # visible in the file as omacetaxine at 1000 nM in three rows and 250 nM in a
+        # fourth. Map the axes onto the canonical names instead of assuming they agree.
+        grid = data[(data["pair"] == pair) & (data["condition"] == "sample")]
+        orientations = set(zip(grid["drug_a"], grid["drug_b"], strict=True))
+        if len(orientations) != 1:
+            raise ValueError(
+                f"Pair {pair!r} appears with more than one Drug1/Drug2 orientation "
+                f"({sorted(orientations)}); the grid axes would be ambiguous.")
+        grid_axis_is_canonical = str(grid["drug_a"].iloc[0]) == drug_a
+        conc_a, conc_b = (ca, cb) if grid_axis_is_canonical else (cb, ca)
 
         efficacy = normalised_volume(ca, cb, m_sample)
         toxicity = normalised_volume(ca, cb, m_control)
@@ -134,11 +150,22 @@ def per_pair_table(data: pd.DataFrame, harmonised: pd.DataFrame, target: float,
         mc = build_dose_matrix(harmonised, drug_a, drug_b, cancer_line)
         mn = build_dose_matrix(harmonised, drug_a, drug_b, normal_line)
         comp = compare_combination(mc, mn, target)
+        # Every pair here is a complete 7 x 7 combination grid measured in BOTH arms, so the
+        # shared grid must be all of it. A smaller number means the two DoseMatrix objects
+        # were built on axes that do not line up, which silently shrinks every selectivity
+        # verdict instead of failing. Check it rather than trust it.
+        expected_shared = (len(ca) - 1) * (len(cb) - 1)
+        if comp["n_shared_cells"] != expected_shared:
+            raise ValueError(
+                f"Pair {pair!r}: {comp['n_shared_cells']} shared combination cells, expected "
+                f"{expected_shared}. The cancer and normal dose matrices do not share their "
+                "concentration axes; the selectivity verdict would rest on a fragment of the "
+                "grid.")
 
         paper = PAPER_TABLE_1_BY_PAIR[pair]
         rows.append({
             "pair": pair, "drug_a": drug_a, "drug_b": drug_b,
-            "conc_a_max_nm": float(ca.max()), "conc_b_max_nm": float(cb.max()),
+            "conc_a_max_nm": float(conc_a.max()), "conc_b_max_nm": float(conc_b.max()),
             "efficacy_volume": efficacy,
             "toxicity_volume": toxicity,
             "selective_efficacy": efficacy - toxicity,

@@ -100,6 +100,82 @@ datasets:
       (see docs/data_sources.md). Anchored designs support Bliss/HSA at tested points but
       NOT full-matrix Loewe/ZIP; the QC engine reports this explicitly.
     adapter: combotrans.ingestion.generic_upload
+  melanoma_ayuda_duran_activity:
+    name: Melanoma screen, monotherapy activity range (ED10/ED50/ED90)
+    provider: Oslo University Hospital (Zenodo deposit 18962045)
+    official_url: https://zenodo.org/records/18962045
+    download_url: https://zenodo.org/api/records/18962045/files/Suppl%20Data%2009.zip/content
+    filename: Suppl Data 09.zip
+    version: "Zenodo 18962045, published 2026-03-26; retrieved 2026-12-23"
+    access: automatic
+    expected_sha256: 80683d8ddeb3c7176f48443540785c808668555d3287eb4a8b949a8eda4608e9
+    publication: "Ayuda-Durán P, Hanes R, Rønneberg L, Alver TN, Øy GF, Hauge S, et al.
+      Systematic interrogation of drug sensitivities in melanoma reveals potent synergistic
+      and antagonistic drug combinations with translational potential. Commun Med
+      2026;6(1). doi:10.1038/s43856-026-01583-w (PMID 42062484)."
+    license: "Zenodo deposit, open access. NO licence statement is recorded in the deposit's
+      metadata (checked 2026-12-23): the terms are therefore unknown, not permissive. Not
+      redistributed; cite Ayuda-Durán et al."
+    adapter: combotrans.ingestion.melanoma_screen
+    notes: >
+      61 drugs x 25 cell lines (23 melanoma + 2 immortalised non-malignant melanocyte lines,
+      Hermes 3C/CVCL_VS12 and Hermes 4C/CVCL_VS21), 1,525 rows, micromolar. MONOTHERAPY, not
+      combination data. The ED values are curve EXTRAPOLATIONS and are frequently outside the
+      concentration range actually tested (ED50 up to 1e59 uM); they must be censored to the
+      tested range with melanoma_screen.censor_to_tested_range before use. This is the
+      substrate for scripts/run_tissue_matching.py, the measurement of how much a
+      tissue-matched normal comparator changes a selectivity estimate.
+  melanoma_ayuda_duran_auc:
+    name: Melanoma screen, dose-response AUCs
+    provider: Oslo University Hospital (Zenodo deposit 18962045)
+    official_url: https://zenodo.org/records/18962045
+    download_url: https://zenodo.org/api/records/18962045/files/Suppl%20Data%2011.zip/content
+    filename: Suppl Data 11.zip
+    version: "Zenodo 18962045, published 2026-03-26; retrieved 2026-12-23"
+    access: automatic
+    expected_sha256: 95d86069831b96a7f29be39039432859cc8a9cd2395a222a7ed4ddf53f17d2d5
+    publication: "Ayuda-Durán P et al. Commun Med 2026;6(1). doi:10.1038/s43856-026-01583-w"
+    license: "As melanoma_ayuda_duran_activity: no licence recorded in the deposit metadata."
+    adapter: combotrans.ingestion.melanoma_screen
+    notes: >
+      23 cell lines x 60 drugs; omits MM382, MM388 and one drug relative to the ED table, and
+      contains negative values. Used as a RANK-LEVEL robustness check only; never as a ratio.
+  melanoma_ayuda_duran_combination:
+    name: Melanoma screen, combination well-level viability
+    provider: Oslo University Hospital (Zenodo deposit 18962045)
+    official_url: https://zenodo.org/records/18962045
+    download_url: https://zenodo.org/api/records/18962045/files/Suppl%20Data%2012.zip/content
+    filename: Suppl Data 12.zip
+    version: "Zenodo 18962045, published 2026-03-26; retrieved 2026-12-23"
+    access: automatic
+    expected_sha256: 3d2ccb279c6552e785e91aac26862178c95726aa8dd1c3d20b38811197a77e03
+    publication: "Ayuda-Durán P et al. Commun Med 2026;6(1). doi:10.1038/s43856-026-01583-w"
+    license: "As melanoma_ayuda_duran_activity: no licence recorded in the deposit metadata."
+    adapter: combotrans.ingestion.melanoma_screen
+    notes: >
+      1,299,594 drug-in-well rows, 22 cell lines, 30,746 combination IDs, 63 drug names.
+      Monotherapy arms ARE present (31,638 single-drug wells), so a null model is computable.
+      But only ONE of the two melanocyte lines (Hermes 4) was run in combination: Hermes 3 is
+      absent, so the matched-normal combination arm has no replicate comparator. The screen
+      is not a full concentration matrix per pair, so it supports Bliss/HSA at tested points
+      and not Loewe/ZIP, as for the Sanger anchored screens. Used here for the tested
+      concentration range per drug, which is what censors the extrapolated ED values.
+  melanoma_ayuda_duran_cell_lines:
+    name: Melanoma screen, cell-line annotation
+    provider: Oslo University Hospital (Zenodo deposit 18962045)
+    official_url: https://zenodo.org/records/18962045
+    download_url: https://zenodo.org/api/records/18962045/files/Suppl%20Data%2001.xlsx/content
+    filename: Suppl Data 01.xlsx
+    version: "Zenodo 18962045, published 2026-03-26; retrieved 2026-12-23"
+    access: automatic
+    expected_sha256: 5e550c8f38669791ce9ae8e2d1e6752b1b913a43b321463435a7f62faa3520bf
+    publication: "Ayuda-Durán P et al. Commun Med 2026;6(1). doi:10.1038/s43856-026-01583-w"
+    license: "As melanoma_ayuda_duran_activity: no licence recorded in the deposit metadata."
+    adapter: combotrans.ingestion.melanoma_screen
+    notes: >
+      Cellosaurus IDs, disease, site and driver mutations for the 25 lines. Confirms the two
+      comparators as melanocytes of foreskin from healthy skin, and that the other 23 lines
+      are melanoma.
   chembl:
     name: ChEMBL
     provider: EMBL-EBI

@@ -117,7 +117,8 @@ and one well per concentration pair, so no point carries an interval of its own.
 **Spearman ρ = 0.81 (95 % CI 0.50 to 0.95 over 5,000 bootstrap resamples of the pairs,
 p = 1.7 × 10⁻⁵; Pearson r = 0.81).** This is the headline result and it cuts both ways. A
 therapeutic window does exist — efficacy exceeds toxicity in 16 of the 20 pairs, the median
-toxicity is 40 % of the median efficacy, and the difference is significant across pairs
+*per-pair ratio* of toxicity to efficacy is 0.40 (the ratio of the two medians is 0.27), and
+the difference is significant across pairs
 (Wilcoxon signed-rank p = 2.6 × 10⁻⁴) — but it is a *margin on top of a strong positive
 relationship*, not independence. In four pairs (dasatinib + trametinib, buparlisib +
 ibrutinib, dasatinib + ipatasertib, ASP3026 + ipatasertib) toxicity equals or exceeds
@@ -135,11 +136,12 @@ difference over the cells where the combination reaches 50 % inhibition in the p
 cells, classified by `configs/evidence_rules.yaml`:
 
 * **14 of 20 pairs classify as *selective*, 6 as *not selective*.** Median difference 0.54.
-* **Seven of those verdicts rest on fewer than five cancer-effective cells**, and one of
-  them inverts: dasatinib + ipatasertib is called *selective* on a **single** well, at which
-  the healthy donor's cells are 76 % inhibited. Restricting to the 13 pairs with at least
-  five effective cells leaves **13 of 13 selective**, with healthy-cell inhibition at those
-  doses of **median 0.28 (range 0.14 to 0.36)**.
+* **Seven of the 20 pairs rest on fewer than five cancer-effective cells** — six of the six
+  *not selective* verdicts and one of the 14 *selective* ones — and that one inverts:
+  dasatinib + ipatasertib is called *selective* on a **single** well, at which the healthy
+  donor's cells are 76 % inhibited. Restricting to the 13 pairs with at least five effective
+  cells leaves **13 of 13 selective**, with healthy-cell inhibition at those doses of
+  **median 0.28 (range 0.14 to 0.36)**.
 * So the rule's verdicts are sound where there is enough of the grid to support them, and
   are noise where there is not. The count of effective cells travels with the verdict in
   `pairs.csv` for exactly this reason.

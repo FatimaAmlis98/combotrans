@@ -516,3 +516,447 @@ meaningful one. Taking the median across pooled wells hides between-plate spread
 cost of precision, and the comparison with Addendum G's definition is the honest statement of
 how much the answer depends on that choice. Script: `scripts/run_h2_proxy.py --potency
 interpolated`; outputs `validation/results/h2_proxy_wider/`.
+
+# Addendum I (pre-specified 2026-12-23, before any breadth value was computed)
+
+This addendum fixes the breadth-of-synergy metric's unit, its synergy call per unit, its
+**broad/narrow cut-offs**, its insufficient-evidence rule and its effect on the category, for
+the dimension of implementation plan §7 (decision D2). It is written and committed before any
+breadth score, distribution or demotion count exists. The cut-offs are the one uncalibrated
+choice in the dimension that can move the whole result — four of nine panels and six of nine
+panels demote a different set of combinations — so they are fixed here rather than chosen
+after seeing how they perform, as the project's eight previous addenda fixed their own
+thresholds.
+
+**Scope, and what this addendum deliberately does not fix.** The clinical-toxicity reference
+standard of decision D1 (plan §6) does not exist, so nothing here is validated against
+toxicity. The inclusion criteria for the positive and negative toxicity sets, and the
+concordance endpoint against them, require their own dated addendum before any such claim is
+made; until that exists every breadth output is **descriptive**. The comparison against
+Meyer's published O'Neil result (plan §7.6) is likewise deferred to that addendum, because
+pre-specifying a cut-off and an external comparison in the same document invites the second to
+inform the first.
+
+Already seen at this point: everything in Addenda A–H and the committed results under
+`validation/results/`, including V9's threshold-calibration curve, which found no threshold
+qualifying to replace 10 pp. Inspected in `drugcombs_scored.csv` on 2026-12-23 for this
+addendum, **identifier columns only** (`ID`, `Drug1`, `Drug2`, `Cell line`; no score column
+was loaded by the code that produced these counts): the coverage grid, i.e. how many distinct
+cell lines each drug pair is tested in. O'Neil (IDs 1–92,208, source ranges as fixed in
+Addendum F): 583 unordered pairs, each tested in exactly 39 cell lines, no pair with fewer.
+The ALMANAC slice (IDs ≥ 132,369): 41,973 unordered pairs over 92 cell-line labels, of which
+31,439 appear in a single cell line and 5,129 in 30 or more. **Not inspected and not computed
+in any form:** any synergy value, any per-unit or per-pair synergy call, any breadth fraction,
+and the ALMANAC `PANEL` column itself, which this file does not carry — per-pair panel
+coverage is therefore unknown at this date and is a reported output of the run, not an input
+to these cut-offs.
+
+## Units, and the synergy call within a unit
+
+Two quantities, computed and reported separately and **never collapsed into one** (D2):
+
+* **Panel-level breadth, on NCI-ALMANAC.** Unit = one of the nine tissue panels (`PANEL`).
+* **Cell-line-level breadth, on O'Neil** (DrugCombDB's O'Neil blocks). Unit = one cell line.
+
+A unit is **tested** for a pair when it has at least one estimable per-matrix synergy value
+for that pair. A tested unit is **synergistic** when the median of its estimable per-matrix
+mean Bliss values exceeds **+10 pp**, the existing `synergy_threshold`, strictly greater, as
+in V8 and V9. The median, not the mean and not "any matrix in the unit", because an ALMANAC
+panel holds five to nine cell lines and O'Neil's cell lines hold four blocks each: an
+any-matrix rule would make breadth increase with how many lines a panel happens to contain,
+which is a property of NCI's panel construction and not of the drug pair.
+
+**Breadth fraction** = synergistic tested units / tested units. The denominator travels with
+the numerator in every output — the dimension's `uncertainty` list, the report writers, the
+dashboard and the evidence graph — and a fraction is never reported without it. A pair
+synergistic in 3 of 3 panels and one synergistic in 7 of 9 are not the same evidence.
+
+## Cut-offs, fixed here
+
+On the breadth fraction *f*, for both quantities:
+
+| Status | Rule |
+|---|---|
+| `insufficient` | fewer than **4** tested units, **or** tested units spanning fewer than **2** distinct tissues |
+| `narrow` | *f* ≤ **1/3** |
+| `broad` | *f* ≥ **2/3** |
+| `context_dependent` | 1/3 < *f* < 2/3 |
+
+The insufficient rule is applied first and overrides the others. On nine panels the cuts fall
+exactly on integers: ≤ 3 of 9 is narrow, ≥ 6 of 9 is broad, 4 and 5 of 9 are
+context-dependent. Both bounds are inclusive, so 6/9 = 2/3 is broad and 3/9 = 1/3 is narrow
+and no value falls in a gap.
+
+**Why thirds.** (1) They are the coarsest partition that still leaves a genuine middle class,
+matching the shape of every other threshold pair in `evidence_rules.yaml`, where
+`min_selectivity_index` / `max_nonselective_index` and `min_mean_inhibition_difference` /
+`max_nonselective_difference` likewise leave a context-dependent band rather than splitting at
+one point. (2) On the nine-panel grid they are expressible without rounding, which is exactly
+the 4-of-9-versus-6-of-9 question: a cut at 6 makes "broad" mean a clear majority of tumour
+lineages, which is what the non-specificity argument claims; a cut at 4 would call "broad" a
+minority of panels. (3) The direction is unfavourable and the modifier only demotes, so the
+asymmetric risk is a false *broad*, and the higher bar is the conservative one. At n = 9 the
+Wilson 95 % interval on 4/9 runs 0.19–0.73 and on 6/9 runs 0.35–0.88: at 4/9 the
+point estimate cannot be told from one half, nor from narrow, by the data behind it.
+
+**Why a minimum of 4 tested units.** Four is the smallest denominator at which no single unit
+can move a pair between `narrow` and `broad`: at n = 4 narrow needs ≤ 1 and broad ≥ 3, so one
+unit's change always passes through `context_dependent`. At n = 3 a single unit flips 1/3
+(narrow) to 2/3 (broad), which would make the status an artefact of one cell line's noise. At
+n = 4 and n = 5 the status nevertheless carries a mandatory low-denominator caveat, and the
+dimension's `uncertainty` entry states how many units' change would alter the call.
+
+**Why a minimum of 2 distinct tissues.** D2's constraint: a pair tested in only one tissue
+returns `insufficient`, never `narrow`, because untested is not the same as negative. This is
+the same discipline as the selectivity dimension's, whose value is that it never reads absence
+of a normal-cell comparator as safety; this dimension must not read absence of cross-tissue
+testing as specificity. The tissue count is reported beside every cell-line-level fraction,
+because O'Neil's 39 lines span far fewer than 39 tissues: cell-line-level breadth measures
+breadth across lines, and is labelled as such in every output, never as tissue breadth.
+
+## Effect on the category, fixed here
+
+Breadth is a **modifier**, not a fifth dimension of the `STRONG` rule (plan §7.5). `classify()`
+keeps its four-dimension logic, and:
+
+1. `broad` demotes the category by exactly **one** ordinal step of
+   `evidence.prioritization.CATEGORY_ORDER`, never below the lowest classified category.
+2. `narrow` never promotes, and `context_dependent` changes nothing.
+3. `insufficient` breadth is recorded and reported but does **not** count towards
+   `categories.max_insufficient_dimensions_for_classification`. Were it to count, adding the
+   dimension would change the category of units whose other four dimensions are unchanged —
+   on ALMANAC, where selectivity is already insufficient for all 836 matrices, that alone
+   would reclassify the whole population, and the change would be an artefact of the
+   dimension's arrival rather than of any evidence.
+
+Item 3 is the coupling most easily got wrong and is called out for the user to override if she
+wants breadth to count towards insufficiency; the default fixed here is that it does not.
+
+## Pre-specified reporting, and the sensitivity analysis
+
+Descriptive, with no acceptance threshold, since no toxicity reference standard exists:
+
+1. The joint distribution of breadth fraction and denominator, per quantity, and the number of
+   pairs in each status.
+2. A Wilson 95 % interval on each pair's fraction, and a cluster bootstrap over drug pairs
+   (2,000 resamples, seed 20261223) for any population-level proportion, following H1's and
+   H4's precedent.
+3. The number of units demoted by rule 1 above, with the demotions listed.
+4. **Sensitivity, fixed in advance, not fitted:** the same three counts recomputed at cut-off
+   pairs (1/3, 1/2), (1/3, 2/3) and (1/4, 3/4), and at synergy thresholds 7.5, 10 and 12.5 pp.
+   This is published beside the primary result so that the dependence of the demotion set on
+   the cut-off is visible. The primary result remains the (1/3, 2/3) pair at 10 pp whatever
+   the sensitivity analysis shows; a change of default would be a separate, versioned rule-set
+   release decided by the user, exactly as V9's rule provided for `synergy_threshold`.
+
+## Pre-stated limitations
+
+* **The cut-offs are not calibrated against anything.** They are documented heuristics with
+  the same status as `min_selectivity_index: 3.0`, and the `breadth` block in
+  `configs/evidence_rules.yaml` says so. No empirical result supports 1/3 and 2/3 over 1/4 and
+  3/4; the argument above is one of expressibility, symmetry and asymmetric risk, not of fit.
+* **The choice moves the result.** Pairs in the 4-5 of 9 band are `context_dependent` and are
+  not demoted; a later move of the broad cut to 4/9 would demote exactly them. Their count is
+  reported so the size of that set is visible.
+* **Nine groups give wide intervals.** A status call at n = 9 will often have a Wilson interval
+  spanning two statuses. Reporting the interval beside the status is mandatory, and the
+  interval, not the status, is what a reader should weigh.
+* **The panel median rests on few lines.** ALMANAC's panels hold five to nine cell lines, so a
+  panel's synergy call is a median over a handful of matrices with one biological replicate
+  each; all records share one publication, so repeats within a panel are not independent.
+* **Breadth inherits the 10 pp synergy threshold.** V9 found no threshold that qualified to
+  replace it, which is not the same as establishing it as optimal. The 7.5/10/12.5 pp
+  sensitivity above is the honest statement of that dependence.
+* **Nothing here is validated.** Breadth as a toxicity signal rests on Meyer *et al.* and on
+  clinical observation, not on any analysis in this repository, and the framework has never
+  validated a translational category against a clinical outcome. Until decision D1's reference
+  standard is assembled and pre-specified, a `broad` status means *synergy was seen in most of
+  the units tested* and nothing more.
+
+---
+
+# Addendum J (pre-specified 2026-12-23, before any toxicity row was curated and before any breadth value was computed)
+
+This addendum fixes the **clinical-toxicity reference standard** of decision D1 (plan §6): what
+goes into the positive set and at what level of evidence, how the negative set is built, which
+pairs are curated at all, the **concordance endpoint** of breadth against the set, the
+comparison with Meyer *et al.*'s published O'Neil result, and the rule for what counts as a
+result. It is the addendum Addendum I deliberately deferred to, and it is written and committed
+before any row of the set exists and before any breadth score, distribution or demotion count
+exists.
+
+**Lettering.** Plan §6.3 calls this document "Addendum I"; that letter was taken on the same day
+by the breadth-threshold addendum above, so the toxicity reference standard is Addendum J. The
+two are the pair the plan describes, in the order it requires: thresholds (I) and the standard
+they will one day be tested against (J), both fixed before either is computed.
+
+**Why it is separate from Addendum I, and why that order is not a loophole.** Pre-specifying a
+cut-off and the external comparison that judges it in one document invites the second to inform
+the first. Addendum I fixed the cut-offs on expressibility and asymmetric risk, with no
+toxicity set in view; this addendum fixes the test, and **explicitly forbids** any revision of
+Addendum I's cut-offs in response to how they perform here (§"Interpretation rule"). The
+reverse order — standard first, then thresholds — would have had the same problem the other way
+round.
+
+**Already seen at this point:** everything in Addenda A–I and the committed results under
+`validation/results/`, including V9's threshold curve, H4's category distribution, the H2-proxy
+outcome (ρ = 0.20, CI −0.10 to 0.50) and the SynToxProfiler T-PLL design counts. **Not seen,
+not retrieved and not computed in any form:** any row of the toxicity set, any candidate pair
+list, any label or trial record retrieved for this purpose, any breadth fraction, any breadth
+status and any concordance figure. The curation has not started; this document is what has to
+exist before it does.
+
+## 1. Unit, and what "the same pair" means
+
+Unit = **unordered drug pair**, keyed by `harmonization.drug_normalization.normalize_name` on
+both members, exactly as in V7 and Addendum F. Cell line and tissue play no part in the
+reference standard: clinical toxicity is a property of the pair as given to people, and the
+breadth quantities are already per pair. Salt forms, prodrugs and formulations collapse to the
+parent name; where they do not collapse automatically the row records the mapping explicitly
+and the mapping file is committed with the set. A pair whose members cannot both be resolved to
+a screen drug is not curated (§3).
+
+## 2. The positive set: documented, dose-limiting clinical toxicity
+
+### 2.1 The strict criterion (D1: "strict")
+
+A pair enters the positive set only when at least one of the following is **documented for the
+two drugs given together in humans**. An increase in adverse-event frequency, a tolerability
+comment, or a warning that does not constrain dose is **not** sufficient.
+
+| Code | Criterion |
+|---|---|
+| **A** | A trial **of the combination** was terminated, suspended or withdrawn with a stated reason naming toxicity, intolerability or safety (ClinicalTrials.gov `whyStopped`, verbatim quote recorded). |
+| **B** | An FDA label carries a **boxed warning**, a contraindication, or a mandatory dose-modification instruction that **names co-administration** of the two drugs. |
+| **C** | The *Med* paper (Meyer CT *et al.*, *Med* 2026;7(5):101103) names the pair as clinically toxic. |
+| **D** | A published phase I report of the combination gives a recommended phase 2 dose or MTD for at least one component that is **≤ 50 % of that component's approved or recommended single-agent dose**, attributed to combination toxicity. |
+
+Criterion D's 50 % is a fixed, stated, uncalibrated cut: "doses were cut substantially" needs a
+number to be checkable, and half the single-agent dose is the roundest defensible one. It is
+recorded here as a heuristic of the same status as `min_selectivity_index`, not as a measured
+boundary, and the sensitivity analysis in §6 re-runs the endpoint without tier T4 entirely.
+
+### 2.2 The four sources, tagged and unequal (D1: "four but not equally")
+
+Each row records its source, its criterion code, the verbatim supporting quote, a resolvable
+identifier (NCT number, label set-id or DOI/PMID), the retrieval date, and a level from
+`core/enums.EvidenceLevel` — the same enumeration the rest of the framework ranks evidence by.
+
+| Tier | Source | `EvidenceLevel` | Criterion |
+|---|---|---|---|
+| **T1** | FDA label: boxed warnings, contraindications, dose-modification sections | `regulatory_approval` | B |
+| **T2** | ClinicalTrials.gov: trials terminated/suspended/withdrawn for toxicity | `early_clinical_outcome` or `late_clinical_outcome` by phase | A |
+| **T3** | The *Med* paper's named combinations (the anchor cases, in by construction) | `late_clinical_outcome` | C |
+| **T4** | Published phase I dose-reduction reports | `early_clinical_outcome` | D |
+
+**"Weighted unequally" is implemented as a strict tier ordering with tier-stratified analysis,
+not as numeric weights.** The endpoint is computed on T1–T3 (the primary positive set) and
+again on T1–T4 (the sensitivity set), and the tier of every positive row is reported in the
+result table, so a reader can see which rows carry the set. Multiplying a tier by a number
+would be a calibration nobody has performed; a stratification is the same information without
+that pretence. T4 is never pooled into the primary set, as plan §6.2 requires.
+
+**Registration is never an outcome.** A pair appears in no tier because a trial of it exists.
+This is the framework's own standing rule (`biology/clinical_trials.py` returns
+`CLINICAL_TRIAL_REGISTERED`, which `evidence_grading.py` excludes from clinical support), and
+it holds here without exception. A *termination record* is an outcome and is admissible; a
+registration is not.
+
+## 3. The intersection, computed before the curation (plan §6.1)
+
+A toxicity list whose pairs are not in the screens validates nothing, so the first step of the
+curation — before any row is written — is the intersection, and it is a **reported output**:
+
+1. Build the candidate pair list from the four sources' drug vocabularies.
+2. Resolve both members with `normalize_name` against the ALMANAC and O'Neil drug
+   vocabularies already in the repository.
+3. Report the counts: candidates, resolvable, and **scoreable** — present as a pair in
+   NCI-ALMANAC (for panel-level breadth) and in DrugCombDB's O'Neil blocks (for cell-line-level
+   breadth), reported **separately per screen**, since a pair can be scoreable in one and not
+   the other.
+4. Curate only scoreable pairs. Non-scoreable candidates are listed with their source, never
+   discarded silently, so a later screen can pick them up.
+
+Panel-level breadth needs ALMANAC's `PANEL` column, which `drugcombs_scored.csv` does not
+carry (Addendum I); the ALMANAC source file supplies it, and per-pair panel coverage is an
+output of the run, not an input here.
+
+## 4. The negative set: routine co-administration without excess toxicity (D1: "use the negative set")
+
+Without a negative set any metric looks predictive against positives alone, so the negative set
+is part of the standard, not an optional comparison. A pair enters it when **all** of:
+
+* **N1** — the two drugs are given together as a matter of routine practice: they appear
+  together in the Dosage and Administration section of an FDA label for either drug, or in a
+  completed registered trial of the combination that has posted results.
+* **N2** — **none** of criteria A–D is satisfied for the pair, on the same four sources, searched
+  with the same effort as for the positive set (the search is recorded, so "not found" is a
+  documented negative result and not an absence of looking).
+* **N3** — at least one completed trial of the combination reports safety outcomes and was not
+  terminated for toxicity.
+
+**Absence of evidence is not a negative.** A pair with no records in any of the four sources is
+**unlabelled**: it enters neither set, and the count of unlabelled scoreable pairs is reported.
+This is the same discipline Addendum I fixed for breadth itself (untested is not narrow) and the
+selectivity dimension's founding rule (no normal-cell data is not safety). Treating unlabelled
+pairs as negatives would inflate any concordance figure computed here, which is exactly the
+failure this document exists to prevent.
+
+A pair satisfying both the positive criteria and N1–N3 is **excluded and listed** as conflicting;
+it is not assigned to whichever set favours the result.
+
+**No matching.** Negatives are not matched to positives on drug class, era or line of therapy.
+Matching on class would remove much of the signal the hypothesis is about (classes with
+overlapping marrow toxicity are the mechanism), and matching on anything else needs a model
+nobody has fitted. The composition of both sets by drug class and approval decade is reported as
+a descriptive table instead, because class imbalance is the leading confounder of the endpoint
+and a reader must be able to see it.
+
+## 5. Curation procedure, provenance and ordering
+
+* The set is committed as `data/reference/clinical_toxicity_reference.csv` (positives, negatives
+  and conflicts in one file with a `set` column), with the row schema of §2.2 plus `criterion`,
+  `tier`, `quote`, `source_id`, `source_url`, `retrieved_on`, `curator` and `curation_status`.
+* Every row starts at `curation_status = draft_unreviewed`, following
+  `pharmacokinetics/label_curation.py`; ComboTrans reads no draft file, so nothing enters an
+  analysis until the curator marks the row reviewed. Registration in `configs/datasets.yaml`
+  lands with the curated file, not with this addendum.
+* **One curator (Fatima Asseidali).** There is no second reader, so no inter-rater agreement can
+  be reported and none will be claimed. The mitigation is that every row carries the verbatim
+  quote and a resolvable identifier, so any reader can check the call without repeating the
+  search.
+* **Ordering rule.** The breadth run is not executed until the set is committed, and the
+  curation is done without any breadth value in view. The commit order in the repository is the
+  evidence of this, as it is for the eight addenda before it.
+
+## 6. The endpoint: concordance of breadth with the reference standard
+
+Computed **separately for the two breadth quantities** of Addendum I (ALMANAC panel-level and
+O'Neil cell-line-level) and never pooled. Pairs whose breadth status is `insufficient` are
+**excluded and counted**, not read as "not broad". Cluster bootstrap over drug pairs, 2,000
+resamples, seed 20261223, following H1, H4 and Addendum I.
+
+1. **Primary — risk difference.** The proportion `broad` among positives minus the proportion
+   `broad` among negatives, with a cluster-bootstrap 95 % CI and Wilson intervals on each
+   proportion. Reported with both denominators beside it.
+2. **Secondary — ranking.** AUROC of the continuous breadth *fraction* for separating positives
+   from negatives (bootstrap CI as above). The fraction carries information the three-class
+   status discards, and an AUROC does not depend on Addendum I's cut-offs at all — which is the
+   point of reporting it beside a figure that does.
+3. **Secondary — the 2×2 table** at the `broad` cut, with Fisher's exact test, and the
+   tier-stratified repetition of endpoint 1 (T1–T3 primary, T1–T4 sensitivity, and each tier
+   alone where its count allows).
+4. **The external comparison (deferred here by Addendum I, plan §7.6).** Cell-line-level breadth
+   on O'Neil is compared with Meyer *et al.*'s published figures on the same dataset. Both
+   scorings are run and both reported: DrugCombDB's published block Bliss and ComboTrans'
+   recomputed Bliss. Which scoring produced which figure is stated in every sentence that gives
+   one, because the two agree only moderately on ALMANAC (ρ 0.75) and disagree on which units
+   are synergistic at all (report §5.6, E1). A disagreement between scorings is reported as a
+   dependence on the scoring, not resolved in favour of either.
+5. **Descriptive:** the §3 intersection counts, the composition tables of §4, the status
+   distribution in each set, and the pairs in each cell of the 2×2 table, listed by name.
+
+**Not-estimable rule, fixed in advance.** For a given screen, endpoints 1–3 require at least
+**10 positive and 10 negative scoreable pairs with a non-`insufficient` breadth status in that
+screen**. Below either count the endpoints are reported as **not estimable** for that screen and
+only §3's coverage description and the listed pairs are given. Given that 583 O'Neil pairs and
+41,973 ALMANAC pairs are mostly older cytotoxics and that the positive criteria are strict, a
+not-estimable outcome on one or both screens is a realistic result of this design, and it is
+reported as such rather than rescued by loosening the criteria.
+
+**Interpretation rule, fixed in advance.**
+
+* If the lower 95 % bound of the primary risk difference is above 0 **and** the lower bound of
+  the AUROC is above 0.5, on **both** scorings for O'Neil, the report states that *on this
+  reference standard and with its coverage*, broadly synergistic pairs are more often pairs with
+  documented dose-limiting clinical toxicity. That is an association in a curated, strongly
+  selected set — **not** a validation of breadth as a safety filter, not a calibration, and not a
+  claim that breadth predicts toxicity for any pair outside the set.
+* If the interval includes 0, the report states that no association was detectable at this
+  coverage, and does not present the direction of the point estimate as a finding.
+* If the interval is wholly below 0, the opposite association is reported with the same
+  caution, and the breadth dimension's premise is recorded as unsupported on these data.
+* **In all cases the Addendum I cut-offs stay as fixed there.** No cut-off, no synergy threshold
+  and no insufficiency gate is revised in response to this endpoint. Any change would be a
+  separate, versioned rule-set release decided by the user, exactly as V9 provided for
+  `synergy_threshold`.
+* **In all cases breadth outputs remain descriptive for classification** until the user decides
+  a rule-set release. A favourable result here does not by itself switch the demotion rule on.
+
+## 7. Pre-specified sensitivity analysis (fixed in advance, not fitted)
+
+Each item is reported beside the primary result, never in place of it:
+
+1. Positive set **T1–T3** (primary) versus **T1–T4** (with phase I dose-reduction reports).
+2. Criterion D's dose-reduction cut at **50 %** replaced by 33 % and 25 %.
+3. Addendum I's cut-off pairs **(1/3, 1/2)**, **(1/3, 2/3)** and **(1/4, 3/4)**, and synergy
+   thresholds **7.5, 10 and 12.5 pp** — the same grid Addendum I fixed, so the dependence of the
+   concordance on the cut-off is visible rather than hidden behind one number.
+4. `insufficient`-breadth pairs excluded (primary) versus counted as not-broad (reported only as
+   a sensitivity, because counting them is the error §6 forbids for the primary).
+5. Both scorings on O'Neil, as §6.4.
+
+## 8. Alternatives considered and rejected
+
+* **Any documented excess toxicity ("loose").** Rejected per D1 and on its own merits: labelled
+  warnings about overlapping toxicity are near-universal for cytotoxic pairs, so the positive set
+  would approach the whole intersection and the endpoint would be uninformative by construction.
+* **Pooling the four sources into one unweighted set.** Rejected: the four establish different
+  things, and a reader cannot see that in a pooled count. Tiers plus stratification keep the
+  distinction without inventing weights.
+* **Numeric source weights.** Rejected: any number chosen would be an uncalibrated constant
+  entering the headline figure, which is precisely what §2.2 avoids by stratifying.
+* **FAERS / openFDA adverse-event reports as a fifth source.** Rejected: spontaneous reports have
+  no denominator, strong reporting and notoriety bias, and rarely attribute an event to a
+  combination rather than a drug. Attractive because it is large and machine-readable, which is
+  the wrong reason.
+* **Unlabelled pairs as negatives.** Rejected: it is the "absence is safety" error the framework
+  exists to avoid, and it would inflate every figure in §6.
+* **Matched negatives.** Rejected: see §4 — matching on class removes the mechanism under test;
+  the composition tables report the imbalance instead.
+* **The SynToxProfiler healthy-donor arm as the reference standard.** Rejected as a *standard*:
+  one T-PLL patient and one healthy volunteer, no replicates of any kind, and an *ex vivo*
+  mononuclear-cell readout is not a clinical outcome. It remains the project's one genuinely
+  matched efficacy-and-toxicity measurement and a valuable **independent, non-clinical**
+  comparison, but it cannot stand in for documented human dose-limiting toxicity, and conflating
+  the two would be the same category error as the ChEMBL monotherapy proxy.
+* **Curating the set after computing breadth, "to know which pairs are worth curating".**
+  Rejected: that is fitting the reference standard to the metric. The §3 intersection is how
+  curation effort is directed without seeing a single score.
+* **No reference standard at all, breadth reported descriptively for ever.** Rejected as the
+  status quo this addendum exists to end — but note that it remains the *outcome* if the §6
+  not-estimable rule fires, and that outcome is reported plainly rather than avoided.
+
+## 9. Pre-stated limitations
+
+* **The reference standard is conditioned on having reached humans.** Only pairs someone chose to
+  give to people can appear in either set, and those were chosen for mechanistic rationale and
+  tolerability expectations. Breadth is computed on cell lines screened for other reasons
+  entirely. The two populations overlap only where a pair happens to be both, and that overlap is
+  small and not random.
+* **Both sets are small and will stay small.** The strict criteria, the §3 intersection and
+  ALMANAC's and O'Neil's largely pre-2010 drug vocabularies all push the same way. Wide intervals
+  are expected, and the not-estimable rule is likely enough to be worth stating as a probable
+  outcome rather than a safeguard.
+* **One curator, no second reader, no inter-rater agreement.** §5.
+* **Label and literature bias.** Boxed warnings accumulate on older and more widely used drugs;
+  negative phase I results are under-published; a trial terminated for toxicity is more findable
+  than one quietly dose-reduced. All three bias the positive set towards well-studied pairs.
+* **Association is not prediction, and concordance is not validation.** Even the most favourable
+  outcome in §6 is a retrospective association in a curated set. The project has never validated
+  a translational category against a clinical outcome, and this endpoint does not do so either:
+  it tests one dimension's signal against a reference standard assembled for that purpose.
+* **Two quantities, two chances.** Reporting ALMANAC and O'Neil separately means two primary
+  figures. Neither is selected on its result: both are reported whatever they show, and no
+  combined figure is computed, so there is nothing to choose between.
+* **The 10 pp synergy threshold is inherited**, with V9's finding that no threshold qualified to
+  replace it — which is not the same as establishing it as optimal. §7.3 is the honest statement
+  of that dependence.
+* **Clinical toxicity is not one thing.** Marrow suppression, gut toxicity, cardiotoxicity and
+  neuropathy differ in reversibility, management and how dose-limiting they are in practice. This
+  standard treats "dose-limiting" as binary and records the toxicity term per row without using
+  it, so a later stratification by organ system is possible but is not pre-specified here.
+
+Script (to be written with the curation, not before): `scripts/run_breadth_concordance.py`;
+outputs `validation/results/breadth_concordance/`. The curated set:
+`data/reference/clinical_toxicity_reference.csv`.
