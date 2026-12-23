@@ -65,9 +65,12 @@ than worked around:
 The deposit's ED values are curve **extrapolations**. Reported ED50s run as high as 1e59 µM
 — a number that means "50 % effect was never reached", not a measurement. Every ED50 is
 therefore clipped to the concentration range actually placed on a plate for that drug, taken
-from the screen's own well-level file, and carries the repository's censoring qualifier
-(`=`, `<`, `>`). 12.1 % of ED50 values are censored. Uncensored use of this file would
-produce selectivity indices in the tens of orders of magnitude.
+from the deposit's **combination**-screen well-level file (the deposit publishes no
+well-level file for the monotherapy screen — see limitation 7), and carries the repository's
+censoring qualifier (`=`, `<`, `>`). **10.4 %** of ED50 values are censored, and a further
+1.6 % (sapatinib, the one drug with no recorded tested range) carry `?` and are excluded
+from every endpoint rather than censored. Uncensored use of this file would produce
+selectivity indices in the tens of orders of magnitude.
 
 ## What it shows
 
@@ -103,8 +106,9 @@ across its 23 lines. The comparator-choice effect is not negligible beside it.
 ### E3 — a matched comparator is positionally indistinguishable from a tumour line
 
 The median melanocyte ED50 sits at the **59th** (Hermes 3) and **70th** (Hermes 4) percentile
-of the 23 melanoma ED50s for the same drug. It is **inside** the panel's central 95 % for
-**88 %** and **92 %** of drugs respectively. A comparator that sits inside the tumour panel
+of the 23 melanoma ED50s for the same drug. It is **inside** the panel's central 95 % — the
+two-sided test, strictly between the 2.5th and 97.5th percentile — for **90 %** of drugs
+against each comparator. A comparator that sits inside the tumour panel
 is not measuring a different compartment; it is behaving like one more line in the panel.
 
 ### E4 — the deposit's independent AUC table agrees
@@ -144,3 +148,12 @@ haematopoietic or gut-epithelial panel run through the same assay as a tumour pa
    well-level file and is excluded rather than assigned a guessed range.
 6. Licence: the Zenodo deposit records **no licence statement** (checked 2026-12-23). The
    terms are unknown, not permissive. No deposit data are redistributed in this repository.
+7. **The censoring bounds come from a different screen from the ED values.** The ED table is
+   the monotherapy screen (`Suppl Data 09`), but the deposit publishes no well-level file
+   for it, so the tested concentration range per drug is taken from the **combination**
+   screen (`Suppl Data 12`: 22 cell lines and 63 drug names, against the ED table's 25 lines
+   and 61 drugs). Where the combination screen's top concentration for a drug is lower than
+   the monotherapy screen's, that drug's ED50s are over-censored and its `>` count inflated;
+   where it is higher, they are under-censored. This assumption drives the "5 of 8 selective
+   drugs rest on a censoring bound" result and cannot be checked against the deposit as
+   published.

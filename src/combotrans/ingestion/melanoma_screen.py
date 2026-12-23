@@ -163,6 +163,15 @@ def concentration_ranges_tested(wells: pd.DataFrame) -> pd.DataFrame:
 
     This is the censoring boundary for the extrapolated ED values: a reported ED50 outside
     ``[conc_min_um, conc_max_um]`` was never observed, it was fitted beyond the data.
+
+    **The bounds come from a different screen from the ED values.** The deposit publishes no
+    well-level file for the monotherapy screen that produced ``Drug Activity Range.csv``, so
+    the only concentrations this repository can see are those of the *combination* screen
+    (``Suppl Data 12.zip``, 22 cell lines, 63 drug names, against the ED table's 25 lines and
+    61 drugs). Where the combination screen's top concentration for a drug is lower than the
+    monotherapy screen's, that drug's ED50s are over-censored and its ``>`` count inflated;
+    where it is higher, they are under-censored. This is an approximation, recorded as a
+    limitation in ``docs/tissue_matching.md``, not an equivalence.
     """
     g = wells.groupby("drug")["conc_um"]
     return pd.DataFrame({"conc_min_um": g.min(), "conc_max_um": g.max(),
