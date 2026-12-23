@@ -15,6 +15,7 @@ nav:
       - Validation protocol: validation_protocol.md
       - Validation: validation.md
       - Limitations: limitations.md
+      - Tissue matching: tissue_matching.md
   - Data:
       - Data sources: data_sources.md
       - Data dictionary: data_dictionary.md
