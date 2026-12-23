@@ -15,6 +15,16 @@
   *insufficient* — this reflects the evidence base, not a software default. A search of the
   major combination repositories found no normal-cell combination matrix in them (see data
   sources); one dataset outside them does exist, qualified in the bullet below.
+* **A tissue-matched normal comparator is not a solution to that gap.** Measured on the one
+  public screen that provides one (melanoma lines versus melanocytes, Ayuda-Durán *et al.*
+  2026; `docs/tissue_matching.md`): median selectivity index 1.13, 42 of 60 drugs
+  non-selective by this repository's own threshold, and the verdict flips between the two
+  matched comparator lines for 5 of 60 drugs — including all 3 of the drugs called selective
+  on uncensored numbers. Whether a haematopoietic or gut-epithelial comparator does better is
+  **untested**: no public dataset runs one through the same assay as a tumour *panel*. The one
+  matched haematopoietic dataset that does exist — SynToxProfiler, the bullet below — is a
+  single patient against a single healthy donor, not a panel, so it qualifies this gap rather
+  than closing it.
 * **No standardised normal-cell panel exists; one small matched primary-cell dataset does, and
   it is haematopoietic.** None of ALMANAC, the Sanger anchored screens, O'Neil/DrugCombDB,
   DrugComb or SYNERGxDB contains a dose matrix of a drug pair on a non-malignant model with
