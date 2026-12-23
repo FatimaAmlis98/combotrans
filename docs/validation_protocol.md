@@ -516,3 +516,159 @@ meaningful one. Taking the median across pooled wells hides between-plate spread
 cost of precision, and the comparison with Addendum G's definition is the honest statement of
 how much the answer depends on that choice. Script: `scripts/run_h2_proxy.py --potency
 interpolated`; outputs `validation/results/h2_proxy_wider/`.
+
+# Addendum I (pre-specified 2026-12-23, before any breadth value was computed)
+
+This addendum fixes the breadth-of-synergy metric's unit, its synergy call per unit, its
+**broad/narrow cut-offs**, its insufficient-evidence rule and its effect on the category, for
+the dimension of implementation plan §7 (decision D2). It is written and committed before any
+breadth score, distribution or demotion count exists. The cut-offs are the one uncalibrated
+choice in the dimension that can move the whole result — four of nine panels and six of nine
+panels demote a different set of combinations — so they are fixed here rather than chosen
+after seeing how they perform, as the project's eight previous addenda fixed their own
+thresholds.
+
+**Scope, and what this addendum deliberately does not fix.** The clinical-toxicity reference
+standard of decision D1 (plan §6) does not exist, so nothing here is validated against
+toxicity. The inclusion criteria for the positive and negative toxicity sets, and the
+concordance endpoint against them, require their own dated addendum before any such claim is
+made; until that exists every breadth output is **descriptive**. The comparison against
+Meyer's published O'Neil result (plan §7.6) is likewise deferred to that addendum, because
+pre-specifying a cut-off and an external comparison in the same document invites the second to
+inform the first.
+
+Already seen at this point: everything in Addenda A–H and the committed results under
+`validation/results/`, including V9's threshold-calibration curve, which found no threshold
+qualifying to replace 10 pp. Inspected in `drugcombs_scored.csv` on 2026-12-23 for this
+addendum, **identifier columns only** (`ID`, `Drug1`, `Drug2`, `Cell line`; no score column
+was loaded by the code that produced these counts): the coverage grid, i.e. how many distinct
+cell lines each drug pair is tested in. O'Neil (IDs 1–92,208, source ranges as fixed in
+Addendum F): 583 unordered pairs, each tested in exactly 39 cell lines, no pair with fewer.
+The ALMANAC slice (IDs ≥ 132,369): 41,973 unordered pairs over 92 cell-line labels, of which
+31,439 appear in a single cell line and 5,129 in 30 or more. **Not inspected and not computed
+in any form:** any synergy value, any per-unit or per-pair synergy call, any breadth fraction,
+and the ALMANAC `PANEL` column itself, which this file does not carry — per-pair panel
+coverage is therefore unknown at this date and is a reported output of the run, not an input
+to these cut-offs.
+
+## Units, and the synergy call within a unit
+
+Two quantities, computed and reported separately and **never collapsed into one** (D2):
+
+* **Panel-level breadth, on NCI-ALMANAC.** Unit = one of the nine tissue panels (`PANEL`).
+* **Cell-line-level breadth, on O'Neil** (DrugCombDB's O'Neil blocks). Unit = one cell line.
+
+A unit is **tested** for a pair when it has at least one estimable per-matrix synergy value
+for that pair. A tested unit is **synergistic** when the median of its estimable per-matrix
+mean Bliss values exceeds **+10 pp**, the existing `synergy_threshold`, strictly greater, as
+in V8 and V9. The median, not the mean and not "any matrix in the unit", because an ALMANAC
+panel holds five to nine cell lines and O'Neil's cell lines hold four blocks each: an
+any-matrix rule would make breadth increase with how many lines a panel happens to contain,
+which is a property of NCI's panel construction and not of the drug pair.
+
+**Breadth fraction** = synergistic tested units / tested units. The denominator travels with
+the numerator in every output — the dimension's `uncertainty` list, the report writers, the
+dashboard and the evidence graph — and a fraction is never reported without it. A pair
+synergistic in 3 of 3 panels and one synergistic in 7 of 9 are not the same evidence.
+
+## Cut-offs, fixed here
+
+On the breadth fraction *f*, for both quantities:
+
+| Status | Rule |
+|---|---|
+| `insufficient` | fewer than **4** tested units, **or** tested units spanning fewer than **2** distinct tissues |
+| `narrow` | *f* ≤ **1/3** |
+| `broad` | *f* ≥ **2/3** |
+| `context_dependent` | 1/3 < *f* < 2/3 |
+
+The insufficient rule is applied first and overrides the others. On nine panels the cuts fall
+exactly on integers: ≤ 3 of 9 is narrow, ≥ 6 of 9 is broad, 4 and 5 of 9 are
+context-dependent. Both bounds are inclusive, so 6/9 = 2/3 is broad and 3/9 = 1/3 is narrow
+and no value falls in a gap.
+
+**Why thirds.** (1) They are the coarsest partition that still leaves a genuine middle class,
+matching the shape of every other threshold pair in `evidence_rules.yaml`, where
+`min_selectivity_index` / `max_nonselective_index` and `min_mean_inhibition_difference` /
+`max_nonselective_difference` likewise leave a context-dependent band rather than splitting at
+one point. (2) On the nine-panel grid they are expressible without rounding, which is exactly
+the 4-of-9-versus-6-of-9 question: a cut at 6 makes "broad" mean a clear majority of tumour
+lineages, which is what the non-specificity argument claims; a cut at 4 would call "broad" a
+minority of panels. (3) The direction is unfavourable and the modifier only demotes, so the
+asymmetric risk is a false *broad*, and the higher bar is the conservative one. At n = 9 the
+Wilson 95 % interval on 4/9 runs 0.19–0.73 and on 6/9 runs 0.35–0.88: at 4/9 the
+point estimate cannot be told from one half, nor from narrow, by the data behind it.
+
+**Why a minimum of 4 tested units.** Four is the smallest denominator at which no single unit
+can move a pair between `narrow` and `broad`: at n = 4 narrow needs ≤ 1 and broad ≥ 3, so one
+unit's change always passes through `context_dependent`. At n = 3 a single unit flips 1/3
+(narrow) to 2/3 (broad), which would make the status an artefact of one cell line's noise. At
+n = 4 and n = 5 the status nevertheless carries a mandatory low-denominator caveat, and the
+dimension's `uncertainty` entry states how many units' change would alter the call.
+
+**Why a minimum of 2 distinct tissues.** D2's constraint: a pair tested in only one tissue
+returns `insufficient`, never `narrow`, because untested is not the same as negative. This is
+the same discipline as the selectivity dimension's, whose value is that it never reads absence
+of a normal-cell comparator as safety; this dimension must not read absence of cross-tissue
+testing as specificity. The tissue count is reported beside every cell-line-level fraction,
+because O'Neil's 39 lines span far fewer than 39 tissues: cell-line-level breadth measures
+breadth across lines, and is labelled as such in every output, never as tissue breadth.
+
+## Effect on the category, fixed here
+
+Breadth is a **modifier**, not a fifth dimension of the `STRONG` rule (plan §7.5). `classify()`
+keeps its four-dimension logic, and:
+
+1. `broad` demotes the category by exactly **one** ordinal step of
+   `evidence.prioritization.CATEGORY_ORDER`, never below the lowest classified category.
+2. `narrow` never promotes, and `context_dependent` changes nothing.
+3. `insufficient` breadth is recorded and reported but does **not** count towards
+   `categories.max_insufficient_dimensions_for_classification`. Were it to count, adding the
+   dimension would change the category of units whose other four dimensions are unchanged —
+   on ALMANAC, where selectivity is already insufficient for all 836 matrices, that alone
+   would reclassify the whole population, and the change would be an artefact of the
+   dimension's arrival rather than of any evidence.
+
+Item 3 is the coupling most easily got wrong and is called out for the user to override if she
+wants breadth to count towards insufficiency; the default fixed here is that it does not.
+
+## Pre-specified reporting, and the sensitivity analysis
+
+Descriptive, with no acceptance threshold, since no toxicity reference standard exists:
+
+1. The joint distribution of breadth fraction and denominator, per quantity, and the number of
+   pairs in each status.
+2. A Wilson 95 % interval on each pair's fraction, and a cluster bootstrap over drug pairs
+   (2,000 resamples, seed 20261223) for any population-level proportion, following H1's and
+   H4's precedent.
+3. The number of units demoted by rule 1 above, with the demotions listed.
+4. **Sensitivity, fixed in advance, not fitted:** the same three counts recomputed at cut-off
+   pairs (1/3, 1/2), (1/3, 2/3) and (1/4, 3/4), and at synergy thresholds 7.5, 10 and 12.5 pp.
+   This is published beside the primary result so that the dependence of the demotion set on
+   the cut-off is visible. The primary result remains the (1/3, 2/3) pair at 10 pp whatever
+   the sensitivity analysis shows; a change of default would be a separate, versioned rule-set
+   release decided by the user, exactly as V9's rule provided for `synergy_threshold`.
+
+## Pre-stated limitations
+
+* **The cut-offs are not calibrated against anything.** They are documented heuristics with
+  the same status as `min_selectivity_index: 3.0`, and the `breadth` block in
+  `configs/evidence_rules.yaml` says so. No empirical result supports 1/3 and 2/3 over 1/4 and
+  3/4; the argument above is one of expressibility, symmetry and asymmetric risk, not of fit.
+* **The choice moves the result.** Pairs in the 4-5 of 9 band are `context_dependent` and are
+  not demoted; a later move of the broad cut to 4/9 would demote exactly them. Their count is
+  reported so the size of that set is visible.
+* **Nine groups give wide intervals.** A status call at n = 9 will often have a Wilson interval
+  spanning two statuses. Reporting the interval beside the status is mandatory, and the
+  interval, not the status, is what a reader should weigh.
+* **The panel median rests on few lines.** ALMANAC's panels hold five to nine cell lines, so a
+  panel's synergy call is a median over a handful of matrices with one biological replicate
+  each; all records share one publication, so repeats within a panel are not independent.
+* **Breadth inherits the 10 pp synergy threshold.** V9 found no threshold that qualified to
+  replace it, which is not the same as establishing it as optimal. The 7.5/10/12.5 pp
+  sensitivity above is the honest statement of that dependence.
+* **Nothing here is validated.** Breadth as a toxicity signal rests on Meyer *et al.* and on
+  clinical observation, not on any analysis in this repository, and the framework has never
+  validated a translational category against a clinical outcome. Until decision D1's reference
+  standard is assembled and pre-specified, a `broad` status means *synergy was seen in most of
+  the units tested* and nothing more.

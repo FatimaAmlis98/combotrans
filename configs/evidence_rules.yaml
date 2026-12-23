@@ -9,6 +9,8 @@ rule_set_version: "1.0.0"
 # regression snapshot is unchanged — so the version is deliberately NOT bumped here. It must be
 # bumped to 2.0.0 together with the breadth dimension (implementation plan §5.2 and §7.5), and
 # docs/validation.md must then record which results were produced under which rule set.
+# The `breadth` block below is the pre-specified threshold declaration (Addendum I, 2026-12-23);
+# no code reads it yet, so it changes no classification and does not itself trigger the bump.
 exposure:
   # ratio = experimental effective concentration / human concentration (same units, uM)
   compatible_max_ratio_unbound: 1.0      # effective conc <= unbound Cmax
@@ -56,6 +58,43 @@ selectivity:
     - gastrointestinal
     - gastric
     - stomach
+breadth:
+  # Breadth of synergy across cancer types. Pre-specified in docs/validation_protocol.md
+  # Addendum I (2026-12-23), before any breadth value was computed. DOCUMENTED HEURISTICS,
+  # NOT CALIBRATED AGAINST DATA — the same status as min_selectivity_index below: no
+  # empirical result supports 1/3 and 2/3 over 1/4 and 3/4. The reasoning, the alternatives
+  # considered and the limitations are in Addendum I and must be read before these are moved.
+  #
+  # DIRECTION IS INVERTED. This is the one dimension of the framework where a favourable
+  # status corresponds to a LOWER value: broad synergy across unrelated tumour types suggests
+  # non-specificity, hence likely clinical toxicity, hence unfavourable. Narrow,
+  # tissue-concentrated synergy is favourable. (Christian Meyer, St Jude, Dec 2026;
+  # Meyer CT et al. Med 2026;7(5):101103, doi:10.1016/j.medj.2026.101103.)
+  #
+  # Two quantities, reported separately and never collapsed into one: panel-level breadth on
+  # NCI-ALMANAC (unit = one of the nine tissue panels) and cell-line-level breadth on O'Neil
+  # (unit = one cell line). The denominator is reported beside every fraction, everywhere.
+  # A tested unit counts as synergistic when the median of its estimable per-matrix mean
+  # Bliss values exceeds synergy_threshold (10 pp), strictly greater.
+  # Both bounds are INCLUSIVE, so 3/9 is narrow and 6/9 is broad and no value falls in a gap.
+  # Compare the fraction as synergistic*3 <= tested and synergistic*3 >= tested*2 in integers,
+  # not as floats: 1/3 and 2/3 are not representable, so a float comparison can drop 3/9 or
+  # 6/9 out of the status they are pre-specified to have.
+  max_narrow_fraction: 0.3333333333333333   # f <= 1/3  -> narrow (favourable)
+  min_broad_fraction: 0.6666666666666666    # f >= 2/3  -> broad (unfavourable); between -> context dependent
+  # Insufficient-evidence gates, applied FIRST and overriding the cut-offs above. Untested is
+  # not the same as negative: a pair tested in one tissue returns insufficient, NEVER narrow.
+  min_tested_units: 4          # smallest denominator at which no single unit flips narrow <-> broad
+  min_tested_tissues: 2        # fewer distinct tissues -> insufficient, whatever the fraction
+  low_denominator_caveat_below: 6   # 4-5 tested units: status carries a mandatory caveat
+  # Breadth is a MODIFIER, not a fifth dimension of the STRONG rule: broad demotes by exactly
+  # one ordinal step and never below the lowest classified category; narrow never promotes;
+  # context dependent changes nothing; insufficient is reported but does NOT count towards
+  # categories.max_insufficient_dimensions_for_classification (were it to count, the
+  # dimension's arrival would alone reclassify every ALMANAC unit). Addendum I §"Effect on
+  # the category" records this as the user's to override.
+  demotion_steps: 1
+  insufficient_counts_towards_classification_limit: false
 reproducibility:
   min_independent_units: 2
   consistent_fraction: 0.75              # fraction of units with same-sign effect
