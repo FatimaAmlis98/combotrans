@@ -11,6 +11,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | Sanger anchored screens, per-plate fits (figshare project 117084; original and validation screens) | automatic (figshare, MD5 checked) | `scripts/validate_within_lab.py` | **Used** for V8 (within-laboratory replication). CC BY 4.0 with the provider's research-use terms: internal research and education only; no resale or commercial services. Not redistributed |
 | NCI-ALMANAC compound names (`ComboCompoundNames_small.txt`) | automatic | used by V5 | NSC → name map (exact keys only) |
 | Melanoma screen, Ayuda-Durán et al. (Zenodo 18962045): monotherapy ED values, AUCs, combination wells, cell-line annotation | automatic (Zenodo, SHA-256) | `ingestion/melanoma_screen.py`, `scripts/run_tissue_matching.py` | **Working**: the tissue-matching measurement (`docs/tissue_matching.md`). 23 melanoma + 2 melanocyte lines. ED values are curve extrapolations and MUST be censored to the tested range. Deposit records no licence; not redistributed |
+| SynToxProfiler T-PLL example set (`AnnotExample.xlsx`; Ianevski et al., PLoS Comput Biol 2020) | automatic (GitHub raw, SHA-256, commit-pinned) | `ingestion/syntoxprofiler.py`, `scripts/run_syntox_matched.py` | **Working**: the only matched efficacy-and-toxicity dataset here — 20 pairs as full 8 × 8 matrices in T-PLL patient and healthy-donor mononuclear cells, both monotherapy arms present. Response is percent inhibition (0–100), not a fraction. One donor per arm, no replicates. Licence for the data unclear (repository is GPL-3.0 but its README scopes that to code); not redistributed |
 | ChEMBL REST | API (cached) | `biology/chembl.py` | Reachable; tested with mocks; live test optional |
 | Reactome ContentService | API (cached) | `biology/pathways.py` | Reachable; tested with mocks |
 | ClinicalTrials.gov API v2 | API (cached) | `biology/clinical_trials.py` | Reachable; tested with mocks |
@@ -124,3 +125,22 @@ qualifying value; they are reported as missing, never as non-toxic.
 * Files use `;` as field separator and `,` as decimal separator. The ED values are curve
   extrapolations: `melanoma_screen.censor_to_tested_range` clips them to the concentrations
   actually tested and records the censoring qualifier. Do not use them uncensored.
+## SynToxProfiler T-PLL example set (Ianevski A, Timonen S et al., PLoS Comput Biol 2020)
+* Source: `AnnotExample.xlsx` in https://github.com/IanevskiAleksandr/SynToxProfiler, commit
+  `fdfd83ed912cb33bf76a08ccd725bc8f60b94c70` (2019-07-08), retrieved 2026-12-23. The registry
+  pins that commit, so the checksum is stable even if the default branch moves.
+* Citation: Ianevski A, Timonen S, Kononov A, Aittokallio T, Giri AK. *PLoS Comput Biol*
+  2020;16(2):e1007604. doi:10.1371/journal.pcbi.1007604 (PMID 32012154). Pointed to by
+  Prof. Tero Aittokallio (17 December 2026) and Sanna Timonen (21 December 2026), both authors.
+* **Licence: unclear for the data.** The repository carries a GPL-3.0 `LICENSE`, but its README
+  scopes the grant to code ("Code copyright 2019 SynToxProfiler") and states no terms for the
+  example data file (checked 2026-12-23). Treated as unknown rather than permissive; nothing is
+  redistributed. Redistribution terms must be confirmed with the authors.
+* `combotrans datasets download syntoxprofiler_tpll`, then
+  `python scripts/run_syntox_matched.py --annotation <file>` — see
+  [SynToxProfiler](syntoxprofiler.md).
+* `Response` is **percent inhibition on a 0–100 scale**, verified against the file, the tool's
+  own `server.R` and the paper's Methods. The project report and implementation plan record a
+  0–1 scale; the adapter refuses a fraction-scaled file rather than rescaling it.
+* Assay (CellTiter-Glo) and exposure duration (72 h) are **not in the file**; they are curated
+  from the publication and recorded as curated, never filled in silently.

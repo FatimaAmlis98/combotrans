@@ -21,7 +21,10 @@
   non-selective by this repository's own threshold, and the verdict flips between the two
   matched comparator lines for 5 of 60 drugs — including all 3 of the drugs called selective
   on uncensored numbers. Whether a haematopoietic or gut-epithelial comparator does better is
-  **untested**: no public dataset runs one through the same assay as a tumour panel.
+  **untested**: no public dataset runs one through the same assay as a tumour *panel*. The one
+  matched haematopoietic dataset that does exist — SynToxProfiler, the bullet below — is a
+  single patient against a single healthy donor, not a panel, so it qualifies this gap rather
+  than closing it.
 * **No standardised normal-cell panel exists; one small matched primary-cell dataset does, and
   it is haematopoietic.** None of ALMANAC, the Sanger anchored screens, O'Neil/DrugCombDB,
   DrugComb or SYNERGxDB contains a dose matrix of a drug pair on a non-malignant model with
@@ -30,7 +33,13 @@
   doi:10.1371/journal.pcbi.1007604), 20 drug pairs as full 8 × 8 matrices on T-PLL patient
   cells and healthy control cells, with both monotherapy arms — 20 pairs from one study on
   primary cells, so not a panel and one reproducibility unit, but in the right compartment and
-  downloadable. It is not yet imported. The earlier wording of this bullet — *no public dataset
+  downloadable. **It is now imported** (`syntoxprofiler_tpll`,
+  [SynToxProfiler](syntoxprofiler.md)), and three things about it qualify any use: the arms are
+  **one T-PLL patient and one healthy volunteer, different individuals**, so the comparison is
+  unpaired and confounds disease state with donor; there is **one well per concentration point
+  and no replicate of any kind**, so no pair carries an interval; and across the 20 pairs
+  **efficacy and toxicity rise together** (Spearman ρ = 0.81, 95 % CI 0.50 to 0.95), so what the
+  data support is a margin, not independence. The earlier wording of this bullet — *no public dataset
   tests drug pairs on healthy cells at scale* — overstated the absence; the accurate claim is
   that no **standardised** panel exists. Four independent groups confirmed that in December
   2026, and two of them observed that building one would need industrial-scale effort. See
