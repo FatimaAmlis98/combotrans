@@ -15,17 +15,6 @@ Decision rules (configs/evidence_rules.yaml → selectivity):
    shared cells is used and the result is at most ``CONTEXT_DEPENDENT``.
 4. Overall: ``NOT_SELECTIVE`` if any comparable normal model is not selective (toxicity in
    any normal model matters); ``SELECTIVE`` if all are selective; else ``CONTEXT_DEPENDENT``.
-
-Comparator compartment
-----------------------
-Only comparators in a permitted compartment (``configs/evidence_rules.yaml`` →
-``selectivity.permitted_comparator_tissues``; haematopoietic and gut-epithelial) may SET the
-status. Out-of-compartment comparators — including tissue-matched ones — are **partitioned,
-not dropped**: they are scored and reported as context, flagged
-``in_permitted_compartment = False``, with a note that they measure a compartment that is not
-the usual source of dose-limiting toxicity. If every comparator is out of compartment the
-status is ``INSUFFICIENT_EVIDENCE``, because off-compartment evidence is not evidence about
-the compartment where dose-limiting toxicity usually arises.
 """
 
 from __future__ import annotations
@@ -62,9 +51,6 @@ class SelectivityAssessment:
     limitations: list[str]
     provenance: AnalysisProvenance
     per_model_status: dict[str, str] = field(default_factory=dict)
-    #: The cancer model's tissue. Recorded for the record only — it does NOT choose the
-    #: comparator (see the module docstring).
-    cancer_tissue: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = self.__dict__.copy()
@@ -110,19 +96,8 @@ def assess_selectivity(df: pd.DataFrame, eff: EfficacyResult) -> SelectivityAsse
     limitations = [
         "In-vitro normal-cell models capture only some toxicities (e.g. not organ-level, "
         "immune or cumulative toxicity).",
-        "Selectivity depends on the choice of normal model, and a tissue-matched normal model "
-        "measures the wrong compartment: the dose-limiting toxicities of cancer medicines are "
-        "frequently in tissues other than the tumour's origin — bone marrow and gut epithelium "
-        "above all — and especially so among the overlapping toxicities of drugs with "
-        "different mechanisms. Comparators are therefore restricted to haematopoietic and "
-        "gut-epithelial readouts for setting the status (configs/evidence_rules.yaml → "
-        "selectivity.permitted_comparator_tissues); out-of-compartment comparators are "
-        "reported as context. Basis: Adam Palmer (UNC Chapel Hill), December 2026; Meyer CT "
-        "et al., Med 2026;7(5):101103, doi:10.1016/j.medj.2026.101103. [CITATION GAP: the "
-        "Teicher paper measuring tumour cell kill alongside bone-marrow granulocyte-macrophage "
-        "colony-forming unit toxicity belongs here; at least five Teicher papers share that "
-        "design, so the exact reference must be taken from Palmer's email before it is cited "
-        "— see docs/scientific_methodology.md and the implementation plan §4.3.]",
+        "Selectivity depends on the choice of normal model; tissue-matched models are "
+        "preferable.",
     ]
     prov = provenance_for("selectivity", "cancer-vs-normal inhibition difference; SI",
                           None, {"rules": rules, "target_inhibition": target,
@@ -143,8 +118,6 @@ def assess_selectivity(df: pd.DataFrame, eff: EfficacyResult) -> SelectivityAsse
             si = selectivity_index(drug, fits_c.get(key), fn, issues, min_r2)
             d = si.__dict__.copy()
             d["normal_cell_line"] = row["cell_line"]
-            d["normal_tissue"] = row.get("tissue")
-            d["in_permitted_compartment"] = bool(row.get("in_permitted_compartment", False))
             mono_si.append(d)
 
     comps: list[dict] = []
@@ -177,46 +150,18 @@ def assess_selectivity(df: pd.DataFrame, eff: EfficacyResult) -> SelectivityAsse
             comp["reason"] = (f"Mean cancer−normal inhibition difference {delta:+.2f} over "
                               f"{basis}.")
         comp["status"] = st.value
-        row_in_compartment = bool(row.get("in_permitted_compartment", False))
-        comp["in_permitted_compartment"] = row_in_compartment
-        comp["normal_tissue"] = row.get("tissue")
-        if not row_in_compartment:
-            comp["compartment_note"] = (
-                f"Reported as context only: {row['cell_line']} ({row.get('tissue')}) is not a "
-                "permitted comparator compartment, so it measures a compartment that is not "
-                "the usual source of dose-limiting toxicity and does not set the selectivity "
-                "status.")
         per_model[row["cell_line"]] = st.value
         comps.append(comp)
 
     prov.experiment_ids = sorted(set(prov.experiment_ids + mc.experiment_ids))
-    # Partition, do not filter: out-of-compartment comparators stay in `comps` as context but
-    # are excluded from the set that may set the status.
-    in_compartment = [c for c in comps if c.get("in_permitted_compartment")]
-    off_compartment = [c for c in comps if not c.get("in_permitted_compartment")]
-    if off_compartment:
-        lines = ", ".join(f"{c['normal_cell_line']} ({c.get('normal_tissue')})"
-                          for c in off_compartment)
-        reasons.append(
-            f"Out-of-compartment comparators reported as context only ({lines}): they measure a "
-            "compartment that is not the usual source of dose-limiting toxicity. A "
-            "tissue-matched comparator is off-compartment, not preferable.")
-    comparable = [c for c in in_compartment
-                  if c["status"] != SelectivityStatus.NOT_COMPARABLE.value]
+    comparable = [c for c in comps if c["status"] != SelectivityStatus.NOT_COMPARABLE.value]
     if not comps:
         status = SelectivityStatus.INSUFFICIENT_EVIDENCE
         reasons.append("No non-malignant model was tested with the combination.")
-    elif not in_compartment:
-        status = SelectivityStatus.INSUFFICIENT_EVIDENCE
-        reasons.append("No comparator in a permitted compartment (haematopoietic or "
-                       "gut-epithelial) was tested with the combination; the available "
-                       "comparators are out of compartment. Absence of in-compartment "
-                       "evidence is not evidence of absence of toxicity.")
     elif not comparable:
         status = SelectivityStatus.NOT_COMPARABLE
-        reasons.append("In-compartment normal-model combination data exist but are not "
-                       "comparable with the cancer experiment: "
-                       + " | ".join(c["reason"] for c in in_compartment))
+        reasons.append("Normal-model combination data exist but are not comparable with the "
+                       "cancer experiment: " + " | ".join(c["reason"] for c in comps))
     else:
         sts = {c["status"] for c in comparable}
         if SelectivityStatus.NOT_SELECTIVE.value in sts:
@@ -228,4 +173,4 @@ def assess_selectivity(df: pd.DataFrame, eff: EfficacyResult) -> SelectivityAsse
         reasons += [f"{c['normal_cell_line']}: {c['reason']} → {c['status']}" for c in comparable]
     return SelectivityAssessment(a, b, eff.cell_line, status, reasons,
                                  normals.to_dict("records"), comps, mono_si, missing,
-                                 limitations, prov, per_model, tissue)
+                                 limitations, prov, per_model)

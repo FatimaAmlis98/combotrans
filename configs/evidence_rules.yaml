@@ -2,13 +2,6 @@
 # Changing any value here changes classifications; the rule-set version is recorded in
 # every assessment for reproducibility.
 rule_set_version: "1.0.0"
-# PENDING BUMP TO 2.0.0. The comparator-compartment restriction added under `selectivity`
-# below (Phase B, 2026-12-22) can change a classification for any dataset whose non-malignant
-# comparators are out of compartment. No committed result under validation/results/ is
-# affected — selectivity was insufficient across all 836 matrices there, and the demo
-# regression snapshot is unchanged — so the version is deliberately NOT bumped here. It must be
-# bumped to 2.0.0 together with the breadth dimension (implementation plan §5.2 and §7.5), and
-# docs/validation.md must then record which results were produced under which rule set.
 exposure:
   # ratio = experimental effective concentration / human concentration (same units, uM)
   compatible_max_ratio_unbound: 1.0      # effective conc <= unbound Cmax
@@ -23,39 +16,6 @@ selectivity:
   min_mean_inhibition_difference: 0.20   # >= -> selective
   max_nonselective_difference: 0.10      # <  -> not selective; in between -> context dependent
   max_duration_difference_h: 24
-  # Non-malignant comparator compartments whose readouts are permitted to SET the selectivity
-  # status. Rationale: the dose-limiting toxicities of cancer medicines are frequently in
-  # tissues other than the tumour's origin — bone marrow and gut epithelium above all — so a
-  # tissue-matched normal model measures the wrong compartment. A tissue-matched comparator is
-  # therefore not preferable; it is off-compartment. (Adam Palmer, UNC Chapel Hill, Dec 2026;
-  # Meyer CT et al. Med 2026;7(5):101103, doi:10.1016/j.medj.2026.101103.)
-  #
-  # Comparators OUTSIDE this list are NOT discarded. They are partitioned off and reported as
-  # context, with an explicit note that they measure a compartment that is not the usual source
-  # of dose-limiting toxicity. Partitioning rather than filtering is deliberate: an entirely
-  # out-of-list dataset (e.g. melanoma lines versus melanocytes) is scientifically interesting
-  # precisely as the contrast case for how much tissue matching changes a selectivity estimate.
-  #
-  # Matching is case-insensitive on a substring of the model's `tissue` value.
-  permitted_comparator_tissues:
-    - haematopoietic
-    - hematopoietic
-    - bone marrow
-    - marrow
-    - blood
-    - lymphoid
-    - leukaemia
-    - leukemia
-    - gut
-    - intestine
-    - intestinal
-    - colon
-    - colorectal
-    - large intestine
-    - small intestine
-    - gastrointestinal
-    - gastric
-    - stomach
 reproducibility:
   min_independent_units: 2
   consistent_fraction: 0.75              # fraction of units with same-sign effect
