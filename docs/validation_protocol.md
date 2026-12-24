@@ -104,6 +104,17 @@ to irreproducibility alone. Results inform hypothesis H3 only descriptively.
 
 Script: `scripts/validate_cross_screen.py`; outputs: `validation/results/cross_screen_*.{json,csv}`.
 
+**Note added 2026-12-24 (not part of the pre-specification above).** The byte checksum
+recorded for the Sanger file is a checksum of one portal export, not of a release: the GDSC
+combinations portal generates the download on request, so the gzip timestamp and the row order
+change between exports of the same data. The November export is not recoverable and no dated
+release of this file exists, so the registry now pins the file by content
+(`expected_content_sha256` `b56169cc…`, invariant to compression and row order) and V5 was
+re-run on the 2026-12-07 export. All 203 units and every endpoint below reproduced to within
+floating-point rounding; the rows V5 does not use could not be compared. Nothing in the
+pre-specification changed, and the analysis was not re-specified after seeing this result.
+See `docs/data_sources.md` and §2b of `docs/validation.md`.
+
 ---
 
 # Addendum B (pre-specified 2026-11-06, before the DrugCombDB data were analysed)

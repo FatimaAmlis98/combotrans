@@ -78,6 +78,18 @@ Script `scripts/validate_cross_screen.py`; results `validation/results/cross_scr
 Units: 203 drug pair × cell-line combinations (35 pairs, 6 cell lines; all ALMANAC blocks 3×3;
 no ambiguous name matches).
 
+**Re-run on the 2026-12-07 portal export (2026-12-24).** The figures below were first produced
+on 2026-11-03 from a portal export whose bytes the GDSC portal no longer serves, and which is
+not recoverable (`docs/data_sources.md`). V5 was therefore re-run unchanged on the current
+export, which is now pinned by content rather than by bytes. **Every endpoint reproduced**: all
+203 units, the same 35 pairs and 6 cell lines, ρ 0.21 (CI 0.08–0.34), 37 % agreement, κ 0.02,
+2 / 82 and 2 / 3 replication, with Sanger effect values differing by at most 1.8 × 10⁻¹⁵ pp
+(floating-point rounding from a different row order). The result file records the export's byte
+digest and its content digest. The 162,840 rows V5 does not use were not compared, so the two
+exports are not shown to be identical outside V5's 630 rows. The exploratory sensitivity below
+was not re-run (it has no script); its per-unit Sanger values match the re-run to the same
+tolerance.
+
 | Endpoint | Result |
 |---|---|
 | Spearman ρ, ALMANAC top-dose Bliss vs Sanger ΔEmax | **0.21** (bootstrap 95 % CI 0.08–0.34) |

@@ -2,11 +2,14 @@
   "protocol": "docs/validation_protocol.md#addendum-a",
   "software_version": "0.1.0",
   "python": "3.12.3",
-  "run_at": "2026-11-03T17:07:28.157840+00:00",
+  "run_at": "2026-12-24T12:19:09.488525+00:00",
   "inputs": {
     "ComboDrugGrowth_Nov2017.csv": "085747b9ebfcd9b4e7eceb8feb5f2a4975108585c039960bdd07cec3b83a8ff1",
     "ComboCompoundNames_small.txt": "a8716065613a37ca8b71d2b9c8a0be2f2cecab0217309f63d9ca086a47b0fb07",
-    "breast_anchor_combo.csv.gz": "aee131238bb21f8cac72886fc300d84918cdd0283e6a95b711a58fc3de5ccc2b"
+    "breast_anchor_combo.csv.gz": "c74c8c1ff28281db6933eca5d55962993cdc8149d86f599cc1d67bbf53675c26"
+  },
+  "input_content_sha256": {
+    "breast_anchor_combo.csv.gz": "b56169ccb82a9d78e19f7271675e5f6ba259ec98df6cfb9a7602f5e2add51523"
   },
   "n_units": 203,
   "n_pairs": 35,

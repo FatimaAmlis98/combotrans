@@ -29,8 +29,15 @@ datasets:
     provider: Wellcome Sanger Institute
     official_url: https://gdsc-combinations.depmap.sanger.ac.uk/
     download_url: https://gdsc-combinations.depmap.sanger.ac.uk/downloads/breast/anchor_combo
+    filename: breast_anchor_combo.csv.gz
+    version: "portal export of 2026-12-07 11:57 UTC (Last-Modified), retrieved 2026-12-24"
     access: automatic
-    expected_sha256: aee131238bb21f8cac72886fc300d84918cdd0283e6a95b711a58fc3de5ccc2b
+    # The portal generates this download on request: the gzip header timestamp and the order of
+    # the data rows differ between identical exports, so a byte checksum rejects unchanged data
+    # (it did: the registered byte hash aee13123… of the 2026-11-03 download no longer matched).
+    # `expected_content_sha256` covers the header plus the data rows in sorted order, so it
+    # changes only if a value, column or row changes. 163,470 data rows; see docs/data_sources.md.
+    expected_content_sha256: b56169ccb82a9d78e19f7271675e5f6ba259ec98df6cfb9a7602f5e2add51523
     publication: "Jaaks P et al. Nature 2022;603:166-173. doi:10.1038/s41586-022-04437-2"
     license: "See GDSC combinations portal terms."
     adapter: combotrans.ingestion.sanger_anchor
