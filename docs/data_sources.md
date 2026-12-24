@@ -7,7 +7,7 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | NCI-ALMANAC (`ComboDrugGrowth_Nov2017.zip`) | automatic, SHA-256 verified | `ingestion/nci_almanac.py` | **Working**: downloaded, imported and used for validation |
 | DrugComb | manual import | `ingestion/drugcomb.py` | Site unreachable from environment (connection reset); default mapping unverified |
 | DrugCombDB | automatic (http://drugcombdb.denglab.org/download/) | `ingestion/drugcombdb.py` | **Working**: real format verified (cell lines joined from the scored file; Response = % of control); used in V6/V7. The idrblab.cn mirror is unreachable |
-| Sanger anchored screens (GDSC combinations portal; breast/colon/pancreas: Jaaks et al., Nature 2022) | automatic (curve-level summaries) | `ingestion/sanger_anchor.py` | **Working** for summary files; used in V5. Well-level data (figshare) and the 2024 pan-cancer screen not imported |
+| Sanger anchored screens (GDSC combinations portal; breast/colon/pancreas: Jaaks et al., Nature 2022) | automatic (curve-level summaries), **content**-SHA-256 verified | `ingestion/sanger_anchor.py` | **Working** for summary files; used in V5. The portal generates the download on request, so it is pinned by content, not bytes (see below). Well-level data (figshare) and the 2024 pan-cancer screen not imported |
 | Sanger anchored screens, per-plate fits (figshare project 117084; original and validation screens) | automatic (figshare, MD5 checked) | `scripts/validate_within_lab.py` | **Used** for V8 (within-laboratory replication). CC BY 4.0 with the provider's research-use terms: internal research and education only; no resale or commercial services. Not redistributed |
 | NCI-ALMANAC compound names (`ComboCompoundNames_small.txt`) | automatic | used by V5 | NSC → name map (exact keys only) |
 | Melanoma screen, Ayuda-Durán et al. (Zenodo 18962045): monotherapy ED values, AUCs, combination wells, cell-line annotation | automatic (Zenodo, SHA-256) | `ingestion/melanoma_screen.py`, `scripts/run_tissue_matching.py` | **Working**: the tissue-matching measurement (`docs/tissue_matching.md`). 23 melanoma + 2 melanocyte lines. ED values are curve extrapolations and MUST be censored to the tested range. Deposit records no licence; not redistributed |
@@ -29,6 +29,33 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 * `combotrans datasets download nci_almanac` then
   `combotrans data import --source nci_almanac --file data/raw/nci_almanac/ComboDrugGrowth_Nov2017.csv`
   (the full file is 3.7 M rows; use `import_almanac(path, panels=[...])` in Python to subset).
+
+## Sanger breast anchored screen: pinned by content, not by bytes
+The GDSC combinations portal serves `breast_anchor_combo.csv.gz` from a generated export, not
+from a dated release. Its bytes therefore change between exports of the same data: the gzip
+header carries the export time and the data rows come back in a different order. The data
+quality audit of 2026-12-23 (`docs/data_audit_2026-12-23.md`, pull request 10) found the registered byte hash
+`aee13123…`, recorded with the V5 run of 2026-11-03, no longer matching the served file
+(`c74c8c1f…`, portal `Last-Modified` 2026-12-07 11:57 UTC), which made
+`combotrans datasets download sanger_anchor_breast` fail its own verification.
+
+No dated copy of the November export exists to compare against (searched 2026-12-24: the
+Sanger FTP release tree `pub/project/cancerrxgene/releases/` and the `cancerrxgene` object
+store hold only the single-agent GDSC 8.x releases; figshare project 117084 publishes the
+per-plate fits, a different and larger table; the portal itself serves no archive). The
+registry therefore pins `expected_content_sha256`
+`b56169ccb82a9d78e19f7271675e5f6ba259ec98df6cfb9a7602f5e2add51523`: SHA-256 of the header line
+followed by the 163,470 data rows in sorted order
+(`combotrans.core.provenance.sha256_content_rows`), which is invariant to the compression
+wrapper and to row order and changes if any value, column or row changes. The byte digest of
+each download is still recorded in the dataset manifest, and V5's result file records both.
+
+**What the November and December exports share.** V5 uses 630 of the 163,470 rows. All 203 of
+its pair × cell-line effect values are reproduced by the December export to within
+1.8 × 10⁻¹⁵ pp, so every V5 endpoint is unchanged (§2b of `docs/validation.md`). The rows V5
+does not use cannot be compared, so this is not a statement that the whole file is unchanged —
+the download was 5,334,963 bytes on 2026-11-14 by a third party's record and is 5,321,061 bytes
+now.
 
 ## Manual import workflow (DrugComb / DrugCombDB / Sanger / any lab file)
 1. Download in a browser following the provider's terms; note the release/date.
