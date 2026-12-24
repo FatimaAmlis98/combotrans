@@ -7,6 +7,7 @@ timestamp, satisfying the "transparent calculations" rule.
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import platform
@@ -30,6 +31,29 @@ def sha256_file(path: str | Path, chunk_size: int = 1 << 20) -> str:
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def sha256_content_rows(path: str | Path) -> str:
+    """SHA-256 of a CSV's *content*, independent of compression and of row order.
+
+    Some providers (the GDSC combinations portal) generate the download on request, so the
+    gzip header timestamp and the order of the data rows change between identical exports and
+    a byte checksum of the download rejects unchanged data. This digest covers the header line
+    followed by the data rows in sorted order, so it changes if and only if a value, a column
+    or a row changes. Gzipped files (``.gz``) are decompressed first; other files are read as
+    text. Line endings are normalised; the file must fit in memory.
+    """
+    path = Path(path)
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8", newline="") as fh:  # type: ignore[operator]
+        lines = fh.read().splitlines()
+    if not lines:
+        return hashlib.sha256(b"").hexdigest()
+    h = hashlib.sha256()
+    h.update((lines[0] + "\n").encode())
+    for line in sorted(lines[1:]):
+        h.update((line + "\n").encode())
+    return h.hexdigest()
 
 
 def stable_hash(obj: Any) -> str:
