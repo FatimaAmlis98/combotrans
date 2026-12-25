@@ -1,0 +1,778 @@
+{
+  "analysis": "Phase D: breadth of synergy (validation protocol Addendum I)",
+  "quantities_are_reported_separately_and_never_collapsed": true,
+  "almanac_panel_level": {
+    "screen": "almanac",
+    "unit_type": "panel",
+    "label": "breadth across NCI-60 tissue panels",
+    "n_blocks": 311604,
+    "n_units_available": 9,
+    "n_tissues_available": 9,
+    "synergy_threshold_pp": 10.0,
+    "cutoffs": "narrow f <= 1/3, broad f >= 2/3, both inclusive",
+    "insufficient_gates": {
+      "min_tested_units": 4,
+      "min_tested_tissues": 2
+    },
+    "status_counts_with_denominators": {
+      "n_pairs": 5142,
+      "narrow": {
+        "n": 5055,
+        "proportion": 0.9830805134189031,
+        "wilson_95ci": [
+          0.979177706178625,
+          0.9862620648865411
+        ],
+        "cluster_bootstrap_95ci": [
+          0.9793854531310774,
+          0.9863866199922209
+        ]
+      },
+      "context_dependent": {
+        "n": 34,
+        "proportion": 0.0066122131466355505,
+        "wilson_95ci": [
+          0.004735729770545151,
+          0.00922534140806716
+        ],
+        "cluster_bootstrap_95ci": [
+          0.004667444574095682,
+          0.008945935433683392
+        ]
+      },
+      "broad": {
+        "n": 51,
+        "proportion": 0.009918319719953326,
+        "wilson_95ci": [
+          0.007552030620446053,
+          0.013016317574312725
+        ],
+        "cluster_bootstrap_95ci": [
+          0.007195643718397511,
+          0.012835472578763127
+        ]
+      },
+      "insufficient": {
+        "n": 2,
+        "proportion": 0.00038895371450797355,
+        "wilson_95ci": [
+          0.0001066716178316782,
+          0.0014171722362696353
+        ],
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.0009723842862699338
+        ]
+      }
+    },
+    "distribution": {
+      "denominator_counts": {
+        "2": 1,
+        "3": 1,
+        "4": 4,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 14,
+        "9": 5119
+      },
+      "tissue_counts": {
+        "2": 1,
+        "3": 1,
+        "4": 4,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 14,
+        "9": 5119
+      },
+      "fraction_quantiles": {
+        "0.05": 0.0,
+        "0.25": 0.0,
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "0.95": 0.1111111111111111
+      },
+      "joint_fraction_denominator": [
+        {
+          "n_tested": 2,
+          "n_synergistic": 0,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 3,
+          "n_synergistic": 1,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 4,
+          "n_synergistic": 0,
+          "n_pairs": 4
+        },
+        {
+          "n_tested": 5,
+          "n_synergistic": 0,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 6,
+          "n_synergistic": 0,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 7,
+          "n_synergistic": 0,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 8,
+          "n_synergistic": 0,
+          "n_pairs": 14
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 0,
+          "n_pairs": 4826
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 1,
+          "n_pairs": 134
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 2,
+          "n_pairs": 40
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 3,
+          "n_pairs": 34
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 4,
+          "n_pairs": 22
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 5,
+          "n_pairs": 12
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 6,
+          "n_pairs": 17
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 7,
+          "n_pairs": 7
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 8,
+          "n_pairs": 8
+        },
+        {
+          "n_tested": 9,
+          "n_synergistic": 9,
+          "n_pairs": 19
+        }
+      ],
+      "n_pairs_with_low_denominator_caveat": 7,
+      "n_pairs_whose_wilson_interval_spans_two_statuses": 283,
+      "n_broad_pairs_whose_interval_reaches_below_the_broad_cut": 32
+    },
+    "demotions": {
+      "rule": "broad demotes by exactly one ordinal step of CATEGORY_ORDER, never below the lowest classified category; narrow never promotes; context_dependent changes nothing; insufficient does not count towards the insufficiency limit (Addendum I, 'Effect on the category')",
+      "n_pairs_broad": 51,
+      "n_pair_by_cell_line_units_affected": 2944,
+      "pairs_demoted": [
+        "abiraterone | actinomycin d",
+        "abiraterone | docetaxel",
+        "abiraterone | plicamycin",
+        "actinomycin d | antibiotic ad 32",
+        "actinomycin d | axitinib",
+        "actinomycin d | crizotinib",
+        "actinomycin d | emcyt (pharmacia)",
+        "actinomycin d | fulvestrant",
+        "actinomycin d | gefitinib",
+        "actinomycin d | megestrol acetate",
+        "actinomycin d | nsc256439",
+        "actinomycin d | pazopanib hydrochloride",
+        "actinomycin d | ruxolitinib",
+        "actinomycin d | tamoxifen citrate",
+        "actinomycin d | vandetanib",
+        "actinomycin d | vemurafenib",
+        "actinomycin d | vismodegib",
+        "antibiotic ay 22989 | nsc256439",
+        "bleomycin | mitotane",
+        "cabazitaxel | gefitinib",
+        "cabazitaxel | tamoxifen citrate",
+        "celecoxib | paclitaxel",
+        "dasatinib | mercaptopurine",
+        "daunorubicin hydrochloride | vismodegib",
+        "docetaxel | emcyt (pharmacia)",
+        "docetaxel | fulvestrant",
+        "docetaxel | imatinib",
+        "docetaxel | lapatinib",
+        "docetaxel | nilotinib",
+        "docetaxel | sorafenib",
+        "docetaxel | tamoxifen citrate",
+        "docetaxel | tretinoin",
+        "docetaxel | vismodegib",
+        "emcyt (pharmacia) | erlotinib hydrochloride",
+        "emcyt (pharmacia) | paclitaxel",
+        "erlotinib hydrochloride | ixabepilone",
+        "fulvestrant | nsc733504",
+        "hydroxyurea | mitotane",
+        "imatinib | paclitaxel",
+        "mechlorethamine hydrochloride | zoledronic acid",
+        "megestrol acetate | vincristine sulfate",
+        "mitoxantrone | vismodegib",
+        "navelbine ditartrate (tn) | vismodegib",
+        "paclitaxel | tamoxifen citrate",
+        "paclitaxel | tretinoin",
+        "paclitaxel | vismodegib",
+        "pazopanib hydrochloride | plicamycin",
+        "plicamycin | vandetanib",
+        "plicamycin | vemurafenib",
+        "plicamycin | vismodegib",
+        "vinblastine sulfate | vismodegib"
+      ],
+      "pairs_demoted_listed": 51,
+      "pairs_demoted_total": 51,
+      "note": "No category is actually demoted by this run: breadth outputs remain descriptive until a rule-set release turns the modifier on (Addendum I 'Pre-stated limitations'; Addendum J 'Interpretation rule'). This is the set that would be demoted."
+    },
+    "sensitivity": [
+      {
+        "cutoffs": "(1/3, 1/2)",
+        "synergy_threshold_pp": 7.5,
+        "n_pairs": 5142,
+        "narrow": 4975,
+        "context_dependent": 41,
+        "broad": 124,
+        "insufficient": 2,
+        "n_pairs_demoted": 124,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 1/2)",
+        "synergy_threshold_pp": 10.0,
+        "n_pairs": 5142,
+        "narrow": 5055,
+        "context_dependent": 22,
+        "broad": 63,
+        "insufficient": 2,
+        "n_pairs_demoted": 63,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 1/2)",
+        "synergy_threshold_pp": 12.5,
+        "n_pairs": 5142,
+        "narrow": 5097,
+        "context_dependent": 7,
+        "broad": 36,
+        "insufficient": 2,
+        "n_pairs_demoted": 36,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 2/3)",
+        "synergy_threshold_pp": 7.5,
+        "n_pairs": 5142,
+        "narrow": 4975,
+        "context_dependent": 69,
+        "broad": 96,
+        "insufficient": 2,
+        "n_pairs_demoted": 96,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 2/3)",
+        "synergy_threshold_pp": 10.0,
+        "n_pairs": 5142,
+        "narrow": 5055,
+        "context_dependent": 34,
+        "broad": 51,
+        "insufficient": 2,
+        "n_pairs_demoted": 51,
+        "is_primary": true
+      },
+      {
+        "cutoffs": "(1/3, 2/3)",
+        "synergy_threshold_pp": 12.5,
+        "n_pairs": 5142,
+        "narrow": 5097,
+        "context_dependent": 17,
+        "broad": 26,
+        "insufficient": 2,
+        "n_pairs_demoted": 26,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/4, 3/4)",
+        "synergy_threshold_pp": 7.5,
+        "n_pairs": 5142,
+        "narrow": 4933,
+        "context_dependent": 137,
+        "broad": 70,
+        "insufficient": 2,
+        "n_pairs_demoted": 70,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/4, 3/4)",
+        "synergy_threshold_pp": 10.0,
+        "n_pairs": 5142,
+        "narrow": 5021,
+        "context_dependent": 85,
+        "broad": 34,
+        "insufficient": 2,
+        "n_pairs_demoted": 34,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/4, 3/4)",
+        "synergy_threshold_pp": 12.5,
+        "n_pairs": 5142,
+        "narrow": 5069,
+        "context_dependent": 50,
+        "broad": 21,
+        "insufficient": 2,
+        "n_pairs_demoted": 21,
+        "is_primary": false
+      }
+    ]
+  },
+  "oneil_cell_line_level": {
+    "screen": "oneil",
+    "unit_type": "cell_line",
+    "label": "breadth across cell lines (NOT tissue breadth: O'Neil's lines span far fewer tissues than lines)",
+    "n_blocks": 92208,
+    "n_units_available": 39,
+    "n_tissues_available": 18,
+    "synergy_threshold_pp": 10.0,
+    "cutoffs": "narrow f <= 1/3, broad f >= 2/3, both inclusive",
+    "insufficient_gates": {
+      "min_tested_units": 4,
+      "min_tested_tissues": 2
+    },
+    "status_counts_with_denominators": {
+      "n_pairs": 583,
+      "narrow": {
+        "n": 564,
+        "proportion": 0.967409948542024,
+        "wilson_95ci": [
+          0.9496620900361621,
+          0.9790384844579116
+        ],
+        "cluster_bootstrap_95ci": [
+          0.9519725557461407,
+          0.9811320754716981
+        ]
+      },
+      "context_dependent": {
+        "n": 16,
+        "proportion": 0.0274442538593482,
+        "wilson_95ci": [
+          0.016962317954710784,
+          0.044112881043023744
+        ],
+        "cluster_bootstrap_95ci": [
+          0.015437392795883362,
+          0.0411663807890223
+        ]
+      },
+      "broad": {
+        "n": 3,
+        "proportion": 0.005145797598627788,
+        "wilson_95ci": [
+          0.0017515464659520006,
+          0.015018670996285432
+        ],
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.012006861063464836
+        ]
+      },
+      "insufficient": {
+        "n": 0,
+        "proportion": 0.0,
+        "wilson_95ci": [
+          0.0,
+          0.0065459909540457936
+        ],
+        "cluster_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "distribution": {
+      "denominator_counts": {
+        "39": 583
+      },
+      "tissue_counts": {
+        "18": 583
+      },
+      "fraction_quantiles": {
+        "0.05": 0.0,
+        "0.25": 0.02564102564102564,
+        "0.5": 0.05128205128205128,
+        "0.75": 0.1282051282051282,
+        "0.95": 0.30512820512820454
+      },
+      "joint_fraction_denominator": [
+        {
+          "n_tested": 39,
+          "n_synergistic": 0,
+          "n_pairs": 128
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 1,
+          "n_pairs": 111
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 2,
+          "n_pairs": 80
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 3,
+          "n_pairs": 71
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 4,
+          "n_pairs": 42
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 5,
+          "n_pairs": 25
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 6,
+          "n_pairs": 26
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 7,
+          "n_pairs": 24
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 8,
+          "n_pairs": 12
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 9,
+          "n_pairs": 14
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 10,
+          "n_pairs": 12
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 11,
+          "n_pairs": 8
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 12,
+          "n_pairs": 6
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 13,
+          "n_pairs": 5
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 14,
+          "n_pairs": 4
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 15,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 16,
+          "n_pairs": 3
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 17,
+          "n_pairs": 2
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 18,
+          "n_pairs": 4
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 21,
+          "n_pairs": 2
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 26,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 29,
+          "n_pairs": 1
+        },
+        {
+          "n_tested": 39,
+          "n_synergistic": 31,
+          "n_pairs": 1
+        }
+      ],
+      "n_pairs_with_low_denominator_caveat": 0,
+      "n_pairs_whose_wilson_interval_spans_two_statuses": 76,
+      "n_broad_pairs_whose_interval_reaches_below_the_broad_cut": 3
+    },
+    "demotions": {
+      "rule": "broad demotes by exactly one ordinal step of CATEGORY_ORDER, never below the lowest classified category; narrow never promotes; context_dependent changes nothing; insufficient does not count towards the insufficiency limit (Addendum I, 'Effect on the category')",
+      "n_pairs_broad": 3,
+      "n_pair_by_cell_line_units_affected": 117,
+      "pairs_demoted": [
+        "azd1775 | mk 8776",
+        "bez 235 | mk 8669",
+        "mk 4827 | temozolomide"
+      ],
+      "pairs_demoted_listed": 3,
+      "pairs_demoted_total": 3,
+      "note": "No category is actually demoted by this run: breadth outputs remain descriptive until a rule-set release turns the modifier on (Addendum I 'Pre-stated limitations'; Addendum J 'Interpretation rule'). This is the set that would be demoted."
+    },
+    "sensitivity": [
+      {
+        "cutoffs": "(1/3, 1/2)",
+        "synergy_threshold_pp": 7.5,
+        "n_pairs": 583,
+        "narrow": 519,
+        "context_dependent": 43,
+        "broad": 21,
+        "insufficient": 0,
+        "n_pairs_demoted": 21,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 1/2)",
+        "synergy_threshold_pp": 10.0,
+        "n_pairs": 583,
+        "narrow": 564,
+        "context_dependent": 14,
+        "broad": 5,
+        "insufficient": 0,
+        "n_pairs_demoted": 5,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 1/2)",
+        "synergy_threshold_pp": 12.5,
+        "n_pairs": 583,
+        "narrow": 575,
+        "context_dependent": 5,
+        "broad": 3,
+        "insufficient": 0,
+        "n_pairs_demoted": 3,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 2/3)",
+        "synergy_threshold_pp": 7.5,
+        "n_pairs": 583,
+        "narrow": 519,
+        "context_dependent": 60,
+        "broad": 4,
+        "insufficient": 0,
+        "n_pairs_demoted": 4,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/3, 2/3)",
+        "synergy_threshold_pp": 10.0,
+        "n_pairs": 583,
+        "narrow": 564,
+        "context_dependent": 16,
+        "broad": 3,
+        "insufficient": 0,
+        "n_pairs_demoted": 3,
+        "is_primary": true
+      },
+      {
+        "cutoffs": "(1/3, 2/3)",
+        "synergy_threshold_pp": 12.5,
+        "n_pairs": 583,
+        "narrow": 575,
+        "context_dependent": 7,
+        "broad": 1,
+        "insufficient": 0,
+        "n_pairs_demoted": 1,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/4, 3/4)",
+        "synergy_threshold_pp": 7.5,
+        "n_pairs": 583,
+        "narrow": 460,
+        "context_dependent": 120,
+        "broad": 3,
+        "insufficient": 0,
+        "n_pairs_demoted": 3,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/4, 3/4)",
+        "synergy_threshold_pp": 10.0,
+        "n_pairs": 583,
+        "narrow": 533,
+        "context_dependent": 49,
+        "broad": 1,
+        "insufficient": 0,
+        "n_pairs_demoted": 1,
+        "is_primary": false
+      },
+      {
+        "cutoffs": "(1/4, 3/4)",
+        "synergy_threshold_pp": 12.5,
+        "n_pairs": 583,
+        "narrow": 568,
+        "context_dependent": 15,
+        "broad": 0,
+        "insufficient": 0,
+        "n_pairs_demoted": 0,
+        "is_primary": false
+      }
+    ],
+    "meyer_published_comparison": {
+      "what_this_is": "Descriptive only. NOT the Addendum J \u00a76.4 endpoint: no toxicity reference standard exists and only one scoring is available.",
+      "published": {
+        "citation": "Meyer CT et al. Med 2026;7(5):101103. doi:10.1016/j.medj.2026.101103",
+        "published_n_combinations": 583,
+        "published_n_cell_lines": 39
+      },
+      "screen_shape_agrees": {
+        "n_combinations_here": 583,
+        "n_cell_lines_here": 39,
+        "agrees_with_published": true
+      },
+      "named_combinations": {
+        "azd1775 | mk 8776": {
+          "drug_names": "adavosertib (WEE1i) + MK-8776 (Chk1i)",
+          "published_bliss_rank": 1,
+          "found_in_screen": true,
+          "recomputed_mean_block_bliss": 16.702916666666667,
+          "recomputed_mean_bliss_rank": 1,
+          "breadth": "31/39",
+          "breadth_fraction": 0.7948717948717948,
+          "breadth_status": "broad"
+        },
+        "mk 4827 | temozolomide": {
+          "drug_names": "niraparib (PARPi) + temozolomide",
+          "published_bliss_rank": 2,
+          "found_in_screen": true,
+          "recomputed_mean_block_bliss": 15.365185185185185,
+          "recomputed_mean_bliss_rank": 2,
+          "breadth": "26/39",
+          "breadth_fraction": 0.6666666666666666,
+          "breadth_status": "broad"
+        },
+        "gemcitabine | mk 8776": {
+          "drug_names": "gemcitabine + MK-8776 (Chk1i)",
+          "published_bliss_rank": null,
+          "found_in_screen": true,
+          "recomputed_mean_block_bliss": 11.92523148148148,
+          "recomputed_mean_bliss_rank": 4,
+          "breadth": "18/39",
+          "breadth_fraction": 0.46153846153846156,
+          "breadth_status": "context_dependent"
+        }
+      },
+      "top_3_by_recomputed_mean_block_bliss": [
+        {
+          "pair": "azd1775 | mk 8776",
+          "mean_bliss": 16.702916666666667,
+          "named_by_meyer": true
+        },
+        {
+          "pair": "mk 4827 | temozolomide",
+          "mean_bliss": 15.365185185185185,
+          "named_by_meyer": true
+        },
+        {
+          "pair": "bez 235 | mk 8669",
+          "mean_bliss": 14.589679487179488,
+          "named_by_meyer": false
+        }
+      ],
+      "spearman_breadth_fraction_vs_mean_block_bliss": 0.835003712237747,
+      "reading": "Mean Bliss and the breadth fraction are different quantities, and the Spearman between them says how much of breadth is already in the mean. A high value means the dimension adds little beyond ranking by mean synergy, which is the comparison a reader needs in order to judge whether breadth earns its place.",
+      "scoring_caveat": "Every figure here is on DrugCombDB's published block Bliss. Addendum J \u00a76.4 requires that the scoring be named in every sentence giving a figure, because the two scorings agree only moderately (rho 0.75 on ALMANAC) and disagree on which units are synergistic at all (report \u00a75.6, E1)."
+    }
+  },
+  "addendum_i_coverage_check": {
+    "addendum_i_states": {
+      "n_pairs": 41973,
+      "n_cell_line_labels": 92,
+      "n_pairs_in_one_cell_line": 31439,
+      "n_pairs_in_30_or_more": 5129
+    },
+    "as_written_ids_ge_132369": {
+      "n_pairs": 41976,
+      "n_cell_line_labels": 92,
+      "n_pairs_in_one_cell_line": 31439,
+      "n_pairs_in_30_or_more": 5129
+    },
+    "addendum_f_almanac_range_only": {
+      "n_pairs": 5142,
+      "n_cell_line_labels": 60,
+      "n_pairs_in_one_cell_line": 0,
+      "n_pairs_in_30_or_more": 5129
+    },
+    "n_other_blocks_excluded": 54893,
+    "finding": "Addendum I's ALMANAC coverage counts were computed over IDs >= 132,369, which includes the 54,893 blocks Addendum F assigns to OTHER. On Addendum F's ALMANAC range the slice is 5,142 raw-label pairs over the 60 NCI-60 labels, every pair tested in at least two cell lines. The 5,129 pairs in 30 or more cell lines are the same set under both readings. This run uses Addendum F's range; no cut-off depends on it.",
+    "oneil": {
+      "n_pairs": 583,
+      "n_cell_line_labels": 39,
+      "n_pairs_in_one_cell_line": 0,
+      "n_pairs_in_30_or_more": 583
+    }
+  },
+  "scoring": {
+    "effects": "DrugCombDB published block Bliss (drugcombs_scored.csv), as in V8, V9 and H3. ComboTrans' recomputed Bliss needs the dose-level file, which is not available here, so the two-scoring comparison Addendum J \u00a76.4 requires is NOT run and nothing in this output speaks for it.",
+    "unit_call": "median of the unit's estimable per-matrix mean Bliss values, strictly greater than the synergy threshold"
+  },
+  "provenance": {
+    "scored_sha256": "e821d3662703c931852d77f237e1ad914659ff2f8b2515f032666271ee0b7302",
+    "units_sha256": "3de76b8b0cf0083a4897762e7ae95d52c3316518b553b4506310b9b339aa4fbb",
+    "combotrans_version": "0.1.0",
+    "rule_set_version": "1.0.0",
+    "seed": 20261223,
+    "n_bootstrap": 2000,
+    "python": "3.12.3",
+    "run_utc": "2026-12-23T12:25:27+00:00"
+  },
+  "limitations": [
+    "The cut-offs are not calibrated against anything (Addendum I). The sensitivity grid beside each result is the honest statement of how much they move it.",
+    "Breadth inherits the 10 pp synergy threshold; V9 found no threshold qualifying to replace it, which is not the same as establishing it as optimal.",
+    "Nothing here is validated against a clinical outcome. Addendum J's reference standard does not exist yet, so every figure in this file is DESCRIPTIVE and a 'broad' status means synergy was seen in most of the units tested, nothing more.",
+    "An ALMANAC panel's call is a median over five to nine cell lines with one biological replicate each, all from one publication: repeats within a panel are not independent.",
+    "Cell-line-level breadth on O'Neil is breadth across lines, not across tissues."
+  ]
+}
