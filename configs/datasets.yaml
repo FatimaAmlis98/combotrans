@@ -29,8 +29,15 @@ datasets:
     provider: Wellcome Sanger Institute
     official_url: https://gdsc-combinations.depmap.sanger.ac.uk/
     download_url: https://gdsc-combinations.depmap.sanger.ac.uk/downloads/breast/anchor_combo
+    filename: breast_anchor_combo.csv.gz
+    version: "portal export of 2026-12-07 11:57 UTC (Last-Modified), retrieved 2026-12-24"
     access: automatic
-    expected_sha256: aee131238bb21f8cac72886fc300d84918cdd0283e6a95b711a58fc3de5ccc2b
+    # The portal generates this download on request: the gzip header timestamp and the order of
+    # the data rows differ between identical exports, so a byte checksum rejects unchanged data
+    # (it did: the registered byte hash aee13123… of the 2026-11-03 download no longer matched).
+    # `expected_content_sha256` covers the header plus the data rows in sorted order, so it
+    # changes only if a value, column or row changes. 163,470 data rows; see docs/data_sources.md.
+    expected_content_sha256: b56169ccb82a9d78e19f7271675e5f6ba259ec98df6cfb9a7602f5e2add51523
     publication: "Jaaks P et al. Nature 2022;603:166-173. doi:10.1038/s41586-022-04437-2"
     license: "See GDSC combinations portal terms."
     adapter: combotrans.ingestion.sanger_anchor
@@ -198,6 +205,44 @@ datasets:
       unrelated publications with different assays, readouts and exposure durations and are
       not matched to any combination screen; they do not measure combination selectivity.
     adapter: scripts/run_h2_proxy.py
+  syntoxprofiler_tpll:
+    name: SynToxProfiler T-PLL matched efficacy-and-toxicity combination screen
+    provider: Institute for Molecular Medicine Finland (FIMM), University of Helsinki
+    official_url: https://github.com/IanevskiAleksandr/SynToxProfiler
+    download_url: https://raw.githubusercontent.com/IanevskiAleksandr/SynToxProfiler/fdfd83ed912cb33bf76a08ccd725bc8f60b94c70/AnnotExample.xlsx
+    filename: AnnotExample.xlsx
+    version: "repository commit fdfd83ed912cb33bf76a08ccd725bc8f60b94c70 (2019-07-08);
+      retrieved 2026-12-23"
+    access: automatic
+    expected_sha256: ef2a1b9dde56d159f209af7bd37ed298387378a79dceeae33f4a319b4f5fac25
+    publication: "Ianevski A, Timonen S, Kononov A, Aittokallio T, Giri AK. SynToxProfiler:
+      an interactive analysis of drug combination synergy, toxicity and efficacy. PLoS
+      Comput Biol 2020;16(2):e1007604. doi:10.1371/journal.pcbi.1007604 (PMID 32012154)."
+    license: "UNCLEAR FOR THE DATA, and therefore not treated as permissive. The repository
+      carries a GPL-3.0 LICENSE file, but its README scopes the grant to code ('Code
+      copyright 2019 SynToxProfiler') and says nothing about the example data file (checked
+      2026-12-23). Downloaded from source, never redistributed here; redistribution terms
+      must be confirmed with the authors. Cite Ianevski et al. 2020."
+    adapter: combotrans.ingestion.syntoxprofiler
+    notes: >
+      THE ONLY MATCHED EFFICACY-AND-TOXICITY DATASET IN THIS REGISTRY. 2,560 rows; 20 drug
+      pairs over 21 drugs; each pair a full 8x8 dose matrix (49 combination wells, 14
+      monotherapy wells, 1 untreated well) in BOTH a T-PLL patient's mononuclear cells
+      (Type=sample) and a healthy volunteer's mononuclear cells (Type=control).
+      Concentrations nanomolar throughout. Both monotherapy arms are present, so a null
+      model is computable, and 7 non-zero levels per drug clear the four-concentration
+      minimum: this is the first registered dataset that supports Loewe and ZIP as well as
+      Bliss and HSA. The healthy comparator is haematopoietic, so it is the first comparator
+      that is IN COMPARTMENT under selectivity.permitted_comparator_tissues.
+      Response is PERCENT INHIBITION on a 0-100 scale, verified against the file, against
+      the tool's own server.R and against the paper's Methods — the project report and
+      implementation plan record a 0-1 scale, which is wrong.
+      EXACTLY ONE WELL per concentration pair per condition, and ONE DONOR per arm (one
+      patient, one healthy volunteer, different individuals): no replicates, no pairing, no
+      donor-to-donor variability, one reproducibility unit. Assay and exposure duration are
+      NOT in the file; CellTiter-Glo and 72 h are curated from the publication's Methods and
+      are recorded as such by scripts/run_syntox_matched.py, never filled in silently.
+      See docs/syntoxprofiler.md.
   reactome:
     name: Reactome
     provider: Reactome consortium

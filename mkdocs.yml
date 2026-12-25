@@ -20,6 +20,7 @@ nav:
   - Data:
       - Data sources: data_sources.md
       - Data dictionary: data_dictionary.md
+      - SynToxProfiler: syntoxprofiler.md
   - Software:
       - Architecture: architecture.md
       - User guide: user_guide.md

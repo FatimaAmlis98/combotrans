@@ -7,10 +7,11 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 | NCI-ALMANAC (`ComboDrugGrowth_Nov2017.zip`) | automatic, SHA-256 verified | `ingestion/nci_almanac.py` | **Working**: downloaded, imported and used for validation |
 | DrugComb | manual import | `ingestion/drugcomb.py` | Site unreachable from environment (connection reset); default mapping unverified |
 | DrugCombDB | automatic (http://drugcombdb.denglab.org/download/) | `ingestion/drugcombdb.py` | **Working**: real format verified (cell lines joined from the scored file; Response = % of control); used in V6/V7. The idrblab.cn mirror is unreachable |
-| Sanger anchored screens (GDSC combinations portal; breast/colon/pancreas: Jaaks et al., Nature 2022) | automatic (curve-level summaries) | `ingestion/sanger_anchor.py` | **Working** for summary files; used in V5. Well-level data (figshare) and the 2024 pan-cancer screen not imported |
+| Sanger anchored screens (GDSC combinations portal; breast/colon/pancreas: Jaaks et al., Nature 2022) | automatic (curve-level summaries), **content**-SHA-256 verified | `ingestion/sanger_anchor.py` | **Working** for summary files; used in V5. The portal generates the download on request, so it is pinned by content, not bytes (see below). Well-level data (figshare) and the 2024 pan-cancer screen not imported |
 | Sanger anchored screens, per-plate fits (figshare project 117084; original and validation screens) | automatic (figshare, MD5 checked) | `scripts/validate_within_lab.py` | **Used** for V8 (within-laboratory replication). CC BY 4.0 with the provider's research-use terms: internal research and education only; no resale or commercial services. Not redistributed |
 | NCI-ALMANAC compound names (`ComboCompoundNames_small.txt`) | automatic | used by V5 | NSC → name map (exact keys only) |
 | Melanoma screen, Ayuda-Durán et al. (Zenodo 18962045): monotherapy ED values, AUCs, combination wells, cell-line annotation | automatic (Zenodo, SHA-256) | `ingestion/melanoma_screen.py`, `scripts/run_tissue_matching.py` | **Working**: the tissue-matching measurement (`docs/tissue_matching.md`). 23 melanoma + 2 melanocyte lines. ED values are curve extrapolations and MUST be censored to the tested range. Deposit records no licence; not redistributed |
+| SynToxProfiler T-PLL example set (`AnnotExample.xlsx`; Ianevski et al., PLoS Comput Biol 2020) | automatic (GitHub raw, SHA-256, commit-pinned) | `ingestion/syntoxprofiler.py`, `scripts/run_syntox_matched.py` | **Working**: the only matched efficacy-and-toxicity dataset here — 20 pairs as full 8 × 8 matrices in T-PLL patient and healthy-donor mononuclear cells, both monotherapy arms present. Response is percent inhibition (0–100), not a fraction. One donor per arm, no replicates. Licence for the data unclear (repository is GPL-3.0 but its README scopes that to code); not redistributed |
 | ChEMBL REST | API (cached) | `biology/chembl.py` | Reachable; tested with mocks; live test optional |
 | Reactome ContentService | API (cached) | `biology/pathways.py` | Reachable; tested with mocks |
 | ClinicalTrials.gov API v2 | API (cached) | `biology/clinical_trials.py` | Reachable; tested with mocks |
@@ -28,6 +29,33 @@ Status as of 2026-11-03 (development environment). Raw data are never committed.
 * `combotrans datasets download nci_almanac` then
   `combotrans data import --source nci_almanac --file data/raw/nci_almanac/ComboDrugGrowth_Nov2017.csv`
   (the full file is 3.7 M rows; use `import_almanac(path, panels=[...])` in Python to subset).
+
+## Sanger breast anchored screen: pinned by content, not by bytes
+The GDSC combinations portal serves `breast_anchor_combo.csv.gz` from a generated export, not
+from a dated release. Its bytes therefore change between exports of the same data: the gzip
+header carries the export time and the data rows come back in a different order. The data
+quality audit of 2026-12-23 (`docs/data_audit_2026-12-23.md`, pull request 10) found the registered byte hash
+`aee13123…`, recorded with the V5 run of 2026-11-03, no longer matching the served file
+(`c74c8c1f…`, portal `Last-Modified` 2026-12-07 11:57 UTC), which made
+`combotrans datasets download sanger_anchor_breast` fail its own verification.
+
+No dated copy of the November export exists to compare against (searched 2026-12-24: the
+Sanger FTP release tree `pub/project/cancerrxgene/releases/` and the `cancerrxgene` object
+store hold only the single-agent GDSC 8.x releases; figshare project 117084 publishes the
+per-plate fits, a different and larger table; the portal itself serves no archive). The
+registry therefore pins `expected_content_sha256`
+`b56169ccb82a9d78e19f7271675e5f6ba259ec98df6cfb9a7602f5e2add51523`: SHA-256 of the header line
+followed by the 163,470 data rows in sorted order
+(`combotrans.core.provenance.sha256_content_rows`), which is invariant to the compression
+wrapper and to row order and changes if any value, column or row changes. The byte digest of
+each download is still recorded in the dataset manifest, and V5's result file records both.
+
+**What the November and December exports share.** V5 uses 630 of the 163,470 rows. All 203 of
+its pair × cell-line effect values are reproduced by the December export to within
+1.8 × 10⁻¹⁵ pp, so every V5 endpoint is unchanged (§2b of `docs/validation.md`). The rows V5
+does not use cannot be compared, so this is not a statement that the whole file is unchanged —
+the download was 5,334,963 bytes on 2026-11-14 by a third party's record and is 5,321,061 bytes
+now.
 
 ## Manual import workflow (DrugComb / DrugCombDB / Sanger / any lab file)
 1. Download in a browser following the provider's terms; note the release/date.
@@ -124,3 +152,22 @@ qualifying value; they are reported as missing, never as non-toxic.
 * Files use `;` as field separator and `,` as decimal separator. The ED values are curve
   extrapolations: `melanoma_screen.censor_to_tested_range` clips them to the concentrations
   actually tested and records the censoring qualifier. Do not use them uncensored.
+## SynToxProfiler T-PLL example set (Ianevski A, Timonen S et al., PLoS Comput Biol 2020)
+* Source: `AnnotExample.xlsx` in https://github.com/IanevskiAleksandr/SynToxProfiler, commit
+  `fdfd83ed912cb33bf76a08ccd725bc8f60b94c70` (2019-07-08), retrieved 2026-12-23. The registry
+  pins that commit, so the checksum is stable even if the default branch moves.
+* Citation: Ianevski A, Timonen S, Kononov A, Aittokallio T, Giri AK. *PLoS Comput Biol*
+  2020;16(2):e1007604. doi:10.1371/journal.pcbi.1007604 (PMID 32012154). Pointed to by
+  Prof. Tero Aittokallio (17 December 2026) and Sanna Timonen (21 December 2026), both authors.
+* **Licence: unclear for the data.** The repository carries a GPL-3.0 `LICENSE`, but its README
+  scopes the grant to code ("Code copyright 2019 SynToxProfiler") and states no terms for the
+  example data file (checked 2026-12-23). Treated as unknown rather than permissive; nothing is
+  redistributed. Redistribution terms must be confirmed with the authors.
+* `combotrans datasets download syntoxprofiler_tpll`, then
+  `python scripts/run_syntox_matched.py --annotation <file>` — see
+  [SynToxProfiler](syntoxprofiler.md).
+* `Response` is **percent inhibition on a 0–100 scale**, verified against the file, the tool's
+  own `server.R` and the paper's Methods. The project report and implementation plan record a
+  0–1 scale; the adapter refuses a fraction-scaled file rather than rescaling it.
+* Assay (CellTiter-Glo) and exposure duration (72 h) are **not in the file**; they are curated
+  from the publication and recorded as curated, never filled in silently.
