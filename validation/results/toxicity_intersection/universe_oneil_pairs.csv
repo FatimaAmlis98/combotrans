@@ -1,0 +1,584 @@
+drug_a,drug_b,n_cell_lines,n_blocks,coverage_sufficient
+7 ethyl 10 hydroxycamptothecin,adavosertib,39,156,True
+7 ethyl 10 hydroxycamptothecin,bortezomib,39,156,True
+7 ethyl 10 hydroxycamptothecin,dactolisib,39,156,True
+7 ethyl 10 hydroxycamptothecin,dasatinib,39,156,True
+7 ethyl 10 hydroxycamptothecin,dinaciclib,39,156,True
+7 ethyl 10 hydroxycamptothecin,erlotinib,39,156,True
+7 ethyl 10 hydroxycamptothecin,geldanamycin,39,156,True
+7 ethyl 10 hydroxycamptothecin,l778123,39,156,True
+7 ethyl 10 hydroxycamptothecin,lapatinib,39,156,True
+7 ethyl 10 hydroxycamptothecin,mirdametinib,39,156,True
+7 ethyl 10 hydroxycamptothecin,mk 2206,39,156,True
+7 ethyl 10 hydroxycamptothecin,mk 4541,39,156,True
+7 ethyl 10 hydroxycamptothecin,mk 5108,39,156,True
+7 ethyl 10 hydroxycamptothecin,mk 8776,39,156,True
+7 ethyl 10 hydroxycamptothecin,mrk 003,39,156,True
+7 ethyl 10 hydroxycamptothecin,niraparib,39,216,True
+7 ethyl 10 hydroxycamptothecin,ridaforolimus,39,156,True
+7 ethyl 10 hydroxycamptothecin,sorafenib,39,156,True
+7 ethyl 10 hydroxycamptothecin,sunitinib,39,156,True
+7 ethyl 10 hydroxycamptothecin,temozolomide,39,156,True
+7 ethyl 10 hydroxycamptothecin,veliparib,39,156,True
+7 ethyl 10 hydroxycamptothecin,vorinostat,39,156,True
+adavosertib,bortezomib,39,156,True
+adavosertib,carboplatin,39,156,True
+adavosertib,cyclophosphamide,39,156,True
+adavosertib,dactolisib,39,216,True
+adavosertib,dasatinib,39,216,True
+adavosertib,dexamethasone,39,156,True
+adavosertib,dinaciclib,39,156,True
+adavosertib,doxorubicin,39,156,True
+adavosertib,erlotinib,39,156,True
+adavosertib,etoposide,39,156,True
+adavosertib,fluorouracil,39,156,True
+adavosertib,geldanamycin,39,156,True
+adavosertib,gemcitabine,39,216,True
+adavosertib,l778123,39,216,True
+adavosertib,lapatinib,39,156,True
+adavosertib,metformin,39,156,True
+adavosertib,methotrexate,39,156,True
+adavosertib,mirdametinib,39,156,True
+adavosertib,mitomycin,39,156,True
+adavosertib,mk 2206,39,156,True
+adavosertib,mk 4541,39,156,True
+adavosertib,mk 5108,39,156,True
+adavosertib,mk 8776,39,216,True
+adavosertib,mrk 003,39,156,True
+adavosertib,niraparib,39,156,True
+adavosertib,oxaliplatin,39,156,True
+adavosertib,paclitaxel,39,156,True
+adavosertib,ridaforolimus,39,156,True
+adavosertib,sorafenib,39,156,True
+adavosertib,sunitinib,39,156,True
+adavosertib,temozolomide,39,156,True
+adavosertib,topotecan,39,156,True
+adavosertib,veliparib,39,156,True
+adavosertib,vinblastine,39,156,True
+adavosertib,vinorelbine,39,156,True
+adavosertib,vorinostat,39,156,True
+bortezomib,carboplatin,39,156,True
+bortezomib,cyclophosphamide,39,156,True
+bortezomib,dactolisib,39,156,True
+bortezomib,dasatinib,39,156,True
+bortezomib,dexamethasone,39,156,True
+bortezomib,dinaciclib,39,156,True
+bortezomib,doxorubicin,39,156,True
+bortezomib,erlotinib,39,156,True
+bortezomib,etoposide,39,156,True
+bortezomib,fluorouracil,39,156,True
+bortezomib,geldanamycin,39,156,True
+bortezomib,gemcitabine,39,156,True
+bortezomib,l778123,39,156,True
+bortezomib,lapatinib,39,156,True
+bortezomib,metformin,39,156,True
+bortezomib,methotrexate,39,156,True
+bortezomib,mirdametinib,39,156,True
+bortezomib,mitomycin,39,156,True
+bortezomib,mk 2206,39,156,True
+bortezomib,mk 4541,39,156,True
+bortezomib,mk 5108,39,156,True
+bortezomib,mk 8776,39,156,True
+bortezomib,mrk 003,39,156,True
+bortezomib,niraparib,39,156,True
+bortezomib,oxaliplatin,39,156,True
+bortezomib,paclitaxel,39,156,True
+bortezomib,ridaforolimus,39,156,True
+bortezomib,sorafenib,39,156,True
+bortezomib,sunitinib,39,156,True
+bortezomib,temozolomide,39,156,True
+bortezomib,topotecan,39,156,True
+bortezomib,veliparib,39,156,True
+bortezomib,vinblastine,39,156,True
+bortezomib,vinorelbine,39,156,True
+bortezomib,vorinostat,39,156,True
+carboplatin,dactolisib,39,156,True
+carboplatin,dasatinib,39,156,True
+carboplatin,dinaciclib,39,156,True
+carboplatin,erlotinib,39,156,True
+carboplatin,geldanamycin,39,156,True
+carboplatin,l778123,39,156,True
+carboplatin,lapatinib,39,156,True
+carboplatin,mirdametinib,39,156,True
+carboplatin,mk 2206,39,156,True
+carboplatin,mk 4541,39,156,True
+carboplatin,mk 5108,39,156,True
+carboplatin,mk 8776,39,156,True
+carboplatin,mrk 003,39,156,True
+carboplatin,niraparib,39,156,True
+carboplatin,ridaforolimus,39,156,True
+carboplatin,sorafenib,39,156,True
+carboplatin,sunitinib,39,156,True
+carboplatin,temozolomide,39,156,True
+carboplatin,veliparib,39,156,True
+carboplatin,vorinostat,39,156,True
+cyclophosphamide,dactolisib,39,156,True
+cyclophosphamide,dasatinib,39,156,True
+cyclophosphamide,dinaciclib,39,156,True
+cyclophosphamide,erlotinib,39,156,True
+cyclophosphamide,geldanamycin,39,156,True
+cyclophosphamide,l778123,39,156,True
+cyclophosphamide,lapatinib,39,156,True
+cyclophosphamide,mirdametinib,39,156,True
+cyclophosphamide,mk 2206,39,156,True
+cyclophosphamide,mk 4541,39,156,True
+cyclophosphamide,mk 5108,39,156,True
+cyclophosphamide,mk 8776,39,156,True
+cyclophosphamide,mrk 003,39,156,True
+cyclophosphamide,niraparib,39,156,True
+cyclophosphamide,ridaforolimus,39,156,True
+cyclophosphamide,sorafenib,39,156,True
+cyclophosphamide,sunitinib,39,156,True
+cyclophosphamide,temozolomide,39,156,True
+cyclophosphamide,veliparib,39,156,True
+cyclophosphamide,vorinostat,39,156,True
+dactolisib,dasatinib,39,156,True
+dactolisib,dexamethasone,39,156,True
+dactolisib,dinaciclib,39,156,True
+dactolisib,doxorubicin,39,156,True
+dactolisib,erlotinib,39,156,True
+dactolisib,etoposide,39,156,True
+dactolisib,fluorouracil,39,156,True
+dactolisib,geldanamycin,39,156,True
+dactolisib,gemcitabine,39,156,True
+dactolisib,l778123,39,156,True
+dactolisib,lapatinib,39,156,True
+dactolisib,metformin,39,156,True
+dactolisib,methotrexate,39,156,True
+dactolisib,mirdametinib,39,156,True
+dactolisib,mitomycin,39,156,True
+dactolisib,mk 2206,39,156,True
+dactolisib,mk 4541,39,156,True
+dactolisib,mk 5108,39,156,True
+dactolisib,mk 8776,39,156,True
+dactolisib,mrk 003,39,156,True
+dactolisib,niraparib,39,156,True
+dactolisib,oxaliplatin,39,156,True
+dactolisib,paclitaxel,39,156,True
+dactolisib,ridaforolimus,39,156,True
+dactolisib,sorafenib,39,156,True
+dactolisib,sunitinib,39,156,True
+dactolisib,temozolomide,39,156,True
+dactolisib,topotecan,39,156,True
+dactolisib,veliparib,39,156,True
+dactolisib,vinblastine,39,156,True
+dactolisib,vinorelbine,39,156,True
+dactolisib,vorinostat,39,156,True
+dasatinib,dexamethasone,39,156,True
+dasatinib,dinaciclib,39,156,True
+dasatinib,doxorubicin,39,156,True
+dasatinib,erlotinib,39,156,True
+dasatinib,etoposide,39,156,True
+dasatinib,fluorouracil,39,156,True
+dasatinib,geldanamycin,39,156,True
+dasatinib,gemcitabine,39,156,True
+dasatinib,l778123,39,156,True
+dasatinib,lapatinib,39,156,True
+dasatinib,metformin,39,156,True
+dasatinib,methotrexate,39,156,True
+dasatinib,mirdametinib,39,156,True
+dasatinib,mitomycin,39,156,True
+dasatinib,mk 2206,39,156,True
+dasatinib,mk 4541,39,156,True
+dasatinib,mk 5108,39,156,True
+dasatinib,mk 8776,39,216,True
+dasatinib,mrk 003,39,156,True
+dasatinib,niraparib,39,156,True
+dasatinib,oxaliplatin,39,156,True
+dasatinib,paclitaxel,39,156,True
+dasatinib,ridaforolimus,39,156,True
+dasatinib,sorafenib,39,156,True
+dasatinib,sunitinib,39,156,True
+dasatinib,temozolomide,39,156,True
+dasatinib,topotecan,39,156,True
+dasatinib,veliparib,39,156,True
+dasatinib,vinblastine,39,156,True
+dasatinib,vinorelbine,39,156,True
+dasatinib,vorinostat,39,156,True
+dexamethasone,dinaciclib,39,156,True
+dexamethasone,erlotinib,39,156,True
+dexamethasone,geldanamycin,39,156,True
+dexamethasone,l778123,39,156,True
+dexamethasone,lapatinib,39,156,True
+dexamethasone,mirdametinib,39,156,True
+dexamethasone,mk 2206,39,156,True
+dexamethasone,mk 4541,39,156,True
+dexamethasone,mk 5108,39,156,True
+dexamethasone,mk 8776,39,156,True
+dexamethasone,mrk 003,39,156,True
+dexamethasone,niraparib,39,156,True
+dexamethasone,ridaforolimus,39,156,True
+dexamethasone,sorafenib,39,156,True
+dexamethasone,sunitinib,39,156,True
+dexamethasone,temozolomide,39,156,True
+dexamethasone,veliparib,39,156,True
+dexamethasone,vorinostat,39,156,True
+dinaciclib,doxorubicin,39,156,True
+dinaciclib,erlotinib,39,156,True
+dinaciclib,etoposide,39,156,True
+dinaciclib,fluorouracil,39,156,True
+dinaciclib,geldanamycin,39,156,True
+dinaciclib,gemcitabine,39,156,True
+dinaciclib,l778123,39,156,True
+dinaciclib,lapatinib,39,156,True
+dinaciclib,metformin,39,156,True
+dinaciclib,methotrexate,39,156,True
+dinaciclib,mirdametinib,39,156,True
+dinaciclib,mitomycin,39,156,True
+dinaciclib,mk 2206,39,156,True
+dinaciclib,mk 4541,39,156,True
+dinaciclib,mk 5108,39,156,True
+dinaciclib,mk 8776,39,156,True
+dinaciclib,mrk 003,39,156,True
+dinaciclib,niraparib,39,156,True
+dinaciclib,oxaliplatin,39,156,True
+dinaciclib,paclitaxel,39,156,True
+dinaciclib,ridaforolimus,39,156,True
+dinaciclib,sorafenib,39,156,True
+dinaciclib,sunitinib,39,156,True
+dinaciclib,temozolomide,39,156,True
+dinaciclib,topotecan,39,156,True
+dinaciclib,veliparib,39,156,True
+dinaciclib,vinblastine,39,156,True
+dinaciclib,vinorelbine,39,156,True
+dinaciclib,vorinostat,39,156,True
+doxorubicin,erlotinib,39,156,True
+doxorubicin,geldanamycin,39,156,True
+doxorubicin,l778123,39,156,True
+doxorubicin,lapatinib,39,156,True
+doxorubicin,mirdametinib,39,156,True
+doxorubicin,mk 2206,39,156,True
+doxorubicin,mk 4541,39,156,True
+doxorubicin,mk 5108,39,156,True
+doxorubicin,mk 8776,39,156,True
+doxorubicin,mrk 003,39,156,True
+doxorubicin,niraparib,39,156,True
+doxorubicin,ridaforolimus,39,156,True
+doxorubicin,sorafenib,39,156,True
+doxorubicin,sunitinib,39,156,True
+doxorubicin,temozolomide,39,156,True
+doxorubicin,veliparib,39,156,True
+doxorubicin,vorinostat,39,156,True
+erlotinib,etoposide,39,156,True
+erlotinib,fluorouracil,39,156,True
+erlotinib,geldanamycin,39,156,True
+erlotinib,gemcitabine,39,156,True
+erlotinib,l778123,39,156,True
+erlotinib,lapatinib,39,156,True
+erlotinib,metformin,39,156,True
+erlotinib,methotrexate,39,156,True
+erlotinib,mirdametinib,39,156,True
+erlotinib,mitomycin,39,156,True
+erlotinib,mk 2206,39,216,True
+erlotinib,mk 4541,39,156,True
+erlotinib,mk 5108,39,156,True
+erlotinib,mk 8776,39,156,True
+erlotinib,mrk 003,39,156,True
+erlotinib,niraparib,39,156,True
+erlotinib,oxaliplatin,39,156,True
+erlotinib,paclitaxel,39,156,True
+erlotinib,ridaforolimus,39,156,True
+erlotinib,sorafenib,39,156,True
+erlotinib,sunitinib,39,156,True
+erlotinib,temozolomide,39,156,True
+erlotinib,topotecan,39,156,True
+erlotinib,veliparib,39,156,True
+erlotinib,vinblastine,39,156,True
+erlotinib,vinorelbine,39,156,True
+erlotinib,vorinostat,39,156,True
+etoposide,geldanamycin,39,156,True
+etoposide,l778123,39,156,True
+etoposide,lapatinib,39,156,True
+etoposide,mirdametinib,39,156,True
+etoposide,mk 2206,39,156,True
+etoposide,mk 4541,39,156,True
+etoposide,mk 5108,39,156,True
+etoposide,mk 8776,39,156,True
+etoposide,mrk 003,39,156,True
+etoposide,niraparib,39,156,True
+etoposide,ridaforolimus,39,156,True
+etoposide,sorafenib,39,156,True
+etoposide,sunitinib,39,156,True
+etoposide,temozolomide,39,156,True
+etoposide,veliparib,39,156,True
+etoposide,vorinostat,39,156,True
+fluorouracil,geldanamycin,39,156,True
+fluorouracil,l778123,39,156,True
+fluorouracil,lapatinib,39,156,True
+fluorouracil,mirdametinib,39,156,True
+fluorouracil,mk 2206,39,156,True
+fluorouracil,mk 4541,39,156,True
+fluorouracil,mk 5108,39,156,True
+fluorouracil,mk 8776,39,216,True
+fluorouracil,mrk 003,39,156,True
+fluorouracil,niraparib,39,156,True
+fluorouracil,ridaforolimus,39,156,True
+fluorouracil,sorafenib,39,156,True
+fluorouracil,sunitinib,39,156,True
+fluorouracil,temozolomide,39,156,True
+fluorouracil,veliparib,39,156,True
+fluorouracil,vorinostat,39,156,True
+geldanamycin,gemcitabine,39,156,True
+geldanamycin,l778123,39,156,True
+geldanamycin,lapatinib,39,156,True
+geldanamycin,metformin,39,156,True
+geldanamycin,methotrexate,39,156,True
+geldanamycin,mirdametinib,39,156,True
+geldanamycin,mitomycin,39,156,True
+geldanamycin,mk 2206,39,156,True
+geldanamycin,mk 4541,39,156,True
+geldanamycin,mk 5108,39,156,True
+geldanamycin,mk 8776,39,156,True
+geldanamycin,mrk 003,39,156,True
+geldanamycin,niraparib,39,156,True
+geldanamycin,oxaliplatin,39,156,True
+geldanamycin,paclitaxel,39,156,True
+geldanamycin,ridaforolimus,39,156,True
+geldanamycin,sorafenib,39,156,True
+geldanamycin,sunitinib,39,156,True
+geldanamycin,temozolomide,39,156,True
+geldanamycin,topotecan,39,156,True
+geldanamycin,veliparib,39,156,True
+geldanamycin,vinblastine,39,156,True
+geldanamycin,vinorelbine,39,156,True
+geldanamycin,vorinostat,39,156,True
+gemcitabine,l778123,39,156,True
+gemcitabine,lapatinib,39,156,True
+gemcitabine,mirdametinib,39,156,True
+gemcitabine,mk 2206,39,156,True
+gemcitabine,mk 4541,39,156,True
+gemcitabine,mk 5108,39,156,True
+gemcitabine,mk 8776,39,216,True
+gemcitabine,mrk 003,39,156,True
+gemcitabine,niraparib,39,156,True
+gemcitabine,ridaforolimus,39,156,True
+gemcitabine,sorafenib,39,156,True
+gemcitabine,sunitinib,39,156,True
+gemcitabine,temozolomide,39,156,True
+gemcitabine,veliparib,39,156,True
+gemcitabine,vorinostat,39,156,True
+l778123,lapatinib,39,156,True
+l778123,metformin,39,156,True
+l778123,methotrexate,39,156,True
+l778123,mirdametinib,39,156,True
+l778123,mitomycin,39,156,True
+l778123,mk 2206,39,156,True
+l778123,mk 4541,39,156,True
+l778123,mk 5108,39,156,True
+l778123,mk 8776,39,156,True
+l778123,mrk 003,39,156,True
+l778123,niraparib,39,156,True
+l778123,oxaliplatin,39,156,True
+l778123,paclitaxel,39,156,True
+l778123,ridaforolimus,39,216,True
+l778123,sorafenib,39,156,True
+l778123,sunitinib,39,156,True
+l778123,temozolomide,39,156,True
+l778123,topotecan,39,156,True
+l778123,veliparib,39,156,True
+l778123,vinblastine,39,156,True
+l778123,vinorelbine,39,156,True
+l778123,vorinostat,39,156,True
+lapatinib,metformin,39,156,True
+lapatinib,methotrexate,39,156,True
+lapatinib,mirdametinib,39,156,True
+lapatinib,mitomycin,39,156,True
+lapatinib,mk 2206,39,216,True
+lapatinib,mk 4541,39,156,True
+lapatinib,mk 5108,39,156,True
+lapatinib,mk 8776,39,156,True
+lapatinib,mrk 003,39,216,True
+lapatinib,niraparib,39,156,True
+lapatinib,oxaliplatin,39,156,True
+lapatinib,paclitaxel,39,156,True
+lapatinib,ridaforolimus,39,156,True
+lapatinib,sorafenib,39,156,True
+lapatinib,sunitinib,39,156,True
+lapatinib,temozolomide,39,156,True
+lapatinib,topotecan,39,156,True
+lapatinib,veliparib,39,156,True
+lapatinib,vinblastine,39,156,True
+lapatinib,vinorelbine,39,156,True
+lapatinib,vorinostat,39,156,True
+metformin,mirdametinib,39,156,True
+metformin,mk 2206,39,156,True
+metformin,mk 4541,39,156,True
+metformin,mk 5108,39,156,True
+metformin,mk 8776,39,156,True
+metformin,mrk 003,39,156,True
+metformin,niraparib,39,156,True
+metformin,ridaforolimus,39,156,True
+metformin,sorafenib,39,156,True
+metformin,sunitinib,39,156,True
+metformin,temozolomide,39,156,True
+metformin,veliparib,39,156,True
+metformin,vorinostat,39,156,True
+methotrexate,mirdametinib,39,156,True
+methotrexate,mk 2206,39,156,True
+methotrexate,mk 4541,39,156,True
+methotrexate,mk 5108,39,156,True
+methotrexate,mk 8776,39,156,True
+methotrexate,mrk 003,39,156,True
+methotrexate,niraparib,39,156,True
+methotrexate,ridaforolimus,39,156,True
+methotrexate,sorafenib,39,156,True
+methotrexate,sunitinib,39,156,True
+methotrexate,temozolomide,39,156,True
+methotrexate,veliparib,39,156,True
+methotrexate,vorinostat,39,156,True
+mirdametinib,mitomycin,39,156,True
+mirdametinib,mk 2206,39,156,True
+mirdametinib,mk 4541,39,156,True
+mirdametinib,mk 5108,39,156,True
+mirdametinib,mk 8776,39,156,True
+mirdametinib,mrk 003,39,156,True
+mirdametinib,niraparib,39,156,True
+mirdametinib,oxaliplatin,39,156,True
+mirdametinib,paclitaxel,39,156,True
+mirdametinib,ridaforolimus,39,156,True
+mirdametinib,sorafenib,39,156,True
+mirdametinib,sunitinib,39,156,True
+mirdametinib,temozolomide,39,156,True
+mirdametinib,topotecan,39,156,True
+mirdametinib,veliparib,39,156,True
+mirdametinib,vinblastine,39,156,True
+mirdametinib,vinorelbine,39,156,True
+mirdametinib,vorinostat,39,156,True
+mitomycin,mk 2206,39,156,True
+mitomycin,mk 4541,39,156,True
+mitomycin,mk 5108,39,156,True
+mitomycin,mk 8776,39,216,True
+mitomycin,mrk 003,39,156,True
+mitomycin,niraparib,39,156,True
+mitomycin,ridaforolimus,39,156,True
+mitomycin,sorafenib,39,156,True
+mitomycin,sunitinib,39,156,True
+mitomycin,temozolomide,39,156,True
+mitomycin,veliparib,39,156,True
+mitomycin,vorinostat,39,156,True
+mk 2206,mk 4541,39,156,True
+mk 2206,mk 5108,39,156,True
+mk 2206,mk 8776,39,156,True
+mk 2206,mrk 003,39,156,True
+mk 2206,niraparib,39,156,True
+mk 2206,oxaliplatin,39,156,True
+mk 2206,paclitaxel,39,156,True
+mk 2206,ridaforolimus,39,216,True
+mk 2206,sorafenib,39,156,True
+mk 2206,sunitinib,39,216,True
+mk 2206,temozolomide,39,156,True
+mk 2206,topotecan,39,156,True
+mk 2206,veliparib,39,156,True
+mk 2206,vinblastine,39,156,True
+mk 2206,vinorelbine,39,156,True
+mk 2206,vorinostat,39,156,True
+mk 4541,mk 5108,39,156,True
+mk 4541,mk 8776,39,156,True
+mk 4541,mrk 003,39,156,True
+mk 4541,niraparib,39,156,True
+mk 4541,oxaliplatin,39,156,True
+mk 4541,paclitaxel,39,156,True
+mk 4541,ridaforolimus,39,156,True
+mk 4541,sorafenib,39,156,True
+mk 4541,sunitinib,39,156,True
+mk 4541,temozolomide,39,156,True
+mk 4541,topotecan,39,156,True
+mk 4541,veliparib,39,156,True
+mk 4541,vinblastine,39,156,True
+mk 4541,vinorelbine,39,156,True
+mk 4541,vorinostat,39,156,True
+mk 5108,mk 8776,39,156,True
+mk 5108,mrk 003,39,156,True
+mk 5108,niraparib,39,156,True
+mk 5108,oxaliplatin,39,156,True
+mk 5108,paclitaxel,39,156,True
+mk 5108,ridaforolimus,39,156,True
+mk 5108,sorafenib,39,156,True
+mk 5108,sunitinib,39,156,True
+mk 5108,temozolomide,39,156,True
+mk 5108,topotecan,39,156,True
+mk 5108,veliparib,39,156,True
+mk 5108,vinblastine,39,156,True
+mk 5108,vinorelbine,39,156,True
+mk 5108,vorinostat,39,156,True
+mk 8776,mrk 003,39,156,True
+mk 8776,niraparib,39,216,True
+mk 8776,oxaliplatin,39,156,True
+mk 8776,paclitaxel,39,156,True
+mk 8776,ridaforolimus,39,156,True
+mk 8776,sorafenib,39,156,True
+mk 8776,sunitinib,39,156,True
+mk 8776,temozolomide,39,216,True
+mk 8776,topotecan,39,156,True
+mk 8776,veliparib,39,156,True
+mk 8776,vinblastine,39,156,True
+mk 8776,vinorelbine,39,156,True
+mk 8776,vorinostat,39,156,True
+mrk 003,niraparib,39,156,True
+mrk 003,oxaliplatin,39,156,True
+mrk 003,paclitaxel,39,156,True
+mrk 003,ridaforolimus,39,156,True
+mrk 003,sorafenib,39,156,True
+mrk 003,sunitinib,39,216,True
+mrk 003,temozolomide,39,156,True
+mrk 003,topotecan,39,156,True
+mrk 003,veliparib,39,156,True
+mrk 003,vinblastine,39,216,True
+mrk 003,vinorelbine,39,156,True
+mrk 003,vorinostat,39,156,True
+niraparib,oxaliplatin,39,156,True
+niraparib,paclitaxel,39,156,True
+niraparib,ridaforolimus,39,156,True
+niraparib,sorafenib,39,156,True
+niraparib,sunitinib,39,156,True
+niraparib,temozolomide,39,216,True
+niraparib,topotecan,39,156,True
+niraparib,veliparib,39,156,True
+niraparib,vinblastine,39,156,True
+niraparib,vinorelbine,39,156,True
+niraparib,vorinostat,39,156,True
+oxaliplatin,ridaforolimus,39,156,True
+oxaliplatin,sorafenib,39,156,True
+oxaliplatin,sunitinib,39,156,True
+oxaliplatin,temozolomide,39,156,True
+oxaliplatin,veliparib,39,156,True
+oxaliplatin,vorinostat,39,156,True
+paclitaxel,ridaforolimus,39,156,True
+paclitaxel,sorafenib,39,156,True
+paclitaxel,sunitinib,39,156,True
+paclitaxel,temozolomide,39,156,True
+paclitaxel,veliparib,39,156,True
+paclitaxel,vorinostat,39,156,True
+ridaforolimus,sorafenib,39,156,True
+ridaforolimus,sunitinib,39,156,True
+ridaforolimus,temozolomide,39,156,True
+ridaforolimus,topotecan,39,156,True
+ridaforolimus,veliparib,39,156,True
+ridaforolimus,vinblastine,39,156,True
+ridaforolimus,vinorelbine,39,156,True
+ridaforolimus,vorinostat,39,156,True
+sorafenib,sunitinib,39,156,True
+sorafenib,temozolomide,39,156,True
+sorafenib,topotecan,39,156,True
+sorafenib,veliparib,39,156,True
+sorafenib,vinblastine,39,156,True
+sorafenib,vinorelbine,39,156,True
+sorafenib,vorinostat,39,156,True
+sunitinib,temozolomide,39,156,True
+sunitinib,topotecan,39,156,True
+sunitinib,veliparib,39,156,True
+sunitinib,vinblastine,39,156,True
+sunitinib,vinorelbine,39,156,True
+sunitinib,vorinostat,39,156,True
+temozolomide,topotecan,39,156,True
+temozolomide,veliparib,39,156,True
+temozolomide,vinblastine,39,156,True
+temozolomide,vinorelbine,39,156,True
+temozolomide,vorinostat,39,156,True
+topotecan,veliparib,39,156,True
+topotecan,vorinostat,39,156,True
+veliparib,vinblastine,39,156,True
+veliparib,vinorelbine,39,156,True
+veliparib,vorinostat,39,156,True
+vinblastine,vorinostat,39,156,True
+vinorelbine,vorinostat,39,156,True

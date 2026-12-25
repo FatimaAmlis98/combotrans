@@ -1,0 +1,71 @@
+# Explicit name mapping for the two screens' drug vocabularies, required by validation
+# protocol Addendum J §1: "Salt forms, prodrugs and formulations collapse to the parent name;
+# where they do not collapse automatically the row records the mapping explicitly and the
+# mapping file is committed with the set."
+#
+# `source_name` is the name as the screen file writes it; `parent_name` is the parent the pair
+# key uses. Both are compared after harmonization.drug_normalization.normalize_name, so the
+# values here are written in the screens' own spelling and normalised by the script.
+#
+# mapping_type:
+#   salt        - a salt, hydrate or ester of the parent; collapses per Addendum J §1.
+#   code_name   - a development code for a drug with an INN; the two are the same molecule.
+#   metabolite  - an active metabolite screened in place of its parent drug. NOT collapsed to
+#                 the parent: SN-38 is not irinotecan and 2-fluoro-ara-A is not fludarabine for
+#                 the purpose of a clinical-toxicity record, so these rows map a name to itself
+#                 and are listed here only so that the decision is recorded rather than implied.
+#   spelling    - a spelling variant of the same INN.
+#
+# `screen` is the screen whose file carries `source_name`. `note` records the basis.
+source_name,parent_name,mapping_type,screen,note
+bendamustine hydrochloride,bendamustine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+bleomycin sulfate,bleomycin,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+cytarabine hydrochloride,cytarabine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+daunorubicin hydrochloride,daunorubicin,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+doxorubicin hydrochloride,doxorubicin,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+eribulin mesylate,eribulin,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+erlotinib hydrochloride,erlotinib,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+estramustine phosphate sodium,estramustine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+gemcitabine hydrochloride,gemcitabine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+idarubicin hydrochloride,idarubicin,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+imatinib mesylate,imatinib,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+lapatinib ditosylate,lapatinib,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+mechlorethamine hydrochloride,mechlorethamine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+megestrol acetate,megestrol,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+pazopanib hydrochloride,pazopanib,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+pemetrexed disodium,pemetrexed,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+procarbazine hydrochloride,procarbazine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+quinacrine hydrochloride,quinacrine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+raloxifene hydrochloride,raloxifene,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+sorafenib tosylate,sorafenib,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+sunitinib (free base),sunitinib,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+tamoxifen citrate,tamoxifen,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+topotecan hydrochloride,topotecan,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+vinblastine sulfate hydrate,vinblastine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+vincristine sulfate,vincristine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+vinorelbine tartrate,vinorelbine,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+aminolevulinic acid hydrochloride,aminolevulinic acid,salt,ALMANAC,ALMANAC ComboCompoundNames spelling
+zoledronic acid,zoledronic acid,salt,ALMANAC,no salt to strip; row kept so the acid form is explicit
+4' epiadriamycin,epirubicin,spelling,ALMANAC,"4'-epiadriamycin is epirubicin (NSC 256942)"
+6 thioguanine,tioguanine,spelling,ALMANAC,6-thioguanine is the INN tioguanine
+fluorouracil,fluorouracil,spelling,ALMANAC,parent spelling for O'Neil's 5-FU
+mitomycin,mitomycin,spelling,ALMANAC,parent spelling for O'Neil's mitomycine
+vorinostat,vorinostat,spelling,ALMANAC,parent spelling for O'Neil's Zolinza (trade name)
+7 ethyl 10 hydroxycamptothecin,7 ethyl 10 hydroxycamptothecin,metabolite,ALMANAC,"SN-38, the active metabolite of irinotecan; not collapsed to irinotecan"
+2 fluoro ara a,2 fluoro ara a,metabolite,ALMANAC,"active metabolite of fludarabine; not collapsed to fludarabine"
+5 fu,fluorouracil,spelling,ONEIL,5-FU is fluorouracil
+mitomycine,mitomycin,spelling,ONEIL,DrugCombDB spelling of mitomycin
+zolinza,vorinostat,spelling,ONEIL,Zolinza is the trade name of vorinostat
+sn 38,7 ethyl 10 hydroxycamptothecin,spelling,ONEIL,"SN-38 is 7-ethyl-10-hydroxycamptothecin; same molecule as the ALMANAC entry"
+mk 4827,niraparib,code_name,ONEIL,"Merck code MK-4827 is niraparib; the Med paper names the O'Neil PARP inhibitor as niraparib"
+abt 888,veliparib,code_name,ONEIL,Abbott code ABT-888 is veliparib
+azd1775,adavosertib,code_name,ONEIL,"AstraZeneca code AZD1775 (MK-1775) is adavosertib; the Med paper names it adavosertib in the O'Neil data"
+mk 8776,mk 8776,code_name,ONEIL,"Chk1 inhibitor MK-8776 (SCH 900776); the Med paper uses the code name, so the code name is the parent key"
+bez 235,dactolisib,code_name,ONEIL,Novartis code BEZ-235 is dactolisib
+mk 2206,mk 2206,code_name,ONEIL,Akt inhibitor MK-2206; no INN in use in the sources
+mk 4541,mk 4541,code_name,ONEIL,androgen receptor modulator MK-4541; no INN in use in the sources
+mk 5108,mk 5108,code_name,ONEIL,Aurora A inhibitor MK-5108; no INN in use in the sources
+mk 8669,ridaforolimus,code_name,ONEIL,Merck code MK-8669 is ridaforolimus
+mrk 003,mrk 003,code_name,ONEIL,gamma-secretase inhibitor MRK-003; no INN in use in the sources
+l778123,l778123,code_name,ONEIL,farnesyltransferase/GGTase-I inhibitor L-778123; no INN in use in the sources
+pd325901,mirdametinib,code_name,ONEIL,Pfizer code PD-0325901 is mirdametinib
