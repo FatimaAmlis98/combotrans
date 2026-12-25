@@ -19,6 +19,7 @@ nav:
   - Data:
       - Data sources: data_sources.md
       - Data dictionary: data_dictionary.md
+      - Data quality audit (2026-12-23): data_audit_2026-12-23.md
       - SynToxProfiler: syntoxprofiler.md
   - Software:
       - Architecture: architecture.md
