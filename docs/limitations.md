@@ -70,6 +70,12 @@
   so the computability of this result, not just its value, depends on the potency definition.
   Only four drugs (bortezomib, docetaxel, paclitaxel, vorinostat) ever enter it.
 
+* The Sanger breast file is served from a generated portal export, not a dated release, so
+  its bytes change between identical exports and only its *content* can be pinned
+  (`expected_content_sha256`). The export V5 was first run on (2026-11-03) is not recoverable;
+  V5 reproduced exactly on the 2026-12-07 export, but only the 630 rows V5 uses could be
+  compared, and a future re-export that changes a value will be caught at download, not
+  reconciled with the earlier one.
 * The cross-screen comparison (V5) relies on curve-level Sanger summaries. The Sanger
   per-plate fits (figshare) are used for the within-laboratory baseline (V8) but not yet
   re-analysed with ComboTrans' own curve fitting, and raw well intensities are not imported.

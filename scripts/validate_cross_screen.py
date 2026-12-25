@@ -22,7 +22,7 @@ from scipy.stats import norm, spearmanr
 
 from combotrans import __version__
 from combotrans.core.exceptions import InsufficientDataError
-from combotrans.core.provenance import sha256_file
+from combotrans.core.provenance import sha256_content_rows, sha256_file
 from combotrans.efficacy.bliss import bliss_matrix
 from combotrans.efficacy.matrix import build_dose_matrix
 from combotrans.ingestion.nci_almanac import harmonize_almanac, read_almanac
@@ -137,6 +137,9 @@ def main() -> None:
         "protocol": "docs/validation_protocol.md#addendum-a", "software_version": __version__,
         "python": platform.python_version(), "run_at": datetime.now(UTC).isoformat(),
         "inputs": {Path(p).name: sha256_file(p) for p in (a.almanac, a.names, a.sanger)},
+        # the portal generates the Sanger download on request, so its bytes differ between
+        # identical exports; this digest covers the CSV content (see sha256_content_rows)
+        "input_content_sha256": {Path(a.sanger).name: sha256_content_rows(a.sanger)},
         "n_units": int(len(units)), "n_pairs": int(units[["drug_1", "drug_2"]].drop_duplicates()
                                                    .shape[0]),
         "ambiguous_name_keys": {k: sorted(v) for k, v in ambiguous.items()},
