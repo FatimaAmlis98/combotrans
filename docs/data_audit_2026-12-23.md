@@ -19,9 +19,11 @@ Every number below was computed in this audit unless it is explicitly attributed
 committed result file or document.
 
 **Headline.** Twelve of the thirteen registered datasets that carry a checksum were downloaded
-and hashed, and **eleven match**. The twelfth, the Sanger breast anchored screen, **does not**:
-the portal re-exported it on 7 December 2026 and the registered download no longer verifies, so
-the committed V5 cross-screen result rests on a file the source no longer serves (§2.6).
+and hashed, and **eleven matched**. The twelfth, the Sanger breast anchored screen, did not: the
+portal re-exported it on 7 December 2026 and the registered byte checksum no longer verified
+(§2.6). *That one has since been fixed on `new-combotrans` — pinned by content instead of by
+bytes, with V5 re-run and reproducing exactly — and §2.6 records the fix and an independent
+check of it.*
 
 **Audit limits, stated up front.** Three registered datasets could not be fetched (§6), so for
 those the verdict rests on the repository's own records and is marked as such. The response-level
@@ -39,7 +41,7 @@ Nothing here re-validates a *method*; this is an audit of inputs.
 | `nci_almanac_names` | **matches** | **Usable with a caveat**: 108 rows for 105 NSC ids — three NSCs carry two names each (§5.1). |
 | `sanger_jaaks_original` | **matches** | **Usable with a named caveat**: 68.8 % of the reported IC50s lie above the highest concentration tested; 12,052 rows have an impossible doubling time (§2.2). |
 | `sanger_jaaks_validation` | **matches** | **Usable with the same caveat** (70.9 % extrapolated). Replication *is* computable here (97.8 % of units have ≥ 2 plates), unlike the original screen (14.6 %). |
-| `sanger_anchor_breast` | **DOES NOT MATCH** | **Not usable as registered.** The portal now serves a different file; `combotrans datasets download sanger_anchor_breast` will fail its own checksum. Separately: `Library IC50` is unlabelled and not in µM, and every one of 13,794 repeated design cells disagrees (§2.6). |
+| `sanger_anchor_breast` | byte hash did not match; **content hash now matches** | **Usable with named caveats**, since the content pin landed on 24 December and V5 reproduced exactly. The byte checksum this audit found broken is fixed. Remaining caveats: `Library IC50` is unlabelled and not in µM, and every one of 13,794 repeated design cells disagrees (§2.6). |
 | `drugcomb` | no checksum registered | **Not usable**: never imported, site unreachable, default mapping unverified. Unchanged from the repository's own record. |
 | `drugcombdb` (response level) | **not verifiable here** | **Unverified.** Host unreachable; file absent from the project folder (§6). |
 | `drugcombdb` (block level, project folder) | **matches** the hash recorded in `validation/results/drugcombdb_validation.json` | **Usable with named caveats**: 382 sham blocks, 10 blank drug names, scores ranging to ±1.7 million (§3.1). |
@@ -348,6 +350,22 @@ i.e. the portal re-exported this file **after** the V5 run of 3 November 2026, w
 `cross_screen_validation.json` records the registered hash under the filename
 `breast_anchor_combo.csv.gz`.
 
+> **Resolved after this audit was written (24 December 2026).** `new-combotrans` now pins this
+> dataset by *content* rather than by bytes: `expected_content_sha256`
+> `b56169cc…d51523`, computed by `core.provenance.sha256_content_rows` over the header plus the
+> data rows in sorted order, with `filename` and `version` recorded. V5 was re-run against the
+> 7 December export and **reproduced exactly** — 203 units, 35 pairs, 6 cell lines, ρ = 0.21
+> (CI 0.08–0.34), 37 % direction agreement, κ = 0.02, 2/82 and 2/3 replication. So the content
+> did not change; the portal regenerates the download on request, and the gzip timestamp and the
+> row order differ between identical exports.
+>
+> Checked here against this audit's own copy: the file fetched on **23 December** and the one the
+> fix was pinned from on **24 December** have different byte hashes but the **same**
+> `expected_content_sha256`, `b56169cc…d51523`, over 163,470 data rows. Two independent downloads
+> on different days agree on content, which is the evidence that the content pin is stable and
+> the byte pin never could have been. The open question below is therefore answered; the rest of
+> this section still describes the file.
+
 **What this does and does not establish.** gzip stores an mtime in its header, so a re-export
 of byte-identical content would also change the hash. Without the November copy — which is not
 committed, by design — it cannot be told from here whether the *content* changed or only the
@@ -361,11 +379,9 @@ wrapper. What is certain is that:
   committed result names `breast_anchor_combo.csv.gz`. There is nothing in the registry to say
   which release the registered hash belongs to.
 
-This needs a decision from a person, which is why it is reported and not acted on: either the
-November file is recovered and the registry pinned to a stated release, or the registry is
-re-pinned to the December export and V5 is re-run and re-reported against it. Re-pinning the
-hash without re-running V5 would leave a validation result attributed to a file that was never
-audited.
+This needed a decision from a person, which is why it was reported and not acted on. It was
+taken the next day, and taken the right way round: re-pinned to the December export *and* V5
+re-run against it, rather than the hash quietly swapped. See the note above.
 
 **The file as served today**: 163,470 rows × 20 columns, no missing values, 52 cell lines,
 25 anchors, 52 library drugs, 1,275 anchor–library pairs, breast only. 6,870 rows carry
@@ -656,9 +672,11 @@ longer serves.
 
 Twelve items, heaviest first.
 
-1. **`configs/datasets.yaml`: `sanger_anchor_breast`'s `expected_sha256`.** The portal serves a
-   different file as of 7 December 2026. The registered download no longer verifies, and V5
-   cannot be reproduced from the live source. (§2.6)
+1. **`configs/datasets.yaml`: `sanger_anchor_breast`'s `expected_sha256`.** The portal served a
+   different file as of 7 December 2026 and the registered download no longer verified.
+   **Fixed on `new-combotrans` on 24 December**, by a content hash rather than a byte hash, with
+   V5 re-run and reproducing exactly. Listed here because it was the heaviest finding and
+   because §2.6 records an independent check of the fix. (§2.6)
 2. **The Sanger breast file's `Library IC50` / `Combo IC50` columns are not in µM** and carry no
    unit, while `Maxc` and `Anchor Conc` beside them are. 446 values are negative. No value
    exceeds the largest `Maxc`, so a wrong reading raises no warning. (§2.6)
